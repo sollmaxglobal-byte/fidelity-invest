@@ -1,48 +1,108 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { storeInfo } from "@/data/site";
+import { PageHero } from "@/components/store/PageParts";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Fidelity" },
+      { title: "About Marine Parts Warehouse — Family Owned Since 1970" },
       {
         name: "description",
         content:
-          "Fidelity is a Cameroonian investment platform built on transparency, daily ROI and human support.",
+          "Marine Parts Warehouse has served boat owners and repair shops since 1970 with new, used and remanufactured outboard parts.",
       },
     ],
   }),
   component: AboutPage,
 });
 
+const timeline = [
+  ["1970", "The warehouse opens", "Marine Parts Warehouse begins serving boat owners in south-central Kentucky."],
+  ["1990s", "Used inventory grows", "A dedicated used-parts inventory is built for engines that are no longer supported by OEM catalogs."],
+  ["2000s", "National distribution", "New and remanufactured components ship nationwide through UPS and FedEx."],
+  ["Today", "Authorized Suzuki dealer", "Portable Suzuki outboards sold online; larger repowers rigged and installed in Scottsville."],
+];
+
 function AboutPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <SiteHeader />
-      <section className="bg-hero py-20 text-primary-foreground">
-        <div className="mx-auto max-w-4xl px-4">
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-            About Fidelity
+    <div>
+      <PageHero
+        kicker="Family business since 1970"
+        title={
+          <>
+            Marine parts
+            <br />
+            warehouse
+          </>
+        }
+        copy="Fifty-four years of outboard knowledge, a warehouse full of hard-to-find components, and a team that still answers the phone."
+        breadcrumbs={[{ label: "About" }]}
+        image="https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/istockphoto-658325786-170667a.jpeg"
+      />
+
+      <section className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <span className="tech-label">The operation</span>
+            <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)]">Precision parts, human support</h2>
+            <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-white/60">
+              <p>
+                Marine Parts Warehouse has served boat owners and marine repair shops since 1970. Our family-operated
+                business offers new, used and remanufactured outboard motor parts, including powerheads, lower units and
+                engine repair components.
+              </p>
+              <p>
+                We also offer used outboard motors, new Suzuki outboards and sterndrive parts to help keep you on the
+                water. Every used engine is photographed and inspected, and every new order is checked for fitment before
+                it leaves the building.
+              </p>
+              <p>
+                We are not a service center. We sell parts and used outboard motors — and we are very good at identifying
+                the right one.
+              </p>
+            </div>
+
+            <div className="mt-8 space-y-3">
+              {timeline.map(([year, title, copy]) => (
+                <div key={year} className="flex gap-5 border-l border-cyan/30 pl-5">
+                  <span className="w-14 shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-cyan">{year}</span>
+                  <div>
+                    <h3 className="font-display text-base">{title}</h3>
+                    <p className="mt-1 text-[12.5px] leading-relaxed text-white/50">{copy}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          <h1 className="mt-3 font-display text-5xl md:text-6xl">
-            A new chapter for Cameroonian capital.
-          </h1>
+
+          <div className="space-y-4">
+            <img
+              src="https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/marine-outboard-component-trio.png?t=1794590188"
+              alt="Outboard components"
+              className="w-full border border-white/10 object-cover"
+            />
+            <div className="border border-white/10 bg-[#0c1218] p-5">
+              <span className="tech-label">Visit the warehouse</span>
+              <div className="mt-3 space-y-2 text-[13px] text-white/60">
+                <p className="flex items-start gap-2">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan/70" /> {storeInfo.address}
+                </p>
+                <a href={storeInfo.phoneHref} className="flex items-center gap-2 text-cyan">
+                  <Phone className="h-4 w-4" /> {storeInfo.phone}
+                </a>
+                <a href={`mailto:${storeInfo.email}`} className="flex items-center gap-2 break-all hover:text-cyan">
+                  <Mail className="h-4 w-4 shrink-0" /> {storeInfo.email}
+                </a>
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/30">{storeInfo.hours}</p>
+              </div>
+              <Link to="/contact" className="btn-ghost mt-4 w-full">
+                Contact the team <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
-      <section className="mx-auto max-w-3xl px-4 py-16 text-lg leading-relaxed text-foreground/80">
-        <p>
-          Fidelity was founded with a simple belief — that everyday Cameroonians deserve access to
-          real investment opportunities, paid in their own currency, on rails they already trust.
-        </p>
-        <p className="mt-6">
-          We combine the speed of Mobile Money with the discipline of institutional finance. Every
-          deposit is reviewed by a member of our team. Every payout is logged. Every plan is
-          designed around flexibility — you choose the amount, you choose the duration.
-        </p>
-        <p className="mt-6">Headquartered in Douala, we serve investors across Central Africa.</p>
-      </section>
-      <SiteFooter />
     </div>
   );
 }
