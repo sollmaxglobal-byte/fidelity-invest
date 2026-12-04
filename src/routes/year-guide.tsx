@@ -71,10 +71,26 @@ function YearGuidePage() {
             <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)]">Where to look</h2>
             <div className="mt-5 space-y-3">
               {[
-                ["01", "Find the identification plate", "Look on the transom mounting bracket, usually on the port side. Some engines carry a second plate under the cowling."],
-                ["02", "Record the model number", "The model number encodes horsepower, shaft length and generation. Write it down exactly, including suffixes."],
-                ["03", "Record the serial number", "The serial is the most reliable year identifier. Photograph the plate so every digit is legible."],
-                ["04", "Confirm before ordering", "Send us the model and serial. We cross-reference the parts catalog and confirm fitment before dispatch."],
+                [
+                  "01",
+                  "Find the identification plate",
+                  "Look on the transom mounting bracket, usually on the port side. Some engines carry a second plate under the cowling.",
+                ],
+                [
+                  "02",
+                  "Record the model number",
+                  "The model number encodes horsepower, shaft length and generation. Write it down exactly, including suffixes.",
+                ],
+                [
+                  "03",
+                  "Record the serial number",
+                  "The serial is the most reliable year identifier. Photograph the plate so every digit is legible.",
+                ],
+                [
+                  "04",
+                  "Confirm before ordering",
+                  "Send us the model and serial. We cross-reference the parts catalog and confirm fitment before dispatch.",
+                ],
               ].map(([n, title, copy]) => (
                 <div key={n} className="flex gap-4 border border-white/10 bg-[#0c1218] p-4">
                   <span className="font-display text-2xl text-signal/80">{n}</span>
@@ -92,7 +108,8 @@ function YearGuidePage() {
               <span className="tech-label">Serial check</span>
               <h3 className="mt-2 font-display text-xl">Send us your serial</h3>
               <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">
-                Enter your serial number and our team will confirm the model year and correct parts catalog.
+                Enter your serial number and our team will confirm the model year and correct parts
+                catalog.
               </p>
               <div className="mt-4 flex gap-2">
                 <input
@@ -104,14 +121,23 @@ function YearGuidePage() {
                 />
                 <button
                   type="button"
-                  onClick={() => setResult(serial.trim() ? `Request logged for ${serial.trim().toUpperCase()}. We'll confirm the model year by email within one business day.` : "Enter a serial number first.")}
+                  onClick={() =>
+                    setResult(
+                      serial.trim()
+                        ? `Request logged for ${serial.trim().toUpperCase()}. We'll confirm the model year by email within one business day.`
+                        : "Enter a serial number first.",
+                    )
+                  }
                   className="btn-signal shrink-0"
                 >
                   <Search className="h-4 w-4" />
                 </button>
               </div>
               {result && <p className="mt-3 text-[12px] leading-relaxed text-cyan">{result}</p>}
-              <a href={storeInfo.phoneHref} className="mt-4 block font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">
+              <a
+                href={storeInfo.phoneHref}
+                className="mt-4 block font-mono text-[10px] uppercase tracking-[0.14em] text-white/40"
+              >
                 Or call {storeInfo.phone}
               </a>
             </div>
@@ -120,7 +146,12 @@ function YearGuidePage() {
               <span className="tech-label">Brands</span>
               <div className="mt-3 grid grid-cols-2 gap-1.5">
                 {outboardBrands.map((b) => (
-                  <Link key={b.slug} to="/brands/$brand" params={{ brand: b.slug }} className="text-[12.5px] text-white/55 hover:text-cyan">
+                  <Link
+                    key={b.slug}
+                    to="/brands/$brand"
+                    params={{ brand: b.slug }}
+                    className="text-[12.5px] text-white/55 hover:text-cyan"
+                  >
                     {b.name}
                   </Link>
                 ))}
@@ -133,7 +164,9 @@ function YearGuidePage() {
       <section className="border-y border-white/10 bg-[#0c1218]">
         <div className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
           <span className="tech-label">Brand notes</span>
-          <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)]">Identification by manufacturer</h2>
+          <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)]">
+            Identification by manufacturer
+          </h2>
           <div className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {notes.map((note) => (
               <div key={note.brand} className="border border-white/10 bg-[#0a0e12] p-5">
@@ -146,9 +179,9 @@ function YearGuidePage() {
           <div className="mt-8">
             <Prose>
               <p>
-                Once you know the model year, use the manufacturer pages to narrow down the correct component system.
-                If a part has been superseded, send us the original number and we will cross-reference the current
-                replacement.
+                Once you know the model year, use the manufacturer pages to narrow down the correct
+                component system. If a part has been superseded, send us the original number and we
+                will cross-reference the current replacement.
               </p>
             </Prose>
             <div className="mt-5 flex flex-wrap gap-3">

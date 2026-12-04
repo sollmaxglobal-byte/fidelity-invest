@@ -24,7 +24,15 @@ export function Logo({ compact = false }: { compact?: boolean }) {
       <span className="relative grid h-10 w-10 place-items-center border border-cyan/50 sm:h-11 sm:w-11">
         <span className="absolute inset-[5px] border border-white/15" />
         <svg viewBox="0 0 32 32" className="h-6 w-6 text-cyan" aria-hidden="true">
-          <circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.55" />
+          <circle
+            cx="16"
+            cy="16"
+            r="9"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+            opacity="0.55"
+          />
           <circle cx="16" cy="16" r="3.2" fill="currentColor" />
           <path d="M16 1v7M16 24v7M1 16h7M24 16h7" stroke="currentColor" strokeWidth="1" />
         </svg>
@@ -43,7 +51,13 @@ export function Logo({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export function TechLabel({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function TechLabel({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return <span className={`tech-label ${className}`}>{children}</span>;
 }
 
@@ -132,7 +146,9 @@ export function SectionHead({
           <TechLabel>{kicker}</TechLabel>
         </div>
         <h2 className="font-display text-[clamp(1.9rem,3.6vw,3.1rem)] leading-[0.94]">{title}</h2>
-        {copy && <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">{copy}</p>}
+        {copy && (
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">{copy}</p>
+        )}
       </div>
       {action && (
         <a
@@ -164,7 +180,13 @@ const iconMap: Record<string, typeof Cog> = {
   settings: Settings,
 };
 
-export function CategoryIcon({ name, className = "h-4 w-4" }: { name: string; className?: string }) {
+export function CategoryIcon({
+  name,
+  className = "h-4 w-4",
+}: {
+  name: string;
+  className?: string;
+}) {
   const Icon = iconMap[name] ?? Cog;
   return <Icon className={className} strokeWidth={1.4} />;
 }

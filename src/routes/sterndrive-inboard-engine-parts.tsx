@@ -36,7 +36,11 @@ function SterndrivePage() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
         <div className="grid gap-4 md:grid-cols-2">
-          <Link to="/parts/$category" params={{ category: "gearcases-parts" }} className="group relative overflow-hidden border border-white/10 bg-[#0c1218] p-6">
+          <Link
+            to="/parts/$category"
+            params={{ category: "gearcases-parts" }}
+            className="group relative overflow-hidden border border-white/10 bg-[#0c1218] p-6"
+          >
             <img
               src="https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/p/merc_v6_torquemaster_2__06929%20%281%29_category.original.png"
               alt=""
@@ -44,17 +48,24 @@ function SterndrivePage() {
             />
             <div className="relative">
               <span className="tech-label">Shop new parts</span>
-              <h2 className="mt-2 font-display text-2xl leading-tight">OEM, aftermarket & remanufactured</h2>
+              <h2 className="mt-2 font-display text-2xl leading-tight">
+                OEM, aftermarket & remanufactured
+              </h2>
               <p className="mt-3 max-w-xs text-[13px] text-white/50">
-                Browse upper and lower units, cooling components, fuel system parts and electrical parts.
+                Browse upper and lower units, cooling components, fuel system parts and electrical
+                parts.
               </p>
               <span className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">
-                Browse new parts <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
+                Browse new parts{" "}
+                <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
               </span>
             </div>
           </Link>
 
-          <Link to="/used-outboard-parts-request" className="group relative overflow-hidden border border-white/10 bg-[#0c1218] p-6">
+          <Link
+            to="/used-outboard-parts-request"
+            className="group relative overflow-hidden border border-white/10 bg-[#0c1218] p-6"
+          >
             <img
               src="https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/a/download%20%2813%29%20%281%29__40701.original.png"
               alt=""
@@ -62,12 +73,15 @@ function SterndrivePage() {
             />
             <div className="relative">
               <span className="tech-label">Request used parts</span>
-              <h2 className="mt-2 font-display text-2xl leading-tight">Need a hard-to-find part?</h2>
+              <h2 className="mt-2 font-display text-2xl leading-tight">
+                Need a hard-to-find part?
+              </h2>
               <p className="mt-3 max-w-xs text-[13px] text-white/50">
                 Submit a request and our team will check used inventory and quote new replacements.
               </p>
               <span className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
-                Submit parts request <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
+                Submit parts request{" "}
+                <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
               </span>
             </div>
           </Link>
@@ -78,7 +92,9 @@ function SterndrivePage() {
         <div className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
           <div className="mb-6">
             <span className="tech-label">Manufacturer index</span>
-            <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)]">Shop parts by manufacturer</h2>
+            <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)]">
+              Shop parts by manufacturer
+            </h2>
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
             {sterndriveBrands.map((brand) => (
@@ -89,7 +105,12 @@ function SterndrivePage() {
                 className="group flex flex-col border border-white/10 bg-[#0a0e12] transition hover:border-cyan/40"
               >
                 <div className="aspect-[16/9] overflow-hidden bg-white/[0.02]">
-                  <img src={brand.image} alt={brand.name} loading="lazy" className="h-full w-full object-contain p-5 transition duration-500 group-hover:scale-105" />
+                  <img
+                    src={brand.image}
+                    alt={brand.name}
+                    loading="lazy"
+                    className="h-full w-full object-contain p-5 transition duration-500 group-hover:scale-105"
+                  />
                 </div>
                 <div className="flex items-center justify-between border-t border-white/10 p-4">
                   <span className="text-[14px] text-white/85">{brand.name}</span>
@@ -102,12 +123,21 @@ function SterndrivePage() {
           </div>
 
           <div className="mt-6 flex flex-col gap-3 border border-white/10 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[13px] text-white/55">Need help finding the right part? Have your model, serial number or original part number ready.</p>
+            <p className="text-[13px] text-white/55">
+              Need help finding the right part? Have your model, serial number or original part
+              number ready.
+            </p>
             <div className="flex flex-wrap gap-4">
-              <a href={storeInfo.phoneHref} className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-cyan">
+              <a
+                href={storeInfo.phoneHref}
+                className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-cyan"
+              >
                 <Phone className="h-3.5 w-3.5" /> {storeInfo.phone}
               </a>
-              <a href={`mailto:${storeInfo.email}`} className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-cyan">
+              <a
+                href={`mailto:${storeInfo.email}`}
+                className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-cyan"
+              >
                 <Mail className="h-3.5 w-3.5" /> Email
               </a>
             </div>
@@ -117,18 +147,21 @@ function SterndrivePage() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
         <span className="tech-label">Technical notes</span>
-        <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)]">Sterndrive & inboard replacement parts</h2>
+        <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)]">
+          Sterndrive & inboard replacement parts
+        </h2>
         <div className="mt-4">
           <Prose>
             <p>
-              Marine Parts Warehouse offers new OEM, aftermarket and remanufactured replacement parts for sterndrive and
-              inboard marine engines. Browse MerCruiser Alpha and Bravo, OMC Cobra and Stringer, and Volvo Penta parts
-              for maintenance, repair and rebuild projects.
+              Marine Parts Warehouse offers new OEM, aftermarket and remanufactured replacement
+              parts for sterndrive and inboard marine engines. Browse MerCruiser Alpha and Bravo,
+              OMC Cobra and Stringer, and Volvo Penta parts for maintenance, repair and rebuild
+              projects.
             </p>
             <p>
-              Our selection includes sterndrive assemblies, upper and lower units, cooling components, fuel system
-              parts, electrical and ignition components, and other marine engine replacement parts. Availability and
-              compatibility vary by model.
+              Our selection includes sterndrive assemblies, upper and lower units, cooling
+              components, fuel system parts, electrical and ignition components, and other marine
+              engine replacement parts. Availability and compatibility vary by model.
             </p>
           </Prose>
         </div>

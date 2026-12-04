@@ -1,36 +1,27 @@
-# XAF Invest Hub (80)
+# OBParts — Outboard & Sterndrive Parts Store
 
-Create a professional online investment website with manual payments gateway.
+A storefront for outboard, sterndrive and inboard engine parts and used engines, rebuilt from obparts.com.
 
-Admin dashboard 
+## What's inside
 
+- **Catalog** — 258 parts across 18 categories and 18 used engines, with brand and year filters.
+- **Shopping flow** — search, category browsing, product detail with fitment notes, cart drawer with freight/free-shipping logic, and checkout.
+- **Content pages** — about, contact, FAQ, blog, brands, year guide, customer service, newsletter signup, and a used-engine request form.
 
+## Stack
 
-The currency is XAF 
-
-
-
-THE DASHBOARD SHOULD BE MOBILE FRIENDLY
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://fidelity-invest.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/c47711f5-315b-4008-944c-466307a2ea61).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+TanStack Start + React 19 + Tailwind CSS v4, built with Vite.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
 npm i
 npm run dev
+```
+
+The dev server runs on http://localhost:3000.
+
+```sh
+npm run lint
+npx tsc --noEmit
 ```

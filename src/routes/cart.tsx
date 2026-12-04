@@ -11,7 +11,18 @@ export const Route = createFileRoute("/cart")({
 });
 
 function CartPage() {
-  const { lines, subtotal, shipping, total, weight, count, setQty, remove, freeShipRemaining, freeShipProgress } = useCart();
+  const {
+    lines,
+    subtotal,
+    shipping,
+    total,
+    weight,
+    count,
+    setQty,
+    remove,
+    freeShipRemaining,
+    freeShipProgress,
+  } = useCart();
 
   const productSlug = (id: string, kind: string) => {
     if (kind === "engine") {
@@ -58,9 +69,16 @@ function CartPage() {
             </div>
             <div className="divide-y divide-white/8">
               {lines.map((line) => (
-                <div key={line.id} className="grid grid-cols-[1fr_auto] items-center gap-3 px-4 py-4 sm:grid-cols-[1fr_120px_140px_40px]">
+                <div
+                  key={line.id}
+                  className="grid grid-cols-[1fr_auto] items-center gap-3 px-4 py-4 sm:grid-cols-[1fr_120px_140px_40px]"
+                >
                   <div className="flex min-w-0 items-center gap-3">
-                    <img src={line.image} alt="" className="h-16 w-16 shrink-0 border border-white/10 object-cover" />
+                    <img
+                      src={line.image}
+                      alt=""
+                      className="h-16 w-16 shrink-0 border border-white/10 object-cover"
+                    />
                     <div className="min-w-0">
                       <Link
                         to="/product/$slug"
@@ -76,18 +94,35 @@ function CartPage() {
                   </div>
 
                   <div className="flex items-center justify-center border border-white/15">
-                    <button type="button" onClick={() => setQty(line.id, line.qty - 1)} className="grid h-8 w-8 place-items-center text-white/60 hover:text-white" aria-label="Decrease quantity">
+                    <button
+                      type="button"
+                      onClick={() => setQty(line.id, line.qty - 1)}
+                      className="grid h-8 w-8 place-items-center text-white/60 hover:text-white"
+                      aria-label="Decrease quantity"
+                    >
                       <Minus className="h-3 w-3" />
                     </button>
                     <span className="w-8 text-center font-mono text-[11px]">{line.qty}</span>
-                    <button type="button" onClick={() => setQty(line.id, line.qty + 1)} className="grid h-8 w-8 place-items-center text-white/60 hover:text-white" aria-label="Increase quantity">
+                    <button
+                      type="button"
+                      onClick={() => setQty(line.id, line.qty + 1)}
+                      className="grid h-8 w-8 place-items-center text-white/60 hover:text-white"
+                      aria-label="Increase quantity"
+                    >
                       <Plus className="h-3 w-3" />
                     </button>
                   </div>
 
-                  <span className="hidden text-right font-mono text-[13px] text-white sm:block">{money(line.price * line.qty)}</span>
+                  <span className="hidden text-right font-mono text-[13px] text-white sm:block">
+                    {money(line.price * line.qty)}
+                  </span>
 
-                  <button type="button" onClick={() => remove(line.id)} className="justify-self-end text-white/25 hover:text-signal" aria-label={`Remove ${line.name}`}>
+                  <button
+                    type="button"
+                    onClick={() => remove(line.id)}
+                    className="justify-self-end text-white/25 hover:text-signal"
+                    aria-label={`Remove ${line.name}`}
+                  >
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
@@ -102,10 +137,15 @@ function CartPage() {
               <div className="mt-4">
                 <div className="flex justify-between font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/45">
                   <span>Free shipping</span>
-                  <span>{freeShipRemaining === 0 ? "Unlocked" : `${money(freeShipRemaining)} away`}</span>
+                  <span>
+                    {freeShipRemaining === 0 ? "Unlocked" : `${money(freeShipRemaining)} away`}
+                  </span>
                 </div>
                 <div className="mt-2 h-1.5 bg-white/10">
-                  <div className="h-full bg-cyan transition-all" style={{ width: `${freeShipProgress}%` }} />
+                  <div
+                    className="h-full bg-cyan transition-all"
+                    style={{ width: `${freeShipProgress}%` }}
+                  />
                 </div>
               </div>
 
@@ -127,7 +167,10 @@ function CartPage() {
               <Link to="/checkout" className="btn-signal mt-5 w-full">
                 Proceed to checkout
               </Link>
-              <Link to="/new-outboard-parts" className="mt-2 block text-center font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 hover:text-white">
+              <Link
+                to="/new-outboard-parts"
+                className="mt-2 block text-center font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 hover:text-white"
+              >
                 Continue shopping
               </Link>
               <p className="mt-4 flex items-center justify-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">

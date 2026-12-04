@@ -1,5 +1,12 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Outlet, Link, createRootRouteWithContext, useRouter, HeadContent, Scripts } from "@tanstack/react-router";
+import {
+  Outlet,
+  Link,
+  createRootRouteWithContext,
+  useRouter,
+  HeadContent,
+  Scripts,
+} from "@tanstack/react-router";
 import { CartProvider, FitmentProvider } from "@/lib/store";
 import { SiteHeader } from "@/components/store/Header";
 import { SiteFooter, Newsletter } from "@/components/store/Footer";
@@ -11,7 +18,9 @@ import appCss from "../styles.css?url";
 function NotFoundComponent() {
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-4 text-center">
-      <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-cyan">Error 404 · Off chart</span>
+      <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-cyan">
+        Error 404 · Off chart
+      </span>
       <h1 className="mt-4 font-display text-6xl">Not found</h1>
       <p className="mt-4 text-sm text-muted-foreground">
         That page is not on the manifest. It may have moved, or the part number does not exist.
@@ -34,7 +43,9 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-4 text-center">
-      <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-signal">System fault</span>
+      <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-signal">
+        System fault
+      </span>
       <h1 className="mt-4 font-display text-4xl">This page didn't load</h1>
       <p className="mt-3 text-sm text-muted-foreground">
         Something interrupted the sequence. Try again, or return to the catalog.
@@ -72,7 +83,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "OBParts — Marine Parts Warehouse" },
       {
         property: "og:description",
-        content: "Outboard motor parts, used outboard engines and new Suzuki outboards. Since 1970.",
+        content:
+          "Outboard motor parts, used outboard engines and new Suzuki outboards. Since 1970.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

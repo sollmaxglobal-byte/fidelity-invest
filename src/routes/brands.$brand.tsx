@@ -55,7 +55,13 @@ function BrandPage() {
         title={`${brand.name} parts`}
         copy={brand.blurb}
         breadcrumbs={[
-          { label: brand.family === "sterndrive" ? "Sterndrive Parts" : "New Outboard Parts", href: brand.family === "sterndrive" ? "/sterndrive-inboard-engine-parts" : "/new-outboard-parts" },
+          {
+            label: brand.family === "sterndrive" ? "Sterndrive Parts" : "New Outboard Parts",
+            href:
+              brand.family === "sterndrive"
+                ? "/sterndrive-inboard-engine-parts"
+                : "/new-outboard-parts",
+          },
           { label: brand.name },
         ]}
         image={brand.image}
@@ -65,7 +71,9 @@ function BrandPage() {
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
             <span className="tech-label">System index</span>
-            <h2 className="mt-2 font-display text-[clamp(1.6rem,3vw,2.4rem)]">Shop {brand.name} by component</h2>
+            <h2 className="mt-2 font-display text-[clamp(1.6rem,3vw,2.4rem)]">
+              Shop {brand.name} by component
+            </h2>
           </div>
           <a
             href={storeInfo.phoneHref}
@@ -96,8 +104,12 @@ function BrandPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080d12] via-[#080d12]/40 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3">
                   <div>
-                    <p className="font-mono text-[8.5px] uppercase tracking-[0.16em] text-cyan/80">{count} parts</p>
-                    <h3 className="mt-1 font-display text-[13px] leading-tight text-white">{c.name}</h3>
+                    <p className="font-mono text-[8.5px] uppercase tracking-[0.16em] text-cyan/80">
+                      {count} parts
+                    </p>
+                    <h3 className="mt-1 font-display text-[13px] leading-tight text-white">
+                      {c.name}
+                    </h3>
                   </div>
                   <CategoryIcon name={c.icon} className="h-4 w-4 shrink-0 text-white/40" />
                 </div>
@@ -112,17 +124,20 @@ function BrandPage() {
           <div className="grid gap-10 lg:grid-cols-[1.4fr_0.6fr]">
             <div>
               <span className="tech-label">Manufacturer notes</span>
-              <h2 className="mt-2 font-display text-[clamp(1.6rem,3vw,2.3rem)]">{brand.name} engine parts</h2>
+              <h2 className="mt-2 font-display text-[clamp(1.6rem,3vw,2.3rem)]">
+                {brand.name} engine parts
+              </h2>
               <Prose>
                 <p>{copy[brand.slug] ?? brand.blurb}</p>
                 <p>
-                  Categories include powerheads and short blocks, gearcases and rebuild kits, cooling components,
-                  electrical parts, fuel and intake systems, ignition components, oiling systems, mid-section and
-                  tilt/trim assemblies, propellers and hub kits, maintenance kits, and steering and control hardware.
+                  Categories include powerheads and short blocks, gearcases and rebuild kits,
+                  cooling components, electrical parts, fuel and intake systems, ignition
+                  components, oiling systems, mid-section and tilt/trim assemblies, propellers and
+                  hub kits, maintenance kits, and steering and control hardware.
                 </p>
                 <p>
-                  Need help confirming fitment? Use our year guide or contact our customer service team with your
-                  engine's model and serial number.
+                  Need help confirming fitment? Use our year guide or contact our customer service
+                  team with your engine's model and serial number.
                 </p>
               </Prose>
             </div>
@@ -130,7 +145,8 @@ function BrandPage() {
               <span className="tech-label">Fitment support</span>
               <h3 className="mt-2 font-display text-xl leading-tight">Not sure of the year?</h3>
               <p className="mt-3 text-[13px] leading-relaxed text-white/50">
-                Our year guide maps serial-number ranges to model years for every major manufacturer.
+                Our year guide maps serial-number ranges to model years for every major
+                manufacturer.
               </p>
               <Link to="/year-guide" className="btn-ghost mt-4 w-full">
                 Open year guide

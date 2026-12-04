@@ -54,8 +54,7 @@ function UsedEnginesPage() {
         title={
           <>
             Used outboard motors
-            <br />
-            & engines for sale
+            <br />& engines for sale
           </>
         }
         copy="Explore our current selection of inspected used Yamaha, Mercury, Suzuki, Johnson & Evinrude and Honda outboard motors. View detailed photos, compression readings, engine specifications and running videos when available."
@@ -143,23 +142,27 @@ function UsedEnginesPage() {
             <Truck className="h-5 w-5 text-cyan" />
             <h3 className="mt-3 font-display text-base">Freight & local pickup</h3>
             <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">
-              Shipping is available from Scottsville, Kentucky. Contact our team for a freight quote to your ZIP code.
-              Local pickup is welcome.
+              Shipping is available from Scottsville, Kentucky. Contact our team for a freight quote
+              to your ZIP code. Local pickup is welcome.
             </p>
           </div>
           <div>
             <h3 className="font-display text-base">Sold as-is</h3>
             <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">
-              Used outboard motors are sold as-is with no returns under our used-engine policy. Review photos,
-              compression readings and running videos before purchase.
+              Used outboard motors are sold as-is with no returns under our used-engine policy.
+              Review photos, compression readings and running videos before purchase.
             </p>
           </div>
           <div>
             <h3 className="font-display text-base">Trade-ins accepted</h3>
             <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">
-              We accept trades on local pickups only. Bring your engine to our Kentucky location for evaluation.
+              We accept trades on local pickups only. Bring your engine to our Kentucky location for
+              evaluation.
             </p>
-            <Link to="/contact" className="mt-3 inline-block font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">
+            <Link
+              to="/contact"
+              className="mt-3 inline-block font-mono text-[10px] uppercase tracking-[0.16em] text-cyan"
+            >
               Ask about a trade →
             </Link>
           </div>

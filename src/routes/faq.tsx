@@ -42,12 +42,20 @@ function FaqPage() {
                   className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                 >
                   <span className="flex gap-3">
-                    <span className="font-mono text-[10px] text-cyan/70">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-mono text-[10px] text-cyan/70">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     <span className="text-[14px] text-white/85">{faq.q}</span>
                   </span>
-                  <ChevronDown className={`h-4 w-4 shrink-0 text-white/35 transition ${open === i ? "rotate-180 text-cyan" : ""}`} />
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-white/35 transition ${open === i ? "rotate-180 text-cyan" : ""}`}
+                  />
                 </button>
-                {open === i && <p className="px-5 pb-5 pl-[3.1rem] text-[13.5px] leading-relaxed text-white/55">{faq.a}</p>}
+                {open === i && (
+                  <p className="px-5 pb-5 pl-[3.1rem] text-[13.5px] leading-relaxed text-white/55">
+                    {faq.a}
+                  </p>
+                )}
               </div>
             ))}
           </div>
@@ -59,13 +67,18 @@ function FaqPage() {
                 <a href={storeInfo.phoneHref} className="flex items-center gap-2 text-cyan">
                   <Phone className="h-4 w-4" /> {storeInfo.phone}
                 </a>
-                <a href={`mailto:${storeInfo.email}`} className="flex items-center gap-2 break-all text-white/60 hover:text-cyan">
+                <a
+                  href={`mailto:${storeInfo.email}`}
+                  className="flex items-center gap-2 break-all text-white/60 hover:text-cyan"
+                >
                   <Mail className="h-4 w-4 shrink-0" /> {storeInfo.email}
                 </a>
                 <p className="flex items-start gap-2 text-white/60">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan/70" /> {storeInfo.address}
                 </p>
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/30">{storeInfo.hours}</p>
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/30">
+                  {storeInfo.hours}
+                </p>
               </div>
             </div>
 
@@ -79,7 +92,11 @@ function FaqPage() {
                   ["Sterndrive & inboard parts", "/sterndrive-inboard-engine-parts"],
                   ["The Outboard Blog", "/blog"],
                 ].map(([label, href]) => (
-                  <Link key={href} to={href} className="block text-[13px] text-white/55 hover:text-cyan">
+                  <Link
+                    key={href}
+                    to={href}
+                    className="block text-[13px] text-white/55 hover:text-cyan"
+                  >
                     {label} →
                   </Link>
                 ))}

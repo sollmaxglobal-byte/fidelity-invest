@@ -18,10 +18,26 @@ export const Route = createFileRoute("/about")({
 });
 
 const timeline = [
-  ["1970", "The warehouse opens", "Marine Parts Warehouse begins serving boat owners in south-central Kentucky."],
-  ["1990s", "Used inventory grows", "A dedicated used-parts inventory is built for engines that are no longer supported by OEM catalogs."],
-  ["2000s", "National distribution", "New and remanufactured components ship nationwide through UPS and FedEx."],
-  ["Today", "Authorized Suzuki dealer", "Portable Suzuki outboards sold online; larger repowers rigged and installed in Scottsville."],
+  [
+    "1970",
+    "The warehouse opens",
+    "Marine Parts Warehouse begins serving boat owners in south-central Kentucky.",
+  ],
+  [
+    "1990s",
+    "Used inventory grows",
+    "A dedicated used-parts inventory is built for engines that are no longer supported by OEM catalogs.",
+  ],
+  [
+    "2000s",
+    "National distribution",
+    "New and remanufactured components ship nationwide through UPS and FedEx.",
+  ],
+  [
+    "Today",
+    "Authorized Suzuki dealer",
+    "Portable Suzuki outboards sold online; larger repowers rigged and installed in Scottsville.",
+  ],
 ];
 
 function AboutPage() {
@@ -45,28 +61,32 @@ function AboutPage() {
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <span className="tech-label">The operation</span>
-            <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)]">Precision parts, human support</h2>
+            <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)]">
+              Precision parts, human support
+            </h2>
             <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-white/60">
               <p>
-                Marine Parts Warehouse has served boat owners and marine repair shops since 1970. Our family-operated
-                business offers new, used and remanufactured outboard motor parts, including powerheads, lower units and
-                engine repair components.
+                Marine Parts Warehouse has served boat owners and marine repair shops since 1970.
+                Our family-operated business offers new, used and remanufactured outboard motor
+                parts, including powerheads, lower units and engine repair components.
               </p>
               <p>
-                We also offer used outboard motors, new Suzuki outboards and sterndrive parts to help keep you on the
-                water. Every used engine is photographed and inspected, and every new order is checked for fitment before
-                it leaves the building.
+                We also offer used outboard motors, new Suzuki outboards and sterndrive parts to
+                help keep you on the water. Every used engine is photographed and inspected, and
+                every new order is checked for fitment before it leaves the building.
               </p>
               <p>
-                We are not a service center. We sell parts and used outboard motors — and we are very good at identifying
-                the right one.
+                We are not a service center. We sell parts and used outboard motors — and we are
+                very good at identifying the right one.
               </p>
             </div>
 
             <div className="mt-8 space-y-3">
               {timeline.map(([year, title, copy]) => (
                 <div key={year} className="flex gap-5 border-l border-cyan/30 pl-5">
-                  <span className="w-14 shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-cyan">{year}</span>
+                  <span className="w-14 shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-cyan">
+                    {year}
+                  </span>
                   <div>
                     <h3 className="font-display text-base">{title}</h3>
                     <p className="mt-1 text-[12.5px] leading-relaxed text-white/50">{copy}</p>
@@ -91,10 +111,15 @@ function AboutPage() {
                 <a href={storeInfo.phoneHref} className="flex items-center gap-2 text-cyan">
                   <Phone className="h-4 w-4" /> {storeInfo.phone}
                 </a>
-                <a href={`mailto:${storeInfo.email}`} className="flex items-center gap-2 break-all hover:text-cyan">
+                <a
+                  href={`mailto:${storeInfo.email}`}
+                  className="flex items-center gap-2 break-all hover:text-cyan"
+                >
                   <Mail className="h-4 w-4 shrink-0" /> {storeInfo.email}
                 </a>
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/30">{storeInfo.hours}</p>
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/30">
+                  {storeInfo.hours}
+                </p>
               </div>
               <Link to="/contact" className="btn-ghost mt-4 w-full">
                 Contact the team <ArrowRight className="h-3.5 w-3.5" />

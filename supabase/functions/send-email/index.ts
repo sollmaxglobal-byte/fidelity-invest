@@ -7,23 +7,17 @@ const cors = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-async function sendBroadcast(
-  recipients: string[],
-  subject: string | undefined,
-  html: string,
-) {
+async function sendBroadcast(recipients: string[], subject: string | undefined, html: string) {
   const url = Deno.env.get("SUPABASE_URL")!;
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   const admin = createClient(url, serviceKey);
 
-  const { data: settings } = await admin
-    .from("app_settings")
-    .select("*")
-    .eq("id", 1)
-    .maybeSingle();
+  const { data: settings } = await admin.from("app_settings").select("*").eq("id", 1).maybeSingle();
   if (!settings?.smtp_host || !settings?.smtp_user || !settings?.smtp_password) {
     return new Response(
-      JSON.stringify({ error: "SMTP not configured. Open Admin → Settings to add SMTP credentials." }),
+      JSON.stringify({
+        error: "SMTP not configured. Open Admin → Settings to add SMTP credentials.",
+      }),
       { status: 400, headers: { ...cors, "Content-Type": "application/json" } },
     );
   }
@@ -146,15 +140,19 @@ Deno.serve(async (req) => {
       const recipients = [
         ...new Set(
           to
-            .map((r: unknown) => String(r ?? "").trim().toLowerCase())
+            .map((r: unknown) =>
+              String(r ?? "")
+                .trim()
+                .toLowerCase(),
+            )
             .filter((r: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r)),
         ),
       ];
       if (!recipients.length || !customHtml) {
-        return new Response(
-          JSON.stringify({ error: "recipients array and html required" }),
-          { status: 400, headers: { ...cors, "Content-Type": "application/json" } },
-        );
+        return new Response(JSON.stringify({ error: "recipients array and html required" }), {
+          status: 400,
+          headers: { ...cors, "Content-Type": "application/json" },
+        });
       }
       return await sendBroadcast(recipients, customSubject, customHtml);
     }

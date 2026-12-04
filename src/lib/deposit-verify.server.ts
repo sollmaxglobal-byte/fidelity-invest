@@ -30,13 +30,19 @@ async function aiFetch(body: unknown, attempt = 0): Promise<Response> {
 }
 
 /** Extract a transaction reference and amount from a forwarded mobile-money SMS. */
-async function readSms(rawText: string): Promise<{ transaction_id: string | null; amount: number | null }> {
+async function readSms(
+  rawText: string,
+): Promise<{ transaction_id: string | null; amount: number | null }> {
   const res = await aiFetch({
     model: MODEL,
     temperature: 0,
     max_tokens: 160,
     messages: [
-      { role: "system", content: "Extract payment data from Cameroon mobile-money SMS. Return JSON only with keys transaction_id and amount. Use the operator transaction/reference ID, never a platform ID. Amount must be a plain number." },
+      {
+        role: "system",
+        content:
+          "Extract payment data from Cameroon mobile-money SMS. Return JSON only with keys transaction_id and amount. Use the operator transaction/reference ID, never a platform ID. Amount must be a plain number.",
+      },
       { role: "user", content: rawText.slice(0, 4000) },
     ],
   });
@@ -45,7 +51,12 @@ async function readSms(rawText: string): Promise<{ transaction_id: string | null
   const match = (body.choices?.[0]?.message?.content ?? "").match(/\{[\s\S]*\}/);
   if (!match) throw new Error("AI SMS extraction returned no JSON");
   const parsed = JSON.parse(match[0]) as { transaction_id?: unknown; amount?: unknown };
-  return { transaction_id: typeof parsed.transaction_id === "string" ? parsed.transaction_id : null, amount: parseAmount(typeof parsed.amount === "number" || typeof parsed.amount === "string" ? parsed.amount : null) };
+  return {
+    transaction_id: typeof parsed.transaction_id === "string" ? parsed.transaction_id : null,
+    amount: parseAmount(
+      typeof parsed.amount === "number" || typeof parsed.amount === "string" ? parsed.amount : null,
+    ),
+  };
 }
 
 /** Read a payment screenshot and extract the transaction details. */

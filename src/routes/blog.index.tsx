@@ -37,8 +37,15 @@ function BlogIndexPage() {
       <section className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {blogPosts.map((post) => (
-            <article key={post.slug} className="group flex flex-col border border-white/10 bg-[#0c1218] transition hover:border-cyan/40">
-              <Link to="/blog/$slug" params={{ slug: post.slug }} className="relative block overflow-hidden">
+            <article
+              key={post.slug}
+              className="group flex flex-col border border-white/10 bg-[#0c1218] transition hover:border-cyan/40"
+            >
+              <Link
+                to="/blog/$slug"
+                params={{ slug: post.slug }}
+                className="relative block overflow-hidden"
+              >
                 <img
                   src={post.image}
                   alt={post.title}
@@ -53,10 +60,16 @@ function BlogIndexPage() {
                 <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/30">
                   {post.date} · {post.author}
                 </p>
-                <Link to="/blog/$slug" params={{ slug: post.slug }} className="mt-2 font-display text-lg leading-tight text-white/90 hover:text-white">
+                <Link
+                  to="/blog/$slug"
+                  params={{ slug: post.slug }}
+                  className="mt-2 font-display text-lg leading-tight text-white/90 hover:text-white"
+                >
                   {post.title}
                 </Link>
-                <p className="mt-2 line-clamp-3 flex-1 text-[12.5px] leading-relaxed text-white/50">{post.excerpt}</p>
+                <p className="mt-2 line-clamp-3 flex-1 text-[12.5px] leading-relaxed text-white/50">
+                  {post.excerpt}
+                </p>
                 <Link
                   to="/blog/$slug"
                   params={{ slug: post.slug }}

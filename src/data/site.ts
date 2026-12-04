@@ -30,7 +30,8 @@ export const categories: Category[] = [
     slug: "gearcases-parts",
     name: "Gearcases & Parts",
     short: "Gearcases",
-    description: "Complete gearcases, rebuild kits, gearsets, bearing carriers, seal kits and skegs.",
+    description:
+      "Complete gearcases, rebuild kits, gearsets, bearing carriers, seal kits and skegs.",
     image: `${CDN}/1280x1280/p/merc_v6_torquemaster_2__06929%20%281%29_category.original.png`,
     icon: "gear",
   },
@@ -46,7 +47,8 @@ export const categories: Category[] = [
     slug: "electrical-system",
     name: "Electrical System",
     short: "Electrical",
-    description: "Starters, solenoids, alternators, sensors, switches, battery cables and harnesses.",
+    description:
+      "Starters, solenoids, alternators, sensors, switches, battery cables and harnesses.",
     image: `${CDN}/1280x1280/j/d0e8c482-50ad-4118-a853-9b1d531e3a0b.5d845d5a612c0058d0a96d98548205c4__77752.original_category.original.jpg`,
     icon: "bolt",
   },
@@ -179,21 +181,24 @@ export const brands: Brand[] = [
   {
     slug: "mercruiser",
     name: "MerCruiser",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/dddddfgrt.png?t=1755634919",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/dddddfgrt.png?t=1755634919",
     blurb: "Alpha and Bravo sterndrive parts, cooling, fuel and electrical components.",
     family: "sterndrive",
   },
   {
     slug: "omc",
     name: "OMC",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/frfrgtrgt.jpg?t=1755634611",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/frfrgtrgt.jpg?t=1755634611",
     blurb: "OMC Cobra and Stringer sterndrive replacement parts.",
     family: "sterndrive",
   },
   {
     slug: "volvo-penta",
     name: "Volvo Penta",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/efefefefefefeefe.png?t=1736523844",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/efefefefefefeefe.png?t=1736523844",
     blurb: "Volvo Penta sterndrive and inboard engine parts for maintenance and rebuilds.",
     family: "sterndrive",
   },
@@ -207,31 +212,36 @@ export const heroCategories = [
   {
     name: "Outboard Parts",
     href: "/new-outboard-parts",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/fgfgfg.png?t=1755199935",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/fgfgfg.png?t=1755199935",
     note: "OEM & aftermarket",
   },
   {
     name: "Used Outboards",
     href: "/used-outboard-engines",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/4r4r4r4r4r4r4r4.jpg?t=1755201859",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/4r4r4r4r4r4r4r4.jpg?t=1755201859",
     note: "Inspected & pre-owned",
   },
   {
     name: "Sterndrive Parts",
     href: "/sterndrive-inboard-engine-parts",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/ddddddddddd.png?t=1755200085",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/ddddddddddd.png?t=1755200085",
     note: "MerCruiser · OMC · Volvo",
   },
   {
     name: "New Suzuki Outboards",
     href: "/new-outboard-motors",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/twin-suzuki-outboards-on-blue.png?t=1794500369",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/twin-suzuki-outboards-on-blue.png?t=1794500369",
     note: "Authorized dealer",
   },
   {
     name: "Used Outboard Parts Request",
     href: "/used-outboard-parts-request",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/marine-outboard-component-trio.png?t=1794590188",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/marine-outboard-component-trio.png?t=1794590188",
     note: "Hard-to-find inventory",
   },
 ];
@@ -243,7 +253,8 @@ export const promos = [
     copy: "Suppress destructive galvanic corrosion at the source. Patent-pending protection with a money-back guarantee.",
     cta: "Shop now",
     href: "/parts/cooling-system",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/a/download%20%2813%29%20%281%29__40701.original.png",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/a/download%20%2813%29%20%281%29__40701.original.png",
   },
   {
     tag: "Authorized Suzuki Marine",
@@ -251,7 +262,8 @@ export const promos = [
     copy: "Suzuki Marine is the industry leader, backed by a 7-year warranty. Repower with confidence.",
     cta: "Shop now",
     href: "/new-outboard-motors",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/df175-transparent.png?t=1789406886",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/df175-transparent.png?t=1789406886",
   },
   {
     tag: "Product Spotlight",
@@ -259,7 +271,8 @@ export const promos = [
     copy: "EMP Marine Products — a trusted brand for 40 years. American made with a 2-year warranty.",
     cta: "Shop EMP",
     href: "/parts/fuel-intake-systems",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/e/600-197__39707%20%283%29%20%281%29_category.original.png",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/e/600-197__39707%20%283%29%20%281%29_category.original.png",
   },
   {
     tag: "C.A.S.T. for Kids Foundation",
@@ -267,7 +280,8 @@ export const promos = [
     copy: "Enriching the lives of children with special needs through fishing.",
     cta: "Donate now",
     href: "/contact",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/334434.jpg?t=1737051959",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/334434.jpg?t=1737051959",
   },
   {
     tag: "Fishbrain",
@@ -275,7 +289,8 @@ export const promos = [
     copy: "Find new fishing spots, get local intel and connect with 15 million anglers.",
     cta: "Download now",
     href: "/blog",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/choosing-a-towable-tube-cover.jpg?t=1736609141",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/choosing-a-towable-tube-cover.jpg?t=1736609141",
   },
   {
     tag: "Outboard Trader",
@@ -283,7 +298,8 @@ export const promos = [
     copy: "Almost 100,000 boaters trade outboard parts on Facebook with Outboard Trader.",
     cta: "Join now",
     href: "/contact",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/40-hp-tiller-transparent.png?t=1787944409",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/40-hp-tiller-transparent.png?t=1787944409",
   },
   {
     tag: "The Outboard Blog",
@@ -291,7 +307,8 @@ export const promos = [
     copy: "Owning an outboard requires attention and care. Our blog is here to help with helpful tips.",
     cta: "Read the blog",
     href: "/blog",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/df75atl-black-diagonal-from2023my.png?t=1789138776",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/df75atl-black-diagonal-from2023my.png?t=1789138776",
   },
   {
     tag: "Sterndrive Trader",
@@ -299,7 +316,8 @@ export const promos = [
     copy: "A free Facebook group to post, search and sell sterndrive and inboard engine parts.",
     cta: "Join now",
     href: "/sterndrive-inboard-engine-parts",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/p/merc_v6_torquemaster_2__06929%20%281%29_category.original.png",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/p/merc_v6_torquemaster_2__06929%20%281%29_category.original.png",
   },
 ];
 
@@ -321,7 +339,8 @@ export const blogPosts: BlogPost[] = [
       "If you own a boat powered by a Yamaha 4-stroke outboard, you already know the thrill of pure power over water. Here is how to wake it up properly.",
     author: "Brian Whiteside",
     date: "October 13, 2025",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/2560w/uploaded_images/yamaha-4-stroke-outboard-season-breakout.jpg?t=1760367469",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/2560w/uploaded_images/yamaha-4-stroke-outboard-season-breakout.jpg?t=1760367469",
     body: [
       "After months under a cover, a Yamaha four-stroke needs more than a turn of the key. Fuel stabilizer only goes so far: old fuel, a dry impeller and a corroded battery terminal are the three most common reasons a season starts badly.",
       "Begin with the fuel system. Drain or refresh the fuel, inspect the primer bulb and replace the fuel/water separator. On EFI models, check the VST filter screen and the low-pressure pump inlet for varnish. If the engine cranked but would not catch last autumn, the injectors are the first suspect.",
@@ -336,7 +355,8 @@ export const blogPosts: BlogPost[] = [
       "The first warm days of spring stir excitement for boat owners. A methodical breakout keeps your Mercury or Mariner running all season.",
     author: "Brian Whiteside",
     date: "October 8, 2025",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/2560w/uploaded_images/mercury-mariner-outboard-season-breakout-guide.jpg?t=1760786242",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/2560w/uploaded_images/mercury-mariner-outboard-season-breakout-guide.jpg?t=1760786242",
     body: [
       "Mercury and Mariner owners face a split checklist: carbureted two-strokes and modern EFI four-strokes age differently. Start by confirming which fuel and oil system you actually have before ordering parts.",
       "For carbureted engines, pull the bowls and inspect for ethanol residue. A carburetor kit with fresh gaskets, needles and seats solves most hard-start complaints. Sync the throttle linkage and set the idle mixture with the engine warm and in the water, not on muffs.",
@@ -351,7 +371,8 @@ export const blogPosts: BlogPost[] = [
       "After months of winter storage, your Suzuki outboard needs a proper season breakout to ensure peak performance.",
     author: "Brian Whiteside",
     date: "October 4, 2025",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/2560w/uploaded_images/suzuki-outboard-season-breakout-guide.jpg?t=1759904180",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/2560w/uploaded_images/suzuki-outboard-season-breakout-guide.jpg?t=1759904180",
     body: [
       "Suzuki's DF series is famously durable, but durability depends on clean fuel and cool water. Begin with a full visual inspection of the cowling, hoses and wiring harness for rodent damage.",
       "Replace the water pump impeller every season or every 100 hours. Inspect the thermostat housing for salt buildup, and flush the powerhead thoroughly after the first saltwater run.",
@@ -365,7 +386,8 @@ export const blogPosts: BlogPost[] = [
       "The lower unit translates engine power into motion, and it lives underwater. Here is how to choose seals and bearings that last.",
     author: "Brian Whiteside",
     date: "September 24, 2025",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/2560w/uploaded_images/best-marine-seals-bearings-for-gearcase-repairs-1-.jpg?t=1758711298",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/2560w/uploaded_images/best-marine-seals-bearings-for-gearcase-repairs-1-.jpg?t=1758711298",
     body: [
       "A gearcase rebuild succeeds or fails on tolerances. Start with the factory service manual for your exact model, then measure shaft runout, gear backlash and bearing preload before ordering parts.",
       "Use marine-grade seals with stainless garter springs. Cheap seals fail in saltwater within a season. Replace every O-ring and seal you disturb, and lubricate lips with gear lube during assembly.",
@@ -379,7 +401,8 @@ export const blogPosts: BlogPost[] = [
       "You are out on the water and your outboard starts making a noise you have never heard before. Here is what it means.",
     author: "Brian Whiteside",
     date: "September 20, 2025",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/2560w/uploaded_images/signs-your-outboard-gearcase-needs-a-rebuild-1.jpg?t=1758358888",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/2560w/uploaded_images/signs-your-outboard-gearcase-needs-a-rebuild-1.jpg?t=1758358888",
     body: [
       "Metal in the gear lube, a whine that follows engine speed, or a prop shaft with visible play all point to internal wear. Catch these early and a rebuild kit is enough; ignore them and you will replace the case.",
       "Milky lubricant means water intrusion. Pressure-test before you assume the worst, then replace the seals and inspect the bearings for pitting.",
@@ -393,7 +416,8 @@ export const blogPosts: BlogPost[] = [
       "Winterizing a 2-stroke outboard is not the hardest thing you will do this off-season, and every hour invested pays back in spring.",
     author: "Brian Whiteside",
     date: "September 12, 2025",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/2560w/uploaded_images/how-to-winterize-a-2-stroke-outboard-motor-1.jpg?t=1758359105",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/2560w/uploaded_images/how-to-winterize-a-2-stroke-outboard-motor-1.jpg?t=1758359105",
     body: [
       "Run the engine on a flush attachment with a fuel stabilizer until it reaches operating temperature, then fog the cylinders through the intake until the engine stalls.",
       "Drain the carburetor bowls, change the gear lube, and grease every zerk fitting. Remove the propeller and inspect the shaft for fishing line.",
@@ -450,56 +474,104 @@ export const suzukiRanges = [
     name: "2.5–30 HP Portables",
     copy: "Portable four-stroke outboards online for tenders, fishing boats, inflatables and small boats.",
     note: "Online purchase · Nationwide shipping",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/df40atl-rc-white-diagonal-from2021my.jpg?t=1787944574",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/df40atl-rc-white-diagonal-from2021my.jpg?t=1787944574",
     hp: "2.5–30",
   },
   {
     name: "40–90 HP Mid-Size",
     copy: "Suzuki 40, 50, 60, 75 and 90 HP models for pontoons, fishing boats and mid-size repowers.",
     note: "Controls & rigging · Trade-in options",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/df75atl-black-diagonal-from2023my.png?t=1789138776",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/df75atl-black-diagonal-from2023my.png?t=1789138776",
     hp: "40–90",
   },
   {
     name: "115–200 HP Inline 4",
     copy: "115, 140, 150, 175 and 200 HP Inline 4 options for pontoons, bay boats and repowers.",
     note: "Mechanical & digital control options",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/df175-transparent.png?t=1789406886",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/df175-transparent.png?t=1789406886",
     hp: "115–200",
   },
   {
     name: "200–300 HP V6",
     copy: "Suzuki 200, 225, 250 and 300 HP V6 engines for larger boats and repower projects.",
     note: "Multiple engine & rigging configurations",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/df250-yay-qtr.jpg?t=1789498314",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/df250-yay-qtr.jpg?t=1789498314",
     hp: "200–300",
   },
   {
     name: "300–350 HP Dual Prop",
     copy: "300 and 350 HP Dual Prop options for offshore boats and premium repowers.",
     note: "Dual Prop · Precision Control",
-    image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/df350a-rc-black-diagonal-from2023my.jpg?t=1790101938",
+    image:
+      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/df350a-rc-black-diagonal-from2023my.jpg?t=1790101938",
     hp: "300–350",
   },
 ];
 
 export const suzukiSteps = [
-  { n: "01", title: "Choose Horsepower", copy: "Start with your boat's horsepower rating, size, weight and intended use." },
-  { n: "02", title: "Match the Transom", copy: "Select the correct shaft length and engine configuration." },
-  { n: "03", title: "Choose Your Rigging", copy: "Match controls, steering, gauges and propeller options." },
-  { n: "04", title: "Complete the Setup", copy: "Our team reviews the engine and rigging package with you." },
+  {
+    n: "01",
+    title: "Choose Horsepower",
+    copy: "Start with your boat's horsepower rating, size, weight and intended use.",
+  },
+  {
+    n: "02",
+    title: "Match the Transom",
+    copy: "Select the correct shaft length and engine configuration.",
+  },
+  {
+    n: "03",
+    title: "Choose Your Rigging",
+    copy: "Match controls, steering, gauges and propeller options.",
+  },
+  {
+    n: "04",
+    title: "Complete the Setup",
+    copy: "Our team reviews the engine and rigging package with you.",
+  },
 ];
 
 export const suzukiFaqs = [
-  { q: "Can I buy a new Suzuki outboard online?", a: "Suzuki portable outboards through 30 HP can be purchased through our online store. Larger Suzuki outboards are handled as dealership-supported repower and installation packages." },
-  { q: "Do you ship Suzuki outboard motors?", a: "We offer nationwide shipping on Suzuki portable outboards through 30 HP. Larger engines are configured through our dealership as repower packages." },
-  { q: "Which horsepower ranges can I explore?", a: "Shop portables from 2.5–30 HP and explore 40–90 HP, 115–200 HP Inline 4, 200–300 HP V6, 300–350 HP Dual Prop and Suzuki Stealth." },
-  { q: "How do I choose the correct horsepower?", a: "Start with your boat manufacturer's horsepower rating, then consider boat size, weight, intended use and current performance." },
-  { q: "What is the difference between V6 and Dual Prop?", a: "Our 200–300 HP V6 section covers single-propeller configurations. The 300–350 HP Dual Prop section covers Suzuki's contra-rotating dual-propeller models." },
-  { q: "What shaft length do I need?", a: "Shaft length must match your transom and engine mounting configuration. Available shaft lengths vary by model." },
-  { q: "Can I repower from another engine brand?", a: "Often, yes. Switching brands may require new controls, gauges, wiring or other rigging components." },
-  { q: "Do you install Suzuki outboards?", a: "Yes. Marine Parts Warehouse provides Suzuki outboard installation and repower services in Scottsville, Kentucky." },
-  { q: "Can I trade in my current outboard?", a: "Yes. Our repower request process can include the details and photos needed to review a possible trade-in." },
+  {
+    q: "Can I buy a new Suzuki outboard online?",
+    a: "Suzuki portable outboards through 30 HP can be purchased through our online store. Larger Suzuki outboards are handled as dealership-supported repower and installation packages.",
+  },
+  {
+    q: "Do you ship Suzuki outboard motors?",
+    a: "We offer nationwide shipping on Suzuki portable outboards through 30 HP. Larger engines are configured through our dealership as repower packages.",
+  },
+  {
+    q: "Which horsepower ranges can I explore?",
+    a: "Shop portables from 2.5–30 HP and explore 40–90 HP, 115–200 HP Inline 4, 200–300 HP V6, 300–350 HP Dual Prop and Suzuki Stealth.",
+  },
+  {
+    q: "How do I choose the correct horsepower?",
+    a: "Start with your boat manufacturer's horsepower rating, then consider boat size, weight, intended use and current performance.",
+  },
+  {
+    q: "What is the difference between V6 and Dual Prop?",
+    a: "Our 200–300 HP V6 section covers single-propeller configurations. The 300–350 HP Dual Prop section covers Suzuki's contra-rotating dual-propeller models.",
+  },
+  {
+    q: "What shaft length do I need?",
+    a: "Shaft length must match your transom and engine mounting configuration. Available shaft lengths vary by model.",
+  },
+  {
+    q: "Can I repower from another engine brand?",
+    a: "Often, yes. Switching brands may require new controls, gauges, wiring or other rigging components.",
+  },
+  {
+    q: "Do you install Suzuki outboards?",
+    a: "Yes. Marine Parts Warehouse provides Suzuki outboard installation and repower services in Scottsville, Kentucky.",
+  },
+  {
+    q: "Can I trade in my current outboard?",
+    a: "Yes. Our repower request process can include the details and photos needed to review a possible trade-in.",
+  },
 ];
 
 export const storeInfo = {

@@ -12,7 +12,10 @@ export const Route = createFileRoute("/parts/$category")({
     return {
       meta: [
         { title: `${category?.name ?? "Outboard Parts"} — OBParts` },
-        { name: "description", content: category?.description ?? "Shop outboard motor parts at OBParts." },
+        {
+          name: "description",
+          content: category?.description ?? "Shop outboard motor parts at OBParts.",
+        },
       ],
     };
   },
@@ -76,7 +79,10 @@ function CategoryPage() {
         title={category.name}
         copy={category.description}
         image={category.image}
-        breadcrumbs={[{ label: "New Outboard Parts", href: "/new-outboard-parts" }, { label: category.name }]}
+        breadcrumbs={[
+          { label: "New Outboard Parts", href: "/new-outboard-parts" },
+          { label: category.name },
+        ]}
       >
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
@@ -109,12 +115,15 @@ function CategoryPage() {
               className="flex w-full items-center justify-between border border-white/15 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-white/70 lg:hidden"
             >
               <span className="flex items-center gap-2">
-                <SlidersHorizontal className="h-3.5 w-3.5" /> Filters {activeFilters > 0 && `(${activeFilters})`}
+                <SlidersHorizontal className="h-3.5 w-3.5" /> Filters{" "}
+                {activeFilters > 0 && `(${activeFilters})`}
               </span>
               <ChevronDown className={`h-4 w-4 transition ${filtersOpen ? "rotate-180" : ""}`} />
             </button>
 
-            <div className={`${filtersOpen ? "block" : "hidden"} mt-3 border border-white/10 bg-[#0c1218] p-4 lg:mt-0 lg:block`}>
+            <div
+              className={`${filtersOpen ? "block" : "hidden"} mt-3 border border-white/10 bg-[#0c1218] p-4 lg:mt-0 lg:block`}
+            >
               <div className="flex items-center justify-between">
                 <span className="tech-label">Refine</span>
                 {activeFilters > 0 && (
@@ -133,15 +142,32 @@ function CategoryPage() {
               </div>
 
               <div className="mt-5">
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-white/40">Brand</p>
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-white/40">
+                  Brand
+                </p>
                 <div className="mt-2 space-y-1.5">
                   <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-white/65">
-                    <input type="radio" name="brand" checked={brand === "all"} onChange={() => setBrand("all")} className="accent-[#00D1FF]" />
+                    <input
+                      type="radio"
+                      name="brand"
+                      checked={brand === "all"}
+                      onChange={() => setBrand("all")}
+                      className="accent-[#00D1FF]"
+                    />
                     All brands
                   </label>
                   {brandOptions.map((b) => (
-                    <label key={b} className="flex cursor-pointer items-center gap-2 text-[12.5px] text-white/65">
-                      <input type="radio" name="brand" checked={brand === b} onChange={() => setBrand(b)} className="accent-[#00D1FF]" />
+                    <label
+                      key={b}
+                      className="flex cursor-pointer items-center gap-2 text-[12.5px] text-white/65"
+                    >
+                      <input
+                        type="radio"
+                        name="brand"
+                        checked={brand === b}
+                        onChange={() => setBrand(b)}
+                        className="accent-[#00D1FF]"
+                      />
                       {b}
                     </label>
                   ))}
@@ -149,11 +175,22 @@ function CategoryPage() {
               </div>
 
               <div className="mt-5 border-t border-white/10 pt-4">
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-white/40">Price</p>
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-white/40">
+                  Price
+                </p>
                 <div className="mt-2 space-y-1.5">
                   {priceRanges.map((r) => (
-                    <label key={r.id} className="flex cursor-pointer items-center gap-2 text-[12.5px] text-white/65">
-                      <input type="radio" name="range" checked={range === r.id} onChange={() => setRange(r.id)} className="accent-[#00D1FF]" />
+                    <label
+                      key={r.id}
+                      className="flex cursor-pointer items-center gap-2 text-[12.5px] text-white/65"
+                    >
+                      <input
+                        type="radio"
+                        name="range"
+                        checked={range === r.id}
+                        onChange={() => setRange(r.id)}
+                        className="accent-[#00D1FF]"
+                      />
                       {r.label}
                     </label>
                   ))}
@@ -162,7 +199,12 @@ function CategoryPage() {
 
               <div className="mt-5 border-t border-white/10 pt-4">
                 <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-white/65">
-                  <input type="checkbox" checked={inStock} onChange={(e) => setInStock(e.target.checked)} className="accent-[#00D1FF]" />
+                  <input
+                    type="checkbox"
+                    checked={inStock}
+                    onChange={(e) => setInStock(e.target.checked)}
+                    className="accent-[#00D1FF]"
+                  />
                   In stock only
                 </label>
               </div>
@@ -216,7 +258,11 @@ function CategoryPage() {
                 </div>
                 {visible < filtered.length && (
                   <div className="mt-8 flex justify-center">
-                    <button type="button" onClick={() => setVisible((v) => v + 12)} className="btn-ghost">
+                    <button
+                      type="button"
+                      onClick={() => setVisible((v) => v + 12)}
+                      className="btn-ghost"
+                    >
                       Load more parts ({filtered.length - visible} remaining)
                     </button>
                   </div>

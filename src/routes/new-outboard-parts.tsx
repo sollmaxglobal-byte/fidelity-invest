@@ -40,7 +40,9 @@ function NewPartsPage() {
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
             <span className="tech-label">Manufacturer index · 01</span>
-            <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.6rem)]">Shop parts by manufacturer</h2>
+            <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.6rem)]">
+              Shop parts by manufacturer
+            </h2>
           </div>
           <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-white/30 sm:block">
             7 brands · {parts.length} catalogued parts
@@ -64,9 +66,12 @@ function NewPartsPage() {
                 />
               </div>
               <div className="flex flex-1 flex-col justify-between border-t border-white/10 p-3">
-                <span className="text-[12.5px] font-medium leading-tight text-white/80">{brand.name}</span>
+                <span className="text-[12.5px] font-medium leading-tight text-white/80">
+                  {brand.name}
+                </span>
                 <span className="mt-2 flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.14em] text-cyan">
-                  Shop parts <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" />
+                  Shop parts{" "}
+                  <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" />
                 </span>
               </div>
             </Link>
@@ -75,14 +80,20 @@ function NewPartsPage() {
 
         <div className="mt-8 flex flex-col gap-3 border border-white/10 bg-[#0c1218] p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[13px] text-white/60">
-            <span className="font-semibold text-white">Need help finding the right part?</span> Our team identifies
-            parts by manufacturer, model and serial number.
+            <span className="font-semibold text-white">Need help finding the right part?</span> Our
+            team identifies parts by manufacturer, model and serial number.
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            <a href={storeInfo.phoneHref} className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-cyan">
+            <a
+              href={storeInfo.phoneHref}
+              className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-cyan"
+            >
               <Phone className="h-3.5 w-3.5" /> {storeInfo.phone}
             </a>
-            <a href={`mailto:${storeInfo.email}`} className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-cyan">
+            <a
+              href={`mailto:${storeInfo.email}`}
+              className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-cyan"
+            >
               <Mail className="h-3.5 w-3.5" /> Email us
             </a>
           </div>
@@ -126,23 +137,25 @@ function NewPartsPage() {
         <div className="grid gap-10 lg:grid-cols-[1.4fr_0.6fr]">
           <div>
             <span className="tech-label">Technical notes · 03</span>
-            <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)]">OEM & aftermarket replacement parts</h2>
+            <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)]">
+              OEM & aftermarket replacement parts
+            </h2>
             <Prose>
               <p>
-                Marine Parts Warehouse offers a wide selection of new outboard engine parts for maintenance, repair and
-                rebuilds. Browse the manufacturer categories above for powerhead parts, gearcases, cooling-system
-                components, fuel-system parts, ignition components, oiling-system parts, tilt-and-trim components,
-                propellers and hub kits.
+                Marine Parts Warehouse offers a wide selection of new outboard engine parts for
+                maintenance, repair and rebuilds. Browse the manufacturer categories above for
+                powerhead parts, gearcases, cooling-system components, fuel-system parts, ignition
+                components, oiling-system parts, tilt-and-trim components, propellers and hub kits.
               </p>
               <p>
-                We carry quality aftermarket replacement parts from brands such as Sierra, Pro Marine and Red Rhino,
-                along with select OEM parts from Mercury, Suzuki, Honda and BRP. Availability and compatibility depend on
-                the engine model.
+                We carry quality aftermarket replacement parts from brands such as Sierra, Pro
+                Marine and Red Rhino, along with select OEM parts from Mercury, Suzuki, Honda and
+                BRP. Availability and compatibility depend on the engine model.
               </p>
               <p>
-                Not sure which part fits? Our team in Scottsville, Kentucky can help identify parts using your engine
-                manufacturer, model number and serial number. Marine Parts Warehouse has served boat owners for more
-                than 50 years.
+                Not sure which part fits? Our team in Scottsville, Kentucky can help identify parts
+                using your engine manufacturer, model number and serial number. Marine Parts
+                Warehouse has served boat owners for more than 50 years.
               </p>
             </Prose>
           </div>
@@ -150,8 +163,8 @@ function NewPartsPage() {
             <span className="tech-label">Looking for used?</span>
             <h3 className="mt-2 font-display text-2xl leading-tight">Hard-to-find inventory</h3>
             <p className="mt-3 text-[13px] leading-relaxed text-white/50">
-              Our used inventory includes parts that are not individually listed online. Tell us what you need and we
-              will check availability.
+              Our used inventory includes parts that are not individually listed online. Tell us
+              what you need and we will check availability.
             </p>
             <Link to="/used-outboard-parts-request" className="btn-signal mt-5 w-full">
               Submit a parts request

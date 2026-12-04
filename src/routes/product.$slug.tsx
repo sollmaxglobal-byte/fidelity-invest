@@ -11,7 +11,9 @@ import { PartCard, EngineCard, PartRow } from "@/components/store/ProductCard";
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => {
     const slug = params.slug;
-    const engine = slug.startsWith("engine-") ? engines.find((e) => e.slug === slug.slice(7)) : undefined;
+    const engine = slug.startsWith("engine-")
+      ? engines.find((e) => e.slug === slug.slice(7))
+      : undefined;
     const part = !engine ? parts.find((p) => p.id === slug) : undefined;
     return {
       meta: [
@@ -20,7 +22,7 @@ export const Route = createFileRoute("/product/$slug")({
           name: "description",
           content: part
             ? `${part.name}. ${part.brand} replacement part, SKU ${part.sku}. Ships from Marine Parts Warehouse.`
-            : engine?.title ?? "Used outboard motor at OBParts.",
+            : (engine?.title ?? "Used outboard motor at OBParts."),
         },
       ],
     };
@@ -30,7 +32,9 @@ export const Route = createFileRoute("/product/$slug")({
 
 function ProductPage() {
   const { slug } = Route.useParams();
-  const engine = slug.startsWith("engine-") ? engines.find((e) => e.slug === slug.slice(7)) : undefined;
+  const engine = slug.startsWith("engine-")
+    ? engines.find((e) => e.slug === slug.slice(7))
+    : undefined;
   const part = !engine ? parts.find((p) => p.id === slug) : undefined;
 
   if (!part && !engine) throw notFound();
@@ -41,11 +45,21 @@ function ProductPage() {
 function QtyStepper({ qty, setQty }: { qty: number; setQty: (n: number) => void }) {
   return (
     <div className="flex items-center border border-white/15">
-      <button type="button" onClick={() => setQty(Math.max(1, qty - 1))} className="grid h-11 w-11 place-items-center text-white/60 hover:text-white" aria-label="Decrease quantity">
+      <button
+        type="button"
+        onClick={() => setQty(Math.max(1, qty - 1))}
+        className="grid h-11 w-11 place-items-center text-white/60 hover:text-white"
+        aria-label="Decrease quantity"
+      >
         <Minus className="h-3.5 w-3.5" />
       </button>
       <span className="w-10 text-center font-mono text-sm">{qty}</span>
-      <button type="button" onClick={() => setQty(qty + 1)} className="grid h-11 w-11 place-items-center text-white/60 hover:text-white" aria-label="Increase quantity">
+      <button
+        type="button"
+        onClick={() => setQty(qty + 1)}
+        className="grid h-11 w-11 place-items-center text-white/60 hover:text-white"
+        aria-label="Increase quantity"
+      >
         <Plus className="h-3.5 w-3.5" />
       </button>
     </div>
@@ -59,7 +73,8 @@ function Gallery({ images, alt }: { images: string[]; alt: string }) {
       <div className="relative overflow-hidden border border-white/10 bg-[#080d12]">
         <img src={images[active]} alt={alt} className="aspect-[4/3] w-full object-cover" />
         <span className="absolute left-3 top-3 border border-white/15 bg-background/70 px-2 py-1 font-mono text-[8.5px] uppercase tracking-[0.18em] text-white/50">
-          Fig. 01 / {String(active + 1).padStart(2, "0")} of {String(images.length).padStart(2, "0")}
+          Fig. 01 / {String(active + 1).padStart(2, "0")} of{" "}
+          {String(images.length).padStart(2, "0")}
         </span>
         <span className="pointer-events-none absolute inset-3 border border-cyan/10" />
       </div>
@@ -94,10 +109,16 @@ function ExplodedView({ image, name }: { image: string; name: string }) {
     <div className="mt-3 border border-white/10 bg-[#080d12] p-3">
       <div className="mb-2 flex items-center justify-between">
         <span className="tech-label">Exploded view · interactive</span>
-        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">Tap a node</span>
+        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
+          Tap a node
+        </span>
       </div>
       <div className="relative overflow-hidden">
-        <img src={image} alt={`${name} technical diagram`} className="aspect-[4/3] w-full object-cover opacity-80" />
+        <img
+          src={image}
+          alt={`${name} technical diagram`}
+          className="aspect-[4/3] w-full object-cover opacity-80"
+        />
         <div className="absolute inset-0 bg-[#0a0e12]/20" />
         {points.map((p, i) => (
           <button
@@ -126,10 +147,20 @@ function ExplodedView({ image, name }: { image: string; name: string }) {
 function FitmentVerifier() {
   const { year, brand, hp, setFitment, isComplete, clearFitment } = useFitment();
   const [checked, setChecked] = useState(false);
-  const brands = ["Mercury", "Yamaha", "Johnson & Evinrude", "Suzuki", "Honda", "Chrysler & Force", "Nissan & Tohatsu"];
+  const brands = [
+    "Mercury",
+    "Yamaha",
+    "Johnson & Evinrude",
+    "Suzuki",
+    "Honda",
+    "Chrysler & Force",
+    "Nissan & Tohatsu",
+  ];
 
   return (
-    <div className={`border p-4 transition ${isComplete && checked ? "border-cyan/60 bg-cyan/[0.06]" : "border-white/12 bg-white/[0.02]"}`}>
+    <div
+      className={`border p-4 transition ${isComplete && checked ? "border-cyan/60 bg-cyan/[0.06]" : "border-white/12 bg-white/[0.02]"}`}
+    >
       <div className="flex items-center justify-between">
         <span className="tech-label">Fitment verification</span>
         {isComplete && checked ? (
@@ -137,27 +168,83 @@ function FitmentVerifier() {
             <Check className="h-3 w-3" /> Verified
           </span>
         ) : (
-          <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">Optional</span>
+          <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
+            Optional
+          </span>
         )}
       </div>
 
       <div className="mt-3 grid grid-cols-3 gap-2">
-        <select className="field px-2 py-2 text-[11px]" value={brand} onChange={(e) => { setFitment({ brand: e.target.value }); setChecked(false); }} aria-label="Engine brand">
+        <select
+          className="field px-2 py-2 text-[11px]"
+          value={brand}
+          onChange={(e) => {
+            setFitment({ brand: e.target.value });
+            setChecked(false);
+          }}
+          aria-label="Engine brand"
+        >
           <option value="">Brand</option>
           {brands.map((b) => (
-            <option key={b} value={b}>{b}</option>
+            <option key={b} value={b}>
+              {b}
+            </option>
           ))}
         </select>
-        <select className="field px-2 py-2 text-[11px]" value={year} onChange={(e) => { setFitment({ year: e.target.value }); setChecked(false); }} aria-label="Engine year">
+        <select
+          className="field px-2 py-2 text-[11px]"
+          value={year}
+          onChange={(e) => {
+            setFitment({ year: e.target.value });
+            setChecked(false);
+          }}
+          aria-label="Engine year"
+        >
           <option value="">Year</option>
           {Array.from({ length: 40 }, (_, i) => 2026 - i).map((y) => (
-            <option key={y} value={String(y)}>{y}</option>
+            <option key={y} value={String(y)}>
+              {y}
+            </option>
           ))}
         </select>
-        <select className="field px-2 py-2 text-[11px]" value={hp} onChange={(e) => { setFitment({ hp: e.target.value }); setChecked(false); }} aria-label="Engine horsepower">
+        <select
+          className="field px-2 py-2 text-[11px]"
+          value={hp}
+          onChange={(e) => {
+            setFitment({ hp: e.target.value });
+            setChecked(false);
+          }}
+          aria-label="Engine horsepower"
+        >
           <option value="">HP</option>
-          {["2.5", "4", "5", "6", "8", "9.9", "15", "20", "25", "30", "40", "50", "60", "70", "75", "90", "115", "150", "175", "200", "225", "250", "300"].map((h) => (
-            <option key={h} value={h}>{h}</option>
+          {[
+            "2.5",
+            "4",
+            "5",
+            "6",
+            "8",
+            "9.9",
+            "15",
+            "20",
+            "25",
+            "30",
+            "40",
+            "50",
+            "60",
+            "70",
+            "75",
+            "90",
+            "115",
+            "150",
+            "175",
+            "200",
+            "225",
+            "250",
+            "300",
+          ].map((h) => (
+            <option key={h} value={h}>
+              {h}
+            </option>
           ))}
         </select>
       </div>
@@ -165,9 +252,16 @@ function FitmentVerifier() {
       {isComplete && checked ? (
         <p className="mt-3 flex items-start gap-2 text-[11.5px] leading-relaxed text-cyan/90">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
-          Recorded for your {year} {brand} {hp} HP. Our team confirms final fitment against your serial number before
-          dispatch.{" "}
-          <button type="button" onClick={() => { clearFitment(); setChecked(false); }} className="underline">
+          Recorded for your {year} {brand} {hp} HP. Our team confirms final fitment against your
+          serial number before dispatch.{" "}
+          <button
+            type="button"
+            onClick={() => {
+              clearFitment();
+              setChecked(false);
+            }}
+            className="underline"
+          >
             reset
           </button>
         </p>
@@ -196,14 +290,18 @@ function Tabs({ items }: { items: { label: string; content: React.ReactNode }[] 
             type="button"
             onClick={() => setActive(i)}
             className={`border px-3 py-2 font-mono text-[9.5px] uppercase tracking-[0.14em] transition ${
-              i === active ? "border-cyan/50 bg-cyan/10 text-cyan" : "border-transparent text-white/40 hover:text-white/80"
+              i === active
+                ? "border-cyan/50 bg-cyan/10 text-cyan"
+                : "border-transparent text-white/40 hover:text-white/80"
             }`}
           >
             {item.label}
           </button>
         ))}
       </div>
-      <div className="mt-4 text-[13.5px] leading-relaxed text-white/60">{items[active].content}</div>
+      <div className="mt-4 text-[13.5px] leading-relaxed text-white/60">
+        {items[active].content}
+      </div>
     </div>
   );
 }
@@ -212,8 +310,14 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
   const { addPart } = useCart();
   const [qty, setQty] = useState(1);
   const category = categoryBySlug(part.category);
-  const related = useMemo(() => parts.filter((p) => p.category === part.category && p.id !== part.id).slice(0, 4), [part]);
-  const addons = useMemo(() => parts.filter((p) => p.category === "maintenance" && p.id !== part.id).slice(0, 3), [part]);
+  const related = useMemo(
+    () => parts.filter((p) => p.category === part.category && p.id !== part.id).slice(0, 4),
+    [part],
+  );
+  const addons = useMemo(
+    () => parts.filter((p) => p.category === "maintenance" && p.id !== part.id).slice(0, 3),
+    [part],
+  );
   const images = [part.image];
 
   return (
@@ -234,15 +338,22 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
 
         <div className="lg:sticky lg:top-[150px] lg:self-start">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">{part.brand}</span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">{part.sku}</span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
+              {part.brand}
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
+              {part.sku}
+            </span>
           </div>
-          <h1 className="mt-3 text-[clamp(1.4rem,2.4vw,2rem)] font-semibold leading-tight tracking-normal normal-case">{part.name}</h1>
+          <h1 className="mt-3 text-[clamp(1.4rem,2.4vw,2rem)] font-semibold leading-tight tracking-normal normal-case">
+            {part.name}
+          </h1>
 
           <div className="mt-5 flex flex-wrap items-end gap-4 border-y border-white/10 py-4">
             <span className="font-display text-4xl text-white">{money(part.price)}</span>
             <span className="flex items-center gap-1.5 pb-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-cyan">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan" /> In stock · {part.stock} available
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan" /> In stock · {part.stock}{" "}
+              available
             </span>
           </div>
 
@@ -267,7 +378,8 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
           </div>
 
           <p className="mt-3 flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/35">
-            <Truck className="h-3.5 w-3.5 text-cyan/70" /> Ships same or next business day from our distributor network
+            <Truck className="h-3.5 w-3.5 text-cyan/70" /> Ships same or next business day from our
+            distributor network
           </p>
 
           <div className="mt-5">
@@ -281,13 +393,14 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
                 content: (
                   <div className="space-y-3">
                     <p>
-                      {part.name} is a {part.oem ? "genuine OEM" : "premium aftermarket"} component for{" "}
-                      {part.brand} marine engines, supplied by Marine Parts Warehouse. Every unit is checked against the
-                      manufacturer's part number before dispatch.
+                      {part.name} is a {part.oem ? "genuine OEM" : "premium aftermarket"} component
+                      for {part.brand} marine engines, supplied by Marine Parts Warehouse. Every
+                      unit is checked against the manufacturer's part number before dispatch.
                     </p>
                     <p>
-                      Confirm your engine's model and serial number before ordering. Our team can cross-reference the
-                      original part number if you are replacing a superseded component.
+                      Confirm your engine's model and serial number before ordering. Our team can
+                      cross-reference the original part number if you are replacing a superseded
+                      component.
                     </p>
                   </div>
                 ),
@@ -319,12 +432,13 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
                 content: (
                   <div className="space-y-3">
                     <p>
-                      New and remanufactured parts ship via UPS or FedEx, usually the same or next business day.
-                      Free ground freight on part orders over {money(storeInfo.freeShippingThreshold)}.
+                      New and remanufactured parts ship via UPS or FedEx, usually the same or next
+                      business day. Free ground freight on part orders over{" "}
+                      {money(storeInfo.freeShippingThreshold)}.
                     </p>
                     <p>
-                      International orders and shipments to Hawaii, Alaska or US territories may incur additional
-                      freight. We contact you before charging any difference.
+                      International orders and shipments to Hawaii, Alaska or US territories may
+                      incur additional freight. We contact you before charging any difference.
                     </p>
                   </div>
                 ),
@@ -334,12 +448,13 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
                 content: (
                   <div className="space-y-3">
                     <p>
-                      New and remanufactured parts must be in the same condition as shipped and cannot have been
-                      installed. Returns incur a 10% restocking fee.
+                      New and remanufactured parts must be in the same condition as shipped and
+                      cannot have been installed. Returns incur a 10% restocking fee.
                     </p>
                     <p>
-                      Aftermarket lower units from SEI carry a three-year fault-free warranty. Remanufactured
-                      powerheads, lower units and tilt/trim units carry a one-year limited warranty.
+                      Aftermarket lower units from SEI carry a three-year fault-free warranty.
+                      Remanufactured powerheads, lower units and tilt/trim units carry a one-year
+                      limited warranty.
                     </p>
                   </div>
                 ),
@@ -364,7 +479,11 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
               <span className="tech-label">Complete the job</span>
               <h2 className="mt-1 font-display text-2xl">Service essentials</h2>
             </div>
-            <Link to="/parts/$category" params={{ category: "maintenance" }} className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">
+            <Link
+              to="/parts/$category"
+              params={{ category: "maintenance" }}
+              className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan"
+            >
               All maintenance →
             </Link>
           </div>
@@ -382,7 +501,11 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
             <span className="tech-label">Related components</span>
             <h2 className="mt-1 font-display text-2xl">Same system</h2>
           </div>
-          <Link to="/parts/$category" params={{ category: part.category }} className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">
+          <Link
+            to="/parts/$category"
+            params={{ category: part.category }}
+            className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan"
+          >
             Browse {category?.short} →
           </Link>
         </div>
@@ -413,7 +536,12 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-8 lg:px-8 lg:py-12">
-      <Breadcrumbs items={[{ label: "Used Outboard Engines", href: "/used-outboard-engines" }, { label: `${engine.year} ${engine.brand}` }]} />
+      <Breadcrumbs
+        items={[
+          { label: "Used Outboard Engines", href: "/used-outboard-engines" },
+          { label: `${engine.year} ${engine.brand}` },
+        ]}
+      />
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
@@ -433,8 +561,12 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
         </div>
 
         <div className="lg:sticky lg:top-[150px] lg:self-start">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">{engine.brand}</span>
-          <h1 className="mt-3 text-[clamp(1.4rem,2.4vw,2rem)] font-semibold leading-tight tracking-normal normal-case">{engine.title}</h1>
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
+            {engine.brand}
+          </span>
+          <h1 className="mt-3 text-[clamp(1.4rem,2.4vw,2rem)] font-semibold leading-tight tracking-normal normal-case">
+            {engine.title}
+          </h1>
 
           <div className="mt-5 flex flex-wrap items-end gap-4 border-y border-white/10 py-4">
             <span className="font-display text-4xl text-white">{money(engine.price)}</span>
@@ -443,7 +575,11 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
             </span>
           </div>
 
-          <button type="button" onClick={() => addEngine(engine)} className="btn-signal mt-5 w-full">
+          <button
+            type="button"
+            onClick={() => addEngine(engine)}
+            className="btn-signal mt-5 w-full"
+          >
             Add engine to cart
           </button>
           <p className="mt-2 text-center font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/35">
@@ -465,7 +601,11 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
                 Estimate
               </button>
             </div>
-            {quote && <p className="mt-2 font-mono text-[10.5px] uppercase tracking-[0.1em] text-cyan">{quote}</p>}
+            {quote && (
+              <p className="mt-2 font-mono text-[10.5px] uppercase tracking-[0.1em] text-cyan">
+                {quote}
+              </p>
+            )}
           </div>
 
           <Tabs
@@ -490,12 +630,12 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
                 content: (
                   <div className="space-y-3">
                     <p>
-                      This used {engine.year} {engine.brand} {engine.hp} HP has been inspected by our team. Compression
-                      readings and running video are provided when available.
+                      This used {engine.year} {engine.brand} {engine.hp} HP has been inspected by
+                      our team. Compression readings and running video are provided when available.
                     </p>
                     <p>
-                      Sold as-is with no returns under our used-engine policy. Review the photographs, specifications
-                      and any available video before purchasing.
+                      Sold as-is with no returns under our used-engine policy. Review the
+                      photographs, specifications and any available video before purchasing.
                     </p>
                   </div>
                 ),
@@ -505,11 +645,13 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
                 content: (
                   <div className="space-y-3">
                     <p>
-                      Freight shipping is available from Marine Parts Warehouse in Scottsville, Kentucky. Use the freight
-                      calculator for an estimate, or contact us for a firm quote.
+                      Freight shipping is available from Marine Parts Warehouse in Scottsville,
+                      Kentucky. Use the freight calculator for an estimate, or contact us for a firm
+                      quote.
                     </p>
                     <p>
-                      Local pickup is available. We accept trades on local pickups only, subject to evaluation.
+                      Local pickup is available. We accept trades on local pickups only, subject to
+                      evaluation.
                     </p>
                   </div>
                 ),
@@ -522,8 +664,9 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
               <ShieldCheck className="h-3.5 w-3.5 text-cyan" /> Inspect on delivery
             </p>
             <p className="mt-2">
-              Note any freight damage on the delivery receipt or Bill of Lading and have the driver sign it. Visible
-              damage must be reported within 90 days; concealed damage within 15 days.
+              Note any freight damage on the delivery receipt or Bill of Lading and have the driver
+              sign it. Visible damage must be reported within 90 days; concealed damage within 15
+              days.
             </p>
           </div>
         </div>
@@ -535,7 +678,10 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
             <span className="tech-label">More inventory</span>
             <h2 className="mt-1 font-display text-2xl">Related used engines</h2>
           </div>
-          <Link to="/used-outboard-engines" className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">
+          <Link
+            to="/used-outboard-engines"
+            className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan"
+          >
             All engines →
           </Link>
         </div>

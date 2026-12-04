@@ -23,7 +23,8 @@ export function Newsletter() {
             <span className="text-signal">Join our newsletter.</span>
           </h2>
           <p className="mt-3 max-w-md text-sm text-muted-foreground">
-            The latest updates on new products, restocked inventory and upcoming sales — straight from the warehouse.
+            The latest updates on new products, restocked inventory and upcoming sales — straight
+            from the warehouse.
           </p>
         </div>
         <form
@@ -77,20 +78,26 @@ export function SiteFooter() {
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-muted-foreground">
-              A family business since {storeInfo.since}. New, used and remanufactured outboard parts, used outboards and
-              new Suzuki outboards — shipped worldwide from Scottsville, Kentucky.
+              A family business since {storeInfo.since}. New, used and remanufactured outboard
+              parts, used outboards and new Suzuki outboards — shipped worldwide from Scottsville,
+              Kentucky.
             </p>
             <div className="mt-5 space-y-2 text-[12.5px] text-white/60">
               <a href={storeInfo.phoneHref} className="flex items-center gap-2 hover:text-cyan">
                 <Phone className="h-3.5 w-3.5 text-cyan/70" /> {storeInfo.phone}
               </a>
-              <a href={`mailto:${storeInfo.email}`} className="flex items-center gap-2 break-all hover:text-cyan">
+              <a
+                href={`mailto:${storeInfo.email}`}
+                className="flex items-center gap-2 break-all hover:text-cyan"
+              >
                 <Mail className="h-3.5 w-3.5 shrink-0 text-cyan/70" /> {storeInfo.email}
               </a>
               <p className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan/70" /> {storeInfo.address}
               </p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">{storeInfo.hours}</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
+                {storeInfo.hours}
+              </p>
             </div>
           </div>
 
@@ -99,7 +106,11 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-1.5">
               {categories.slice(0, 7).map((c) => (
                 <li key={c.slug}>
-                  <Link to="/parts/$category" params={{ category: c.slug }} className="text-[13px] text-white/60 hover:text-cyan">
+                  <Link
+                    to="/parts/$category"
+                    params={{ category: c.slug }}
+                    className="text-[13px] text-white/60 hover:text-cyan"
+                  >
                     {c.name}
                   </Link>
                 </li>
@@ -117,7 +128,11 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-1.5">
               {outboardBrands.map((b) => (
                 <li key={b.slug}>
-                  <Link to="/brands/$brand" params={{ brand: b.slug }} className="text-[13px] text-white/60 hover:text-gold">
+                  <Link
+                    to="/brands/$brand"
+                    params={{ brand: b.slug }}
+                    className="text-[13px] text-white/60 hover:text-gold"
+                  >
                     {b.name}
                   </Link>
                 </li>
@@ -163,7 +178,12 @@ export function SiteFooter() {
             <span className="border border-white/15 px-2 py-1">MC</span>
             <span className="border border-white/15 px-2 py-1">AMEX</span>
             <span className="border border-white/15 px-2 py-1">PAYPAL</span>
-            <a href="https://www.obparts.com/sitemap.php" target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-white">
+            <a
+              href="https://www.obparts.com/sitemap.php"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1 hover:text-white"
+            >
               Sitemap <ArrowUpRight className="h-3 w-3" />
             </a>
           </div>

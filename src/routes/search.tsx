@@ -7,7 +7,9 @@ import { PartCard, EngineCard } from "@/components/store/ProductCard";
 import { Breadcrumbs } from "@/components/store/PageParts";
 
 export const Route = createFileRoute("/search")({
-  validateSearch: (search: Record<string, unknown>) => ({ q: typeof search.q === "string" ? search.q : "" }),
+  validateSearch: (search: Record<string, unknown>) => ({
+    q: typeof search.q === "string" ? search.q : "",
+  }),
   head: () => ({
     meta: [{ title: "Search the catalog — OBParts" }],
   }),
@@ -33,7 +35,12 @@ function SearchPage() {
   );
 
   const engineResults = useMemo(
-    () => (term.length < 2 ? [] : engines.filter((e) => e.title.toLowerCase().includes(term) || e.brand.toLowerCase().includes(term))),
+    () =>
+      term.length < 2
+        ? []
+        : engines.filter(
+            (e) => e.title.toLowerCase().includes(term) || e.brand.toLowerCase().includes(term),
+          ),
     [term],
   );
 

@@ -26,8 +26,8 @@ export function HolidayNotice() {
         </span>
         <span className="hidden h-3 w-px bg-gold/50 sm:block" />
         <span className="text-[12px] leading-snug text-white/90">
-          Estimated delivery dates may shift due to increased carrier volume and holiday delays. Thank you for your
-          understanding.
+          Estimated delivery dates may shift due to increased carrier volume and holiday delays.
+          Thank you for your understanding.
         </span>
       </div>
     </div>
@@ -87,7 +87,9 @@ export function SiteHeader() {
                     className="flex items-center gap-1.5 py-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/80 transition hover:text-cyan"
                   >
                     {item.label}
-                    <ChevronDown className={`h-3.5 w-3.5 transition ${mega ? "rotate-180 text-cyan" : ""}`} />
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition ${mega ? "rotate-180 text-cyan" : ""}`}
+                    />
                   </button>
                 </div>
               ) : (
@@ -127,7 +129,9 @@ export function SiteHeader() {
               aria-label={`Open cart, ${count} items`}
             >
               <ShoppingCart key={pulseKey} className={`h-4 w-4 ${pulse > 0 ? "cart-pulse" : ""}`} />
-              <span className="font-mono text-[11px] font-bold">{String(count).padStart(2, "0")}</span>
+              <span className="font-mono text-[11px] font-bold">
+                {String(count).padStart(2, "0")}
+              </span>
             </button>
             <button
               type="button"
@@ -140,7 +144,12 @@ export function SiteHeader() {
           </div>
         </div>
 
-        <MegaMenu open={mega} onEnter={openMega} onLeave={closeMegaSoon} onNavigate={() => setMega(false)} />
+        <MegaMenu
+          open={mega}
+          onEnter={openMega}
+          onLeave={closeMegaSoon}
+          onNavigate={() => setMega(false)}
+        />
       </div>
 
       <MobileMenu open={mobile} onClose={() => setMobile(false)} />
@@ -174,7 +183,11 @@ function PartQuickEntry({ className = "" }: { className?: string }) {
         aria-label="Part number quick entry"
         className="w-[118px] bg-transparent px-2.5 py-2.5 font-mono text-[11px] text-white placeholder:text-white/30 focus:outline-none"
       />
-      <button type="submit" className="px-2 text-white/50 transition hover:text-cyan" aria-label="Search part number">
+      <button
+        type="submit"
+        className="px-2 text-white/50 transition hover:text-cyan"
+        aria-label="Search part number"
+      >
         <ArrowRight className="h-3.5 w-3.5" />
       </button>
     </form>
@@ -223,7 +236,9 @@ function MegaMenu({
                 <span className="grid h-7 w-7 shrink-0 place-items-center border border-white/10 text-white/45 transition group-hover:border-cyan/40 group-hover:text-cyan">
                   <CategoryIcon name={cat.icon} className="h-3.5 w-3.5" />
                 </span>
-                <span className="text-[13px] text-white/75 transition group-hover:text-white">{cat.name}</span>
+                <span className="text-[13px] text-white/75 transition group-hover:text-white">
+                  {cat.name}
+                </span>
               </Link>
             ))}
           </div>
@@ -362,7 +377,12 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
             className="flex-1 bg-transparent text-[15px] text-white placeholder:text-white/35 focus:outline-none"
             aria-label="Search the catalog"
           />
-          <button type="button" onClick={onClose} aria-label="Close search" className="text-white/50 hover:text-white">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close search"
+            className="text-white/50 hover:text-white"
+          >
             <X className="h-5 w-5" />
           </button>
         </form>
@@ -372,7 +392,15 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
             <div>
               <TechLabel>Popular technical searches</TechLabel>
               <div className="mt-3 flex flex-wrap gap-2">
-                {["Water pump kit", "Stator", "Propeller", "Gearcase", "Thermostat", "Fuel filter", "Oil pump"].map((t) => (
+                {[
+                  "Water pump kit",
+                  "Stator",
+                  "Propeller",
+                  "Gearcase",
+                  "Thermostat",
+                  "Fuel filter",
+                  "Oil pump",
+                ].map((t) => (
                   <button
                     key={t}
                     type="button"
@@ -403,10 +431,17 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
                         onClick={onClose}
                         className="flex items-center gap-3 py-2.5"
                       >
-                        <img src={p.image} alt="" className="h-12 w-12 shrink-0 object-cover" loading="lazy" />
+                        <img
+                          src={p.image}
+                          alt=""
+                          className="h-12 w-12 shrink-0 object-cover"
+                          loading="lazy"
+                        />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-[13px] text-white/85">{p.name}</span>
-                          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">{p.sku}</span>
+                          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
+                            {p.sku}
+                          </span>
                         </span>
                         <span className="font-mono text-[12px] text-cyan">{money(p.price)}</span>
                       </Link>
@@ -426,9 +461,16 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
                         onClick={onClose}
                         className="flex items-center gap-3 py-2.5"
                       >
-                        <img src={e.images[0]} alt="" className="h-12 w-12 shrink-0 object-cover" loading="lazy" />
+                        <img
+                          src={e.images[0]}
+                          alt=""
+                          className="h-12 w-12 shrink-0 object-cover"
+                          loading="lazy"
+                        />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[13px] text-white/85">{e.title}</span>
+                          <span className="block truncate text-[13px] text-white/85">
+                            {e.title}
+                          </span>
                           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
                             {e.year} · {e.hp} HP
                           </span>

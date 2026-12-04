@@ -161,7 +161,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const setQty = useCallback((id: string, qty: number) => {
     setLines((prev) =>
-      qty <= 0 ? prev.filter((l) => l.id !== id) : prev.map((l) => (l.id === id ? { ...l, qty } : l)),
+      qty <= 0
+        ? prev.filter((l) => l.id !== id)
+        : prev.map((l) => (l.id === id ? { ...l, qty } : l)),
     );
   }, []);
 
@@ -176,7 +178,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const subtotal = lines.reduce((n, l) => n + l.price * l.qty, 0);
     const weight = lines.reduce((n, l) => n + l.weight * l.qty, 0);
     const onlyParts = lines.every((l) => l.kind === "part");
-    const shipping = lines.length === 0 ? 0 : onlyParts && subtotal >= storeInfo.freeShippingThreshold ? 0 : estimateShipping(weight);
+    const shipping =
+      lines.length === 0
+        ? 0
+        : onlyParts && subtotal >= storeInfo.freeShippingThreshold
+          ? 0
+          : estimateShipping(weight);
     const freeShipRemaining = Math.max(0, storeInfo.freeShippingThreshold - subtotal);
     return {
       lines,

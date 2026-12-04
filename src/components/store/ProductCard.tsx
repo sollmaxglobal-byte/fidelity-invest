@@ -10,7 +10,12 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
   return (
     <article className="group relative flex flex-col border border-white/10 bg-[#0c1218] transition duration-300 hover:border-cyan/35">
       <div className="relative overflow-hidden bg-[#080d12]">
-        <Link to="/product/$slug" params={{ slug: part.id }} className="block" aria-label={part.name}>
+        <Link
+          to="/product/$slug"
+          params={{ slug: part.id }}
+          className="block"
+          aria-label={part.name}
+        >
           <div className={compact ? "aspect-square" : "aspect-[4/5]"}>
             <img
               src={part.image}
@@ -45,8 +50,12 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
 
       <div className="flex flex-1 flex-col p-3.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="truncate font-mono text-[9px] uppercase tracking-[0.18em] text-gold/80">{part.brand}</span>
-          <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">{part.sku}</span>
+          <span className="truncate font-mono text-[9px] uppercase tracking-[0.18em] text-gold/80">
+            {part.brand}
+          </span>
+          <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
+            {part.sku}
+          </span>
         </div>
         <Link
           to="/product/$slug"
@@ -57,7 +66,9 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
         </Link>
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
           <span className="font-mono text-[15px] font-semibold text-cyan">{money(part.price)}</span>
-          <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">{part.stock} in stock</span>
+          <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
+            {part.stock} in stock
+          </span>
         </div>
       </div>
     </article>
@@ -67,7 +78,11 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
 export function EngineCard({ engine }: { engine: Engine }) {
   return (
     <article className="group flex flex-col border border-white/10 bg-[#0c1218] transition hover:border-cyan/35">
-      <Link to="/product/$slug" params={{ slug: `engine-${engine.slug}` }} className="relative block overflow-hidden bg-[#080d12]">
+      <Link
+        to="/product/$slug"
+        params={{ slug: `engine-${engine.slug}` }}
+        className="relative block overflow-hidden bg-[#080d12]"
+      >
         <div className="aspect-[4/5]">
           <img
             src={engine.images[0]}
@@ -80,11 +95,15 @@ export function EngineCard({ engine }: { engine: Engine }) {
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">
             {engine.year} · {engine.hp} HP
           </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">{engine.shaft}</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+            {engine.shaft}
+          </span>
         </div>
       </Link>
       <div className="flex flex-1 flex-col p-3.5">
-        <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-gold/80">{engine.brand}</span>
+        <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-gold/80">
+          {engine.brand}
+        </span>
         <Link
           to="/product/$slug"
           params={{ slug: `engine-${engine.slug}` }}
@@ -93,7 +112,9 @@ export function EngineCard({ engine }: { engine: Engine }) {
           {engine.title}
         </Link>
         <div className="mt-auto flex items-center justify-between pt-3">
-          <span className="font-mono text-[15px] font-semibold text-cyan">{money(engine.price)}</span>
+          <span className="font-mono text-[15px] font-semibold text-cyan">
+            {money(engine.price)}
+          </span>
           <span className="flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/45">
             Inspect <ArrowRight className="h-3 w-3" />
           </span>
@@ -108,10 +129,19 @@ export function PartRow({ part }: { part: Part }) {
   return (
     <div className="group flex items-center gap-4 border-b border-white/8 py-3">
       <Link to="/product/$slug" params={{ slug: part.id }} className="shrink-0">
-        <img src={part.image} alt="" loading="lazy" className="h-14 w-14 border border-white/10 object-cover" />
+        <img
+          src={part.image}
+          alt=""
+          loading="lazy"
+          className="h-14 w-14 border border-white/10 object-cover"
+        />
       </Link>
       <div className="min-w-0 flex-1">
-        <Link to="/product/$slug" params={{ slug: part.id }} className="line-clamp-1 text-[13px] text-white/85 hover:text-white">
+        <Link
+          to="/product/$slug"
+          params={{ slug: part.id }}
+          className="line-clamp-1 text-[13px] text-white/85 hover:text-white"
+        >
           {part.name}
         </Link>
         <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/35">

@@ -23,8 +23,31 @@ export const Route = createFileRoute("/")({
 
 const years = Array.from({ length: 57 }, (_, i) => 2026 - i);
 const hpOptions = [
-  "2.5", "4", "5", "6", "8", "9.9", "15", "20", "25", "30", "40", "50", "60", "70", "75", "90", "115",
-  "130", "150", "175", "200", "225", "250", "300", "350",
+  "2.5",
+  "4",
+  "5",
+  "6",
+  "8",
+  "9.9",
+  "15",
+  "20",
+  "25",
+  "30",
+  "40",
+  "50",
+  "60",
+  "70",
+  "75",
+  "90",
+  "115",
+  "130",
+  "150",
+  "175",
+  "200",
+  "225",
+  "250",
+  "300",
+  "350",
 ];
 
 function HomePage() {
@@ -93,8 +116,8 @@ function Hero() {
           </h1>
 
           <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-white/65">
-            The precision components that keep outboards running — powerheads, gearcases, cooling, ignition and
-            everything between. Family operated since 1970.
+            The precision components that keep outboards running — powerheads, gearcases, cooling,
+            ignition and everything between. Family operated since 1970.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -116,7 +139,9 @@ function Hero() {
             ].map(([k, v]) => (
               <div key={v}>
                 <p className="font-display text-base text-white sm:text-xl">{k}</p>
-                <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">{v}</p>
+                <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                  {v}
+                </p>
               </div>
             ))}
           </div>
@@ -128,15 +153,31 @@ function Hero() {
             <span className="tech-coord">SYS.01</span>
           </div>
           <div className="hairline my-4" />
-          <p className="text-sm text-white/60">Select your engine to filter compatible components.</p>
+          <p className="text-sm text-white/60">
+            Select your engine to filter compatible components.
+          </p>
 
           <div className="mt-5 space-y-3">
-            <SelectField label="01 / Year" value={year} onChange={setYear} options={years.map(String)} placeholder="Engine year" />
+            <SelectField
+              label="01 / Year"
+              value={year}
+              onChange={setYear}
+              options={years.map(String)}
+              placeholder="Engine year"
+            />
             <SelectField
               label="02 / Brand"
               value={brand}
               onChange={setBrand}
-              options={["Mercury / Mariner", "Johnson / Evinrude", "Yamaha", "Suzuki", "Honda", "Chrysler / Force", "Nissan / Tohatsu"]}
+              options={[
+                "Mercury / Mariner",
+                "Johnson / Evinrude",
+                "Yamaha",
+                "Suzuki",
+                "Honda",
+                "Chrysler / Force",
+                "Nissan / Tohatsu",
+              ]}
               placeholder="Manufacturer"
             />
             <SelectField
@@ -153,7 +194,10 @@ function Hero() {
           </button>
 
           <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-            <a href="tel:2706185200" className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/45 hover:text-cyan">
+            <a
+              href="tel:2706185200"
+              className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/45 hover:text-cyan"
+            >
               <Phone className="h-3.5 w-3.5" /> 270-618-5200
             </a>
             <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
@@ -181,7 +225,9 @@ function SelectField({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.2em] text-white/40">{label}</span>
+      <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.2em] text-white/40">
+        {label}
+      </span>
       <span className="relative block">
         <select value={value} onChange={(e) => onChange(e.target.value)} className="field pr-9">
           <option value="">{placeholder}</option>
@@ -210,7 +256,10 @@ function TickerStrip() {
     <div className="overflow-hidden border-b border-white/10 bg-[#080c10]">
       <div className="marquee-track flex w-max items-center gap-10 py-3">
         {[...items, ...items, ...items, ...items].map((item, i) => (
-          <span key={i} className="flex items-center gap-10 font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">
+          <span
+            key={i}
+            className="flex items-center gap-10 font-mono text-[10px] uppercase tracking-[0.22em] text-white/35"
+          >
             {item}
             <span className="h-1 w-1 bg-signal/70" />
           </span>
@@ -225,35 +274,40 @@ function CategoryGrid() {
     {
       name: "Outboard Parts",
       href: "/new-outboard-parts",
-      image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/fgfgfg.png?t=1755199935",
+      image:
+        "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/fgfgfg.png?t=1755199935",
       note: "OEM & aftermarket",
       span: "lg:col-span-2",
     },
     {
       name: "Used Outboards",
       href: "/used-outboard-engines",
-      image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/4r4r4r4r4r4r4r4.jpg?t=1755201859",
+      image:
+        "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/4r4r4r4r4r4r4r4.jpg?t=1755201859",
       note: "18 inspected engines",
       span: "",
     },
     {
       name: "Sterndrive Parts",
       href: "/sterndrive-inboard-engine-parts",
-      image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/ddddddddddd.png?t=1755200085",
+      image:
+        "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/ddddddddddd.png?t=1755200085",
       note: "MerCruiser · OMC · Volvo",
       span: "",
     },
     {
       name: "New Suzuki Outboards",
       href: "/new-outboard-motors",
-      image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/twin-suzuki-outboards-on-blue.png?t=1794500369",
+      image:
+        "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/twin-suzuki-outboards-on-blue.png?t=1794500369",
       note: "Authorized dealer",
       span: "lg:col-span-2",
     },
     {
       name: "Used Outboard Parts Request",
       href: "/used-outboard-parts-request",
-      image: "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/marine-outboard-component-trio.png?t=1794590188",
+      image:
+        "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/marine-outboard-component-trio.png?t=1794590188",
       note: "Hard-to-find inventory",
       span: "lg:col-span-2",
     },
@@ -267,11 +321,13 @@ function CategoryGrid() {
             <span className="h-px w-8 bg-cyan/60" />
             <span className="tech-label">Catalog index · 01</span>
           </div>
-          <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-[0.92]">Shop marine parts & motors</h2>
+          <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-[0.92]">
+            Shop marine parts & motors
+          </h2>
         </div>
         <p className="max-w-sm text-[13px] leading-relaxed text-white/50">
-          Four entry points into the warehouse: new components, inspected used engines, sterndrive parts and new Suzuki
-          power.
+          Four entry points into the warehouse: new components, inspected used engines, sterndrive
+          parts and new Suzuki power.
         </p>
       </div>
 
@@ -298,8 +354,12 @@ function CategoryGrid() {
             </div>
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan/80">{card.note}</p>
-                <h3 className="mt-1 font-display text-lg leading-tight text-white sm:text-xl">{card.name}</h3>
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan/80">
+                  {card.note}
+                </p>
+                <h3 className="mt-1 font-display text-lg leading-tight text-white sm:text-xl">
+                  {card.name}
+                </h3>
               </div>
               <span className="grid h-9 w-9 shrink-0 place-items-center border border-white/25 text-white/70 transition group-hover:border-signal group-hover:bg-signal group-hover:text-white">
                 <ArrowRight className="h-4 w-4" />
@@ -330,7 +390,9 @@ function StorySection() {
           </div>
           <div className="absolute -bottom-5 -right-3 hidden border border-white/10 bg-[#0a0e12] px-5 py-4 sm:block">
             <p className="font-display text-3xl text-signal">54</p>
-            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">Years in service</p>
+            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+              Years in service
+            </p>
           </div>
         </div>
 
@@ -345,12 +407,13 @@ function StorySection() {
             <span className="text-cyan">& marine engines</span>
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-white/60">
-            Marine Parts Warehouse has served boat owners and marine repair shops since 1970. Our family-operated
-            business offers new, used and remanufactured outboard motor parts — including powerheads, lower units and
-            engine repair components.
+            Marine Parts Warehouse has served boat owners and marine repair shops since 1970. Our
+            family-operated business offers new, used and remanufactured outboard motor parts —
+            including powerheads, lower units and engine repair components.
           </p>
           <p className="mt-4 text-[15px] leading-relaxed text-white/60">
-            We also offer used outboard motors, new Suzuki outboards and sterndrive parts to help keep you on the water.
+            We also offer used outboard motors, new Suzuki outboards and sterndrive parts to help
+            keep you on the water.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link to="/faq" className="btn-ghost">
@@ -383,9 +446,14 @@ function TopSellers() {
             <span className="h-px w-8 bg-cyan/60" />
             <span className="tech-label">Top sellers · 03</span>
           </div>
-          <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[0.94]">High-demand components</h2>
+          <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[0.94]">
+            High-demand components
+          </h2>
         </div>
-        <Link to="/new-outboard-parts" className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan">
+        <Link
+          to="/new-outboard-parts"
+          className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan"
+        >
           Shop all parts <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
         </Link>
       </div>
@@ -408,7 +476,9 @@ function PromoGrid() {
             <span className="h-px w-8 bg-signal" />
             <span className="tech-label">Partner signals · 04</span>
           </div>
-          <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[0.94]">Beyond the parts bin</h2>
+          <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[0.94]">
+            Beyond the parts bin
+          </h2>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -426,11 +496,18 @@ function PromoGrid() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#080d12] via-[#080d12]/70 to-transparent" />
               <div className="relative">
-                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan/80">{promo.tag}</p>
-                <h3 className="mt-2 font-display text-lg leading-tight text-white">{promo.title}</h3>
-                <p className="mt-2 line-clamp-3 text-[12px] leading-relaxed text-white/50">{promo.copy}</p>
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan/80">
+                  {promo.tag}
+                </p>
+                <h3 className="mt-2 font-display text-lg leading-tight text-white">
+                  {promo.title}
+                </h3>
+                <p className="mt-2 line-clamp-3 text-[12px] leading-relaxed text-white/50">
+                  {promo.copy}
+                </p>
                 <span className="mt-3 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
-                  {promo.cta} <ArrowRight className="h-3 w-3 transition group-hover:translate-x-1" />
+                  {promo.cta}{" "}
+                  <ArrowRight className="h-3 w-3 transition group-hover:translate-x-1" />
                 </span>
               </div>
             </a>
@@ -450,9 +527,14 @@ function UsedEngineStrip() {
             <span className="h-px w-8 bg-cyan/60" />
             <span className="tech-label">Used inventory · 05</span>
           </div>
-          <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[0.94]">Inspected & pre-owned outboards</h2>
+          <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[0.94]">
+            Inspected & pre-owned outboards
+          </h2>
         </div>
-        <Link to="/used-outboard-engines" className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan">
+        <Link
+          to="/used-outboard-engines"
+          className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan"
+        >
           All 18 engines <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
         </Link>
       </div>
