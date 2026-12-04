@@ -11,6 +11,7 @@ import { CartProvider, FitmentProvider } from "@/lib/store";
 import { SiteHeader } from "@/components/store/Header";
 import { SiteFooter, Newsletter } from "@/components/store/Footer";
 import { CartDrawer } from "@/components/store/CartDrawer";
+import { PurchaseNotifications } from "@/components/store/PurchaseNotifications";
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
@@ -136,6 +137,7 @@ function RootComponent() {
             <SiteFooter />
           </div>
           <CartDrawer />
+          <PurchaseNotifications />
           <Toaster richColors position="top-right" />
         </FitmentProvider>
       </CartProvider>
