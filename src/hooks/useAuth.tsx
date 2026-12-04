@@ -75,7 +75,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       active = false;
       sub.subscription.unsubscribe();
     };
-
   }, []);
 
   return (
