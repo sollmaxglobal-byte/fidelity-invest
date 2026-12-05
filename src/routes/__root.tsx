@@ -8,10 +8,12 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { CartProvider, FitmentProvider } from "@/lib/store";
+import { CurrencyProvider } from "@/lib/currency";
 import { SiteHeader } from "@/components/store/Header";
 import { SiteFooter, Newsletter } from "@/components/store/Footer";
 import { CartDrawer } from "@/components/store/CartDrawer";
 import { PurchaseNotifications } from "@/components/store/PurchaseNotifications";
+import { TawkChat } from "@/components/store/TawkChat";
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
@@ -126,21 +128,24 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <CartProvider>
-        <FitmentProvider>
-          <div className="flex min-h-dvh flex-col bg-background">
-            <SiteHeader />
-            <main className="flex-1">
-              <Outlet />
-            </main>
-            <Newsletter />
-            <SiteFooter />
-          </div>
-          <CartDrawer />
-          <PurchaseNotifications />
-          <Toaster richColors position="top-right" />
-        </FitmentProvider>
-      </CartProvider>
+      <CurrencyProvider>
+        <CartProvider>
+          <FitmentProvider>
+            <div className="flex min-h-dvh flex-col bg-background">
+              <SiteHeader />
+              <main className="flex-1">
+                <Outlet />
+              </main>
+              <Newsletter />
+              <SiteFooter />
+            </div>
+            <CartDrawer />
+            <PurchaseNotifications />
+            <TawkChat />
+            <Toaster richColors position="top-right" />
+          </FitmentProvider>
+        </CartProvider>
+      </CurrencyProvider>
     </QueryClientProvider>
   );
 }

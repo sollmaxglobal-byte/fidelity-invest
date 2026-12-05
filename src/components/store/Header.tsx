@@ -4,7 +4,8 @@ import { ArrowRight, ChevronDown, Menu, Phone, Search, ShoppingCart, X } from "l
 import { categories, outboardBrands, storeInfo } from "@/data/site";
 import { parts } from "@/data/parts";
 import { engines } from "@/data/engines";
-import { money, useCart } from "@/lib/store";
+import { useCart } from "@/lib/store";
+import { useCurrency, type Currency } from "@/lib/currency";
 import { CategoryIcon, Logo, TechLabel } from "@/components/store/Brand";
 
 const nav = [
@@ -107,6 +108,7 @@ export function SiteHeader() {
 
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
             <PartQuickEntry className="hidden xl:flex" />
+            <CurrencySwitch />
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -155,6 +157,29 @@ export function SiteHeader() {
       <MobileMenu open={mobile} onClose={() => setMobile(false)} />
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
+  );
+}
+
+function CurrencySwitch() {
+  const { currency, setCurrency } = useCurrency();
+  return (
+    <label className="relative hidden h-10 items-center border border-white/15 px-2.5 sm:flex">
+      <span className="sr-only">Currency</span>
+      <select
+        value={currency}
+        onChange={(e) => setCurrency(e.target.value as Currency)}
+        aria-label="Display currency"
+        className="appearance-none bg-transparent pr-4 font-mono text-[10px] uppercase tracking-[0.16em] text-white/70 focus:outline-none"
+      >
+        <option value="USD" className="bg-[#0a0e12]">
+          USD $
+        </option>
+        <option value="AUD" className="bg-[#0a0e12]">
+          AUD A$
+        </option>
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-2 h-3 w-3 text-white/40" />
+    </label>
   );
 }
 
@@ -324,6 +349,7 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
   const [q, setQ] = useState("");
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
+  const { format: money } = useCurrency();
 
   useEffect(() => {
     if (open) {

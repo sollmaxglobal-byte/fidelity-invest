@@ -177,7 +177,9 @@ export function SiteFooter() {
             <span className="border border-white/15 px-2 py-1">VISA</span>
             <span className="border border-white/15 px-2 py-1">MC</span>
             <span className="border border-white/15 px-2 py-1">AMEX</span>
-            <span className="border border-white/15 px-2 py-1">PAYPAL</span>
+            <Link to="/admin" className="hover:text-white">
+              Admin
+            </Link>
             <a
               href="https://www.obparts.com/sitemap.php"
               target="_blank"

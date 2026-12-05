@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { BadgeCheck, X } from "lucide-react";
-import { money } from "@/lib/store";
+import { useCurrency } from "@/lib/currency";
 import {
   buyers,
   purchases,
@@ -23,6 +23,7 @@ const GAP = 14000;
 export function PurchaseNotifications() {
   const [notice, setNotice] = useState<Notice | null>(null);
   const lastPurchase = useRef(-1);
+  const { format: money } = useCurrency();
 
   useEffect(() => {
     let showTimer: ReturnType<typeof setTimeout> | undefined;

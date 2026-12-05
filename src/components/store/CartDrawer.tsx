@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Minus, Plus, ShieldCheck, Truck, X } from "lucide-react";
-import { money, useCart } from "@/lib/store";
+import { useCart } from "@/lib/store";
+import { useCurrency } from "@/lib/currency";
 import { storeInfo } from "@/data/site";
 import { TechLabel } from "@/components/store/Brand";
 
@@ -19,6 +20,7 @@ export function CartDrawer() {
     freeShipRemaining,
     freeShipProgress,
   } = useCart();
+  const { format: money } = useCurrency();
 
   if (!isOpen) return null;
 
