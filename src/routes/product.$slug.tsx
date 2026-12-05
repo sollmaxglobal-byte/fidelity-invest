@@ -17,12 +17,12 @@ export const Route = createFileRoute("/product/$slug")({
     const part = !engine ? parts.find((p) => p.id === slug) : undefined;
     return {
       meta: [
-        { title: `${part?.name ?? engine?.title ?? "Product"} — OBParts` },
+        { title: `${part?.name ?? engine?.title ?? "Product"} — Outboard Motors & Boat Parts` },
         {
           name: "description",
           content: part
             ? `${part.name}. ${part.brand} replacement part, SKU ${part.sku}. Ships from Marine Parts Warehouse.`
-            : (engine?.title ?? "Used outboard motor at OBParts."),
+            : (engine?.title ?? "Used outboard motor at Outboard Motors & Boat Parts."),
         },
       ],
     };

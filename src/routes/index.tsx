@@ -10,7 +10,7 @@ import { Magnetic } from "@/components/store/Brand";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "OBParts — Outboard Motor Parts & Marine Engines Since 1970" },
+      { title: "Outboard Motors & Boat Parts — Outboard Motor Parts & Marine Engines Since 1970" },
       {
         name: "description",
         content:

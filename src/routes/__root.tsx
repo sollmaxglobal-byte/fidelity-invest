@@ -74,14 +74,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "OBParts — Marine Parts Warehouse | Outboard Parts & Engines Since 1970" },
+      { title: "Outboard Motors & Boat Parts | Outboard Parts & Engines Since 1970" },
       {
         name: "description",
         content:
           "New, used and remanufactured outboard motor parts, used outboard engines and new Suzuki outboards. Family owned in Scottsville, Kentucky since 1970.",
       },
       { name: "theme-color", content: "#0A0E12" },
-      { property: "og:title", content: "OBParts — Marine Parts Warehouse" },
+      { property: "og:title", content: "Outboard Motors & Boat Parts" },
       {
         property: "og:description",
         content:

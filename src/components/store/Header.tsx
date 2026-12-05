@@ -72,7 +72,7 @@ export function SiteHeader() {
       <HolidayNotice />
       <div className="border-b border-white/10 bg-[#080c10]/95 backdrop-blur-xl">
         <div className="mx-auto flex h-[74px] max-w-[1440px] items-center gap-4 px-4 lg:px-8">
-          <Link to="/" className="shrink-0" aria-label="OBParts home">
+          <Link to="/" className="shrink-0" aria-label="Outboard Motors & Boat Parts home">
             <Logo />
           </Link>
 

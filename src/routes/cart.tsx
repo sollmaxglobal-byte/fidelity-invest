@@ -6,7 +6,7 @@ import { engines } from "@/data/engines";
 import { Breadcrumbs } from "@/components/store/PageParts";
 
 export const Route = createFileRoute("/cart")({
-  head: () => ({ meta: [{ title: "Cart — OBParts" }] }),
+  head: () => ({ meta: [{ title: "Cart — Outboard Motors & Boat Parts" }] }),
   component: CartPage,
 });
 

@@ -38,12 +38,12 @@ export function Logo({ compact = false }: { compact?: boolean }) {
         </svg>
       </span>
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[22px] tracking-[-0.03em] text-foreground sm:text-[26px]">
-          OB<span className="text-signal">PARTS</span>
+        <span className="font-display text-[15px] leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[19px]">
+          OUTBOARD <span className="text-signal">MOTORS</span>
         </span>
         {!compact && (
-          <span className="mt-1 font-mono text-[8.5px] uppercase tracking-[0.28em] text-muted-foreground">
-            Marine Parts Warehouse
+          <span className="mt-1 font-mono text-[8.5px] uppercase tracking-[0.24em] text-muted-foreground">
+            &amp; Boat Parts
           </span>
         )}
       </span>

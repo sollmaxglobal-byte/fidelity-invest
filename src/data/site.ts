@@ -575,8 +575,8 @@ export const suzukiFaqs = [
 ];
 
 export const storeInfo = {
-  name: "Marine Parts Warehouse",
-  site: "OBParts.com",
+  name: "Outboard Motors & Boat Parts",
+  site: "Outboard Motors & Boat Parts",
   phone: "270-618-5200",
   phoneHref: "tel:2706185200",
   email: "customerservice@marinepartswarehouse.com",

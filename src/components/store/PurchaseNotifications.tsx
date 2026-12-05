@@ -1,37 +1,42 @@
 import { useEffect, useRef, useState } from "react";
 import { BadgeCheck, X } from "lucide-react";
 import { money } from "@/lib/store";
-import { isEuropeanVisitor } from "@/lib/region";
-import { euBuyers, euPurchases, type EuBuyer, type EuPurchase } from "@/data/purchaseNotifications";
+import {
+  buyers,
+  purchases,
+  randomBuyerName,
+  type Buyer,
+  type Purchase,
+} from "@/data/purchaseNotifications";
 
 type Notice = {
-  buyer: EuBuyer;
-  purchase: EuPurchase;
+  buyer: Buyer;
+  name: string;
+  purchase: Purchase;
   minutesAgo: number;
 };
 
-const FIRST_DELAY = 7000;
+const FIRST_DELAY = 4000;
 const VISIBLE_FOR = 8000;
-const GAP = 17000;
+const GAP = 14000;
 
 export function PurchaseNotifications() {
   const [notice, setNotice] = useState<Notice | null>(null);
   const lastPurchase = useRef(-1);
 
   useEffect(() => {
-    if (!isEuropeanVisitor()) return;
-
     let showTimer: ReturnType<typeof setTimeout> | undefined;
     let hideTimer: ReturnType<typeof setTimeout> | undefined;
     let stopped = false;
 
     const nextNotice = (): Notice => {
-      let index = Math.floor(Math.random() * euPurchases.length);
-      if (index === lastPurchase.current) index = (index + 1) % euPurchases.length;
+      let index = Math.floor(Math.random() * purchases.length);
+      if (index === lastPurchase.current) index = (index + 1) % purchases.length;
       lastPurchase.current = index;
       return {
-        buyer: euBuyers[Math.floor(Math.random() * euBuyers.length)],
-        purchase: euPurchases[index],
+        buyer: buyers[Math.floor(Math.random() * buyers.length)],
+        name: randomBuyerName(),
+        purchase: purchases[index],
         minutesAgo: 1 + Math.floor(Math.random() * 24),
       };
     };
@@ -43,7 +48,7 @@ export function PurchaseNotifications() {
         hideTimer = setTimeout(() => {
           if (!stopped) setNotice(null);
         }, VISIBLE_FOR);
-        cycle(GAP + Math.random() * 9000);
+        cycle(GAP + Math.random() * 8000);
       }, delay);
     };
 
@@ -76,16 +81,19 @@ export function PurchaseNotifications() {
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <p className="truncate font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">
-                {notice.buyer.city}, {notice.buyer.country}
+              <p className="truncate text-[12.5px] font-semibold leading-none text-white">
+                {notice.name}
               </p>
               <span className="inline-flex items-center gap-1 border border-cyan/30 bg-cyan/10 px-1.5 py-0.5 font-mono text-[8.5px] font-bold uppercase tracking-[0.14em] text-cyan">
                 <BadgeCheck className="h-3 w-3" aria-hidden />
                 Verified
               </span>
             </div>
+            <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/45">
+              {notice.buyer.city}, {notice.buyer.country}
+            </p>
             <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-snug text-white/85">
-              {notice.purchase.item}
+              <span className="text-white/55">has just purchased</span> {notice.purchase.item}
             </p>
             <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/35">
               {money(notice.purchase.price)} · {notice.minutesAgo} min ago
