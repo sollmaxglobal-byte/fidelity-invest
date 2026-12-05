@@ -6,7 +6,7 @@ import { storeInfo } from "@/data/site";
 import { Breadcrumbs } from "@/components/store/PageParts";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({ meta: [{ title: "Checkout — OBParts" }] }),
+  head: () => ({ meta: [{ title: "Checkout — Outboard Motors & Boat Parts" }] }),
   component: CheckoutPage,
 });
 

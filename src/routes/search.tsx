@@ -11,7 +11,7 @@ export const Route = createFileRoute("/search")({
     q: typeof search.q === "string" ? search.q : "",
   }),
   head: () => ({
-    meta: [{ title: "Search the catalog — OBParts" }],
+    meta: [{ title: "Search the catalog — Outboard Motors & Boat Parts" }],
   }),
   component: SearchPage,
 });

@@ -6,7 +6,7 @@ import { PageHero, Prose } from "@/components/store/PageParts";
 export const Route = createFileRoute("/sterndrive-inboard-engine-parts")({
   head: () => ({
     meta: [
-      { title: "Sterndrive & Inboard Engine Parts — MerCruiser, OMC, Volvo Penta | OBParts" },
+      { title: "Sterndrive & Inboard Engine Parts — MerCruiser, OMC, Volvo Penta | Outboard Motors & Boat Parts" },
       {
         name: "description",
         content:

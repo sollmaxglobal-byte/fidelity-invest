@@ -10,10 +10,10 @@ export const Route = createFileRoute("/brands/$brand")({
     const brand = brandBySlug(params.brand);
     return {
       meta: [
-        { title: `${brand?.name ?? "Outboard"} Parts — OBParts` },
+        { title: `${brand?.name ?? "Outboard"} Parts — Outboard Motors & Boat Parts` },
         {
           name: "description",
-          content: brand?.blurb ?? "Shop outboard motor parts by manufacturer at OBParts.",
+          content: brand?.blurb ?? "Shop outboard motor parts by manufacturer at Outboard Motors & Boat Parts.",
         },
       ],
     };
@@ -28,7 +28,7 @@ function BrandPage() {
 
   const copy: Record<string, string> = {
     "mercury-mariner":
-      "Keep your Mercury or Mariner outboard running strong with OEM and premium aftermarket parts from OBParts.com. This category includes parts for older 2-stroke engines as well as modern 4-stroke engines.",
+      "Keep your Mercury or Mariner outboard running strong with OEM and premium aftermarket parts from Outboard Motors & Boat Parts. This category includes parts for older 2-stroke engines as well as modern 4-stroke engines.",
     "johnson-evinrude":
       "Keep your Johnson or Evinrude outboard on the water with ignition, cooling, fuel and gearcase components sourced from specialist OMC inventory.",
     yamaha:
