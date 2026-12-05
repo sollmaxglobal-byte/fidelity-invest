@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, Check, Lock, ShieldCheck } from "lucide-react";
-import { money, useCart } from "@/lib/store";
+import { useCart } from "@/lib/store";
+import { useCurrency } from "@/lib/currency";
 import { storeInfo } from "@/data/site";
 import { Breadcrumbs } from "@/components/store/PageParts";
 
@@ -17,6 +18,7 @@ function CheckoutPage() {
   const [method, setMethod] = useState("ground");
   const [placed, setPlaced] = useState<Placed | null>(null);
   const [email, setEmail] = useState("");
+  const { format: money } = useCurrency();
 
   const methods = [
     {
@@ -30,12 +32,6 @@ function CheckoutPage() {
       label: "Express freight",
       note: "1–2 business days · signature required",
       price: Math.round((shipping + 45) * 100) / 100,
-    },
-    {
-      id: "pickup",
-      label: "Local pickup",
-      note: "Scottsville, KY · ready in 1 business day",
-      price: 0,
     },
   ];
 

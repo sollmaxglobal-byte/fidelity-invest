@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, ShieldCheck, Trash2, Truck } from "lucide-react";
-import { money, useCart } from "@/lib/store";
+import { useCart } from "@/lib/store";
+import { useCurrency } from "@/lib/currency";
 import { storeInfo } from "@/data/site";
 import { engines } from "@/data/engines";
 import { Breadcrumbs } from "@/components/store/PageParts";
@@ -23,6 +24,7 @@ function CartPage() {
     freeShipRemaining,
     freeShipProgress,
   } = useCart();
+  const { format: money } = useCurrency();
 
   const productSlug = (id: string, kind: string) => {
     if (kind === "engine") {

@@ -4,7 +4,8 @@ import { Check, Minus, Plus, ShieldCheck, Truck, Wrench } from "lucide-react";
 import { parts } from "@/data/parts";
 import { engines } from "@/data/engines";
 import { categories, categoryBySlug, storeInfo } from "@/data/site";
-import { money, useCart, useFitment } from "@/lib/store";
+import { useCart, useFitment } from "@/lib/store";
+import { useCurrency } from "@/lib/currency";
 import { Breadcrumbs } from "@/components/store/PageParts";
 import { PartCard, EngineCard, PartRow } from "@/components/store/ProductCard";
 
@@ -308,6 +309,7 @@ function Tabs({ items }: { items: { label: string; content: React.ReactNode }[] 
 
 function PartDetail({ part }: { part: (typeof parts)[number] }) {
   const { addPart } = useCart();
+  const { format: money } = useCurrency();
   const [qty, setQty] = useState(1);
   const category = categoryBySlug(part.category);
   const related = useMemo(
@@ -521,6 +523,7 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
 
 function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
   const { addEngine } = useCart();
+  const { format: money } = useCurrency();
   const [zip, setZip] = useState("");
   const [quote, setQuote] = useState<string | null>(null);
   const related = engines.filter((e) => e.id !== engine.id).slice(0, 4);
@@ -583,7 +586,7 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
             Add engine to cart
           </button>
           <p className="mt-2 text-center font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/35">
-            Freight quoted separately · local pickup available
+            Freight quoted separately · shipping calculated at checkout
           </p>
 
           <div className="mt-5 border border-white/12 p-4">
@@ -641,17 +644,13 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
                 ),
               },
               {
-                label: "Shipping & pickup",
+                label: "Shipping",
                 content: (
                   <div className="space-y-3">
                     <p>
                       Freight shipping is available from Marine Parts Warehouse in Scottsville,
                       Kentucky. Use the freight calculator for an estimate, or contact us for a firm
                       quote.
-                    </p>
-                    <p>
-                      Local pickup is available. We accept trades on local pickups only, subject to
-                      evaluation.
                     </p>
                   </div>
                 ),

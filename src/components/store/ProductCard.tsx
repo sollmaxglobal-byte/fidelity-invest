@@ -2,10 +2,12 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Plus } from "lucide-react";
 import type { Part } from "@/data/parts";
 import type { Engine } from "@/data/engines";
-import { money, useCart } from "@/lib/store";
+import { useCart } from "@/lib/store";
+import { useCurrency } from "@/lib/currency";
 
 export function PartCard({ part, compact = false }: { part: Part; compact?: boolean }) {
   const { addPart } = useCart();
+  const { format: money } = useCurrency();
 
   return (
     <article className="group relative flex flex-col border border-white/10 bg-[#0c1218] transition duration-300 hover:border-cyan/35">
@@ -76,6 +78,7 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
 }
 
 export function EngineCard({ engine }: { engine: Engine }) {
+  const { format: money } = useCurrency();
   return (
     <article className="group flex flex-col border border-white/10 bg-[#0c1218] transition hover:border-cyan/35">
       <Link
@@ -126,6 +129,7 @@ export function EngineCard({ engine }: { engine: Engine }) {
 
 export function PartRow({ part }: { part: Part }) {
   const { addPart } = useCart();
+  const { format: money } = useCurrency();
   return (
     <div className="group flex items-center gap-4 border-b border-white/8 py-3">
       <Link to="/product/$slug" params={{ slug: part.id }} className="shrink-0">

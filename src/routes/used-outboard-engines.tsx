@@ -140,10 +140,10 @@ function UsedEnginesPage() {
         <div className="mt-12 grid gap-4 border border-white/10 bg-[#0c1218] p-6 md:grid-cols-3">
           <div>
             <Truck className="h-5 w-5 text-cyan" />
-            <h3 className="mt-3 font-display text-base">Freight & local pickup</h3>
+            <h3 className="mt-3 font-display text-base">Freight</h3>
             <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">
               Shipping is available from Scottsville, Kentucky. Contact our team for a freight quote
-              to your ZIP code. Local pickup is welcome.
+              to your ZIP code.
             </p>
           </div>
           <div>
@@ -156,8 +156,7 @@ function UsedEnginesPage() {
           <div>
             <h3 className="font-display text-base">Trade-ins accepted</h3>
             <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">
-              We accept trades on local pickups only. Bring your engine to our Kentucky location for
-              evaluation.
+              We accept trade-ins. Contact our team for an evaluation and shipping instructions.
             </p>
             <Link
               to="/contact"

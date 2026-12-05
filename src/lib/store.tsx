@@ -56,14 +56,6 @@ export function estimateShipping(weight: number): number {
   return Math.round((249 + (weight - 300) * 0.38) * 100) / 100;
 }
 
-export function money(value: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: 2,
-  }).format(value);
-}
-
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);
   const [isOpen, setIsOpen] = useState(false);
