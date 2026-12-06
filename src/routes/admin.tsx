@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { LogOut, MessageCircle, Save, ShieldCheck } from "lucide-react";
+import { LogOut, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { TechLabel } from "@/components/store/Brand";
@@ -146,44 +146,6 @@ function AdminLogin() {
 }
 
 function AdminSettings({ email }: { email: string }) {
-  const [propertyId, setPropertyId] = useState("");
-  const [widgetId, setWidgetId] = useState("default");
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-    supabase
-      .from("app_settings")
-      .select("tawk_property_id, tawk_widget_id")
-      .eq("id", 1)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (!active) return;
-        setPropertyId(data?.tawk_property_id ?? "");
-        setWidgetId(data?.tawk_widget_id ?? "default");
-        setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  async function save(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setSaving(true);
-    const { error } = await supabase
-      .from("app_settings")
-      .update({
-        tawk_property_id: propertyId.trim() || null,
-        tawk_widget_id: widgetId.trim() || "default",
-      })
-      .eq("id", 1);
-    if (error) toast.error(error.message || "Could not save settings.");
-    else toast.success("Live chat settings saved.");
-    setSaving(false);
-  }
-
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 lg:py-16">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -197,58 +159,15 @@ function AdminSettings({ email }: { email: string }) {
         </button>
       </div>
 
-      <form onSubmit={save} className="mt-8 border border-white/10 bg-[#0c1218] p-6">
+      <div className="mt-8 border border-white/10 bg-[#0c1218] p-6">
         <div className="flex items-center gap-2">
           <MessageCircle className="h-4 w-4 text-cyan" />
           <TechLabel>Live chat — tawk.to</TechLabel>
         </div>
         <p className="mt-3 text-[13px] leading-relaxed text-white/55">
-          The chat widget loads on every storefront page. Copy the Property ID and Widget ID from
-          your tawk.to dashboard under Administration → Chat Widget. Leave the Property ID empty to
-          hide the chat.
+          The chat widget is built into the storefront and loads on every page.
         </p>
-
-        {loading ? (
-          <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">
-            Loading settings…
-          </p>
-        ) : (
-          <>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <label className="block">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
-                  Tawk Property ID
-                </span>
-                <input
-                  value={propertyId}
-                  onChange={(e) => setPropertyId(e.target.value)}
-                  className="field font-mono"
-                  placeholder="e.g. 69364d5ad406a1197e5138fd"
-                />
-              </label>
-              <label className="block">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
-                  Tawk Widget ID
-                </span>
-                <input
-                  value={widgetId}
-                  onChange={(e) => setWidgetId(e.target.value)}
-                  className="field font-mono"
-                  placeholder="default"
-                />
-              </label>
-            </div>
-            <div className="mt-5 flex flex-wrap items-center gap-4">
-              <button type="submit" disabled={saving} className="btn-signal">
-                <Save className="mr-2 h-3.5 w-3.5" /> {saving ? "Saving…" : "Save settings"}
-              </button>
-              <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
-                <ShieldCheck className="h-3 w-3" /> Changes apply to all visitors
-              </span>
-            </div>
-          </>
-        )}
-      </form>
+      </div>
     </div>
   );
 }

@@ -1,55 +1,32 @@
 import { useEffect } from "react";
-import { supabase } from "@/integrations/supabase/client";
 
 /**
- * Loads the tawk.to live chat widget site-wide.
- * Admins configure the Property ID and Widget ID in /admin.
+ * tawk.to live chat widget.
+ * Direct link: https://embed.tawk.to/6b15b793809e483cac5b2b1e/1k96da6an
  */
+const TAWK_PROPERTY_ID = "6b15b793809e483cac5b2b1e";
+const TAWK_WIDGET_ID = "1k96da6an";
+
+/** Loads the tawk.to live chat widget site-wide. */
 export function TawkChat() {
   useEffect(() => {
-    let cancelled = false;
+    if (document.getElementById("tawk-livechat-script")) return;
 
-    (async () => {
-      let propertyId = "";
-      let widgetId = "default";
-      try {
-        const { data } = await supabase
-          .from("public_app_settings")
-          .select("tawk_property_id, tawk_widget_id")
-          .eq("id", 1)
-          .maybeSingle();
-        const row = (data ?? {}) as {
-          tawk_property_id?: string | null;
-          tawk_widget_id?: string | null;
-        };
-        propertyId = (row.tawk_property_id ?? "").trim();
-        widgetId = (row.tawk_widget_id ?? "").trim() || "default";
-      } catch {
-        return;
-      }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const w = window as unknown as Record<string, any>;
+    w.Tawk_API = w.Tawk_API || {};
+    w.Tawk_LoadStart = new Date();
 
-      if (cancelled || !propertyId) return;
-      if (document.getElementById("tawk-livechat-script")) return;
-
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const w = window as unknown as Record<string, any>;
-      w.Tawk_API = w.Tawk_API || {};
-      w.Tawk_LoadStart = new Date();
-
-      const script = document.createElement("script");
-      script.id = "tawk-livechat-script";
-      script.async = true;
-      script.src = `https://embed.tawk.to/${propertyId}/${widgetId}`;
-      script.charset = "UTF-8";
-      script.onerror = () => {
-        /* chat widget unavailable — fail silently */
-      };
-      document.body.appendChild(script);
-    })();
-
-    return () => {
-      cancelled = true;
+    const script = document.createElement("script");
+    script.id = "tawk-livechat-script";
+    script.async = true;
+    script.src = `https://embed.tawk.to/${TAWK_PROPERTY_ID}/${TAWK_WIDGET_ID}`;
+    script.charset = "UTF-8";
+    script.setAttribute("crossorigin", "*");
+    script.onerror = () => {
+      /* chat widget unavailable — fail silently */
     };
+    document.body.appendChild(script);
   }, []);
 
   return null;
