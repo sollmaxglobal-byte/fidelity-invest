@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ChevronDown, Mail, MapPin, Phone } from "lucide-react";
-import { faqs, storeInfo } from "@/data/site";
+import { faqs, storeInfo, warehouses } from "@/data/site";
 import { PageHero } from "@/components/store/PageParts";
 
 export const Route = createFileRoute("/faq")({
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/faq")({
       {
         name: "description",
         content:
-          "Answers about ordering, shipping, returns, warranty coverage and visiting Marine Parts Warehouse in Scottsville, Kentucky.",
+          "Answers about ordering, shipping, returns, warranty coverage and visiting our Australia and United States warehouses.",
       },
     ],
   }),
@@ -73,9 +73,17 @@ function FaqPage() {
                 >
                   <Mail className="h-4 w-4 shrink-0" /> {storeInfo.email}
                 </a>
-                <p className="flex items-start gap-2 text-white/60">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan/70" /> {storeInfo.address}
-                </p>
+                {warehouses.map((warehouse) => (
+                  <p key={warehouse.id} className="flex items-start gap-2 text-white/60">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan/70" />
+                    <span>
+                      <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">
+                        {warehouse.country}
+                      </span>
+                      {warehouse.address}
+                    </span>
+                  </p>
+                ))}
                 <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/30">
                   {storeInfo.hours}
                 </p>
