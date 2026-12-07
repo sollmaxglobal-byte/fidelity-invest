@@ -15,6 +15,9 @@ export type OrderDelivery = {
   postal: string;
 };
 
+/** A cart line plus the storefront link the team can open from the message. */
+export type OrderItem = CartLine & { url?: string };
+
 export type OrderMessageInput = {
   orderNumber: string;
   transactionRef: string;
@@ -22,13 +25,14 @@ export type OrderMessageInput = {
   placedAt: string;
   customer: OrderCustomer;
   delivery: OrderDelivery;
-  items: CartLine[];
+  items: OrderItem[];
   subtotal: number;
   shippingLabel: string;
   shippingPrice: number;
   total: number;
   currency: string;
   paymentMethod: string;
+  paymentNote?: string;
   formatMoney: (value: number) => string;
 };
 
@@ -73,11 +77,9 @@ export function buildOrderMessage(input: OrderMessageInput): string {
 
   lines.push("*Products*");
   input.items.forEach((item, index) => {
-    lines.push(
-      `${index + 1}. ${item.name} — SKU ${item.sku} — Qty ${item.qty} — ${formatMoney(
-        item.price * item.qty,
-      )}`,
-    );
+    lines.push(`${index + 1}. ${item.name}`);
+    lines.push(`   SKU ${item.sku} · Qty ${item.qty} · ${formatMoney(item.price * item.qty)}`);
+    if (item.url) lines.push(`   ${item.url}`);
   });
   lines.push("");
 
@@ -87,7 +89,9 @@ export function buildOrderMessage(input: OrderMessageInput): string {
     `${input.shippingLabel}: ${input.shippingPrice === 0 ? "Free" : formatMoney(input.shippingPrice)}`,
   );
   lines.push(`Total: ${formatMoney(input.total)} ${input.currency}`);
-  lines.push(`Payment: ${input.paymentMethod}`);
+  lines.push("");
+  lines.push(`Payment method: ${input.paymentMethod}`);
+  if (input.paymentNote) lines.push(`Payment note: ${input.paymentNote}`);
 
   return lines.join("\n");
 }

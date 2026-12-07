@@ -620,6 +620,15 @@ export const warehouses: Warehouse[] = [
   },
 ];
 
+/** Payment methods a customer can choose at checkout; the order is settled with the team. */
+export const paymentMethods = [
+  { id: "bank-transfer", label: "Bank transfer", note: "Details sent on confirmation" },
+  { id: "zelle", label: "Zelle", note: "US customers · instant" },
+  { id: "cash-app", label: "Cash App", note: "US customers · instant" },
+  { id: "crypto", label: "Crypto (USDT / BTC)", note: "Rate locked at confirmation" },
+  { id: "card-link", label: "Card payment link", note: "Secure link sent by our team" },
+] as const;
+
 export const storeInfo = {
   name: "Outboard Motors & Boat Parts",
   site: "Outboard Motors & Boat Parts",
