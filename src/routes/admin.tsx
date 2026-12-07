@@ -5,6 +5,7 @@ import { LogOut, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { TechLabel } from "@/components/store/Brand";
+import { ProductRequests } from "@/components/admin/ProductRequests";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -168,6 +169,8 @@ function AdminSettings({ email }: { email: string }) {
           The chat widget is built into the storefront and loads on every page.
         </p>
       </div>
+
+      <ProductRequests />
     </div>
   );
 }
