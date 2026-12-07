@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { TechLabel } from "@/components/store/Brand";
 import { ProductRequests } from "@/components/admin/ProductRequests";
+import { Orders } from "@/components/admin/Orders";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -170,6 +171,7 @@ function AdminSettings({ email }: { email: string }) {
         </p>
       </div>
 
+      <Orders />
       <ProductRequests />
     </div>
   );
