@@ -465,7 +465,7 @@ export const faqs = [
   },
   {
     q: "What is your address and phone number?",
-    a: "Marine Parts Warehouse, 120 Cartertown Road, Scottsville, KY 42164. Phone: 270-618-5200.",
+    a: "Australia warehouse: 1 Barcoo Rd, West Beach SA 5024 — phone and WhatsApp +61 480 806 696. United States warehouse: 33494 OK-51, Wagoner, OK 74467 — phone +1 539 666 1448, WhatsApp +1 918 442 1870.",
   },
 ];
 
@@ -574,11 +574,57 @@ export const suzukiFaqs = [
   },
 ];
 
+export type Warehouse = {
+  id: string;
+  country: string;
+  region: string;
+  code: string;
+  address: string;
+  phone: string;
+  phoneHref: string;
+  whatsapp: string;
+  whatsappHref: string;
+  mapUrl: string;
+};
+
+export const whatsappMessage =
+  "Hello Outboard Motors & Boat Parts, I'd like some help with a parts enquiry.";
+
+export const whatsappHref = (number: string, message: string = whatsappMessage) =>
+  `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+
+export const warehouses: Warehouse[] = [
+  {
+    id: "au",
+    country: "Australia",
+    region: "West Beach, South Australia",
+    code: "AU",
+    address: "1 Barcoo Rd, West Beach SA 5024, Australia",
+    phone: "+61 480 806 696",
+    phoneHref: "tel:+61480806696",
+    whatsapp: "+61 480 806 696",
+    whatsappHref: whatsappHref("61480806696"),
+    mapUrl: "https://maps.google.com/?q=1+Barcoo+Rd,+West+Beach+SA+5024,+Australia",
+  },
+  {
+    id: "us",
+    country: "United States",
+    region: "Wagoner, Oklahoma",
+    code: "US",
+    address: "33494 OK-51, Wagoner, OK 74467, United States",
+    phone: "+1 539 666 1448",
+    phoneHref: "tel:+15396661448",
+    whatsapp: "+1 918 442 1870",
+    whatsappHref: whatsappHref("19184421870"),
+    mapUrl: "https://maps.google.com/?q=33494+OK-51,+Wagoner,+OK+74467,+United+States",
+  },
+];
+
 export const storeInfo = {
   name: "Outboard Motors & Boat Parts",
   site: "Outboard Motors & Boat Parts",
-  phone: "270-618-5200",
-  phoneHref: "tel:2706185200",
+  phone: "+1 539 666 1448",
+  phoneHref: "tel:+15396661448",
   email: "customerservice@marinepartswarehouse.com",
   address: "120 Cartertown Road, Scottsville, KY 42164",
   hours: "Mon–Fri · 9:00–4:00 CT",

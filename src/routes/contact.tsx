@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Check, Clock, Mail, MapPin, Phone } from "lucide-react";
-import { storeInfo } from "@/data/site";
+import { Check, Clock, Mail, MessageCircle, Phone } from "lucide-react";
+import { storeInfo, warehouses } from "@/data/site";
 import { PageHero } from "@/components/store/PageParts";
+import { WarehouseCards } from "@/components/store/WarehouseCards";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Contact Marine Parts Warehouse in Scottsville, Kentucky. Call 270-618-5200 or email customerservice@marinepartswarehouse.com.",
+          "Contact Outboard Motors & Boat Parts in Australia and the United States. Call +61 480 806 696 or +1 539 666 1448, message a warehouse on WhatsApp, or email customerservice@marinepartswarehouse.com.",
       },
     ],
   }),
@@ -26,25 +27,42 @@ function ContactPage() {
       <PageHero
         kicker="Direct line"
         title="Contact us"
-        copy="Have a question about a part, an engine, freight or a repower? Our team in Scottsville, Kentucky is ready to help."
+        copy="Have a question about a part, an engine, freight or a repower? Our teams in Australia and the United States are ready to help."
         breadcrumbs={[{ label: "Contact" }]}
       />
 
       <section className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="space-y-3">
-            <a
-              href={storeInfo.phoneHref}
-              className="flex items-start gap-4 border border-white/10 bg-[#0c1218] p-5 transition hover:border-cyan/40"
-            >
-              <Phone className="mt-0.5 h-5 w-5 text-cyan" />
-              <span>
-                <span className="tech-label block">Phone</span>
-                <span className="mt-1 block font-mono text-[15px] text-white">
-                  {storeInfo.phone}
-                </span>
+            <div className="border border-white/10 bg-[#0c1218] p-5">
+              <span className="tech-label flex items-center gap-2">
+                <Phone className="h-4 w-4 text-cyan" /> Call or WhatsApp
               </span>
-            </a>
+              <div className="mt-3 space-y-2">
+                {warehouses.map((warehouse) => (
+                  <div key={warehouse.id} className="flex flex-wrap items-center gap-2">
+                    <span className="w-6 shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">
+                      {warehouse.code}
+                    </span>
+                    <a
+                      href={warehouse.phoneHref}
+                      className="font-mono text-[13.5px] text-white transition hover:text-cyan"
+                    >
+                      {warehouse.phone}
+                    </a>
+                    <a
+                      href={warehouse.whatsappHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`WhatsApp ${warehouse.country} at ${warehouse.whatsapp}`}
+                      className="inline-flex items-center gap-1.5 border border-cyan/40 bg-cyan/5 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-cyan transition hover:bg-cyan/10"
+                    >
+                      <MessageCircle className="h-3 w-3" /> WhatsApp
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
             <a
               href={`mailto:${storeInfo.email}`}
               className="flex items-start gap-4 border border-white/10 bg-[#0c1218] p-5 transition hover:border-cyan/40"
@@ -58,23 +76,6 @@ function ContactPage() {
               </span>
             </a>
             <div className="flex items-start gap-4 border border-white/10 bg-[#0c1218] p-5">
-              <MapPin className="mt-0.5 h-5 w-5 text-cyan" />
-              <span>
-                <span className="tech-label block">Warehouse</span>
-                <span className="mt-1 block text-[13px] leading-relaxed text-white/85">
-                  {storeInfo.address}
-                </span>
-                <a
-                  href="https://maps.google.com/?q=120+Cartertown+Road+Scottsville+KY+42164"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-2 inline-block font-mono text-[9.5px] uppercase tracking-[0.14em] text-cyan"
-                >
-                  Open in maps →
-                </a>
-              </span>
-            </div>
-            <div className="flex items-start gap-4 border border-white/10 bg-[#0c1218] p-5">
               <Clock className="mt-0.5 h-5 w-5 text-cyan" />
               <span>
                 <span className="tech-label block">Hours</span>
@@ -85,21 +86,6 @@ function ContactPage() {
                   Central Time · closed weekends
                 </span>
               </span>
-            </div>
-
-            <div className="relative overflow-hidden border border-white/10 bg-[#0a0e12] p-5">
-              <div className="blueprint-grid-fine absolute inset-0 opacity-60" />
-              <div className="relative">
-                <span className="tech-label">Coordinates</span>
-                <p className="mt-2 font-mono text-[11px] tracking-[0.12em] text-white/45">
-                  36.7448° N / 86.1908° W
-                </p>
-                <div className="mt-4 flex h-32 items-center justify-center border border-white/10">
-                  <span className="flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-cyan">
-                    <MapPin className="h-3.5 w-3.5" /> Scottsville, Kentucky
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -185,6 +171,25 @@ function ContactPage() {
                 </p>
               </form>
             )}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-white/10 bg-[#080c10]">
+        <div className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
+          <div className="flex items-center gap-3">
+            <span className="h-px w-8 bg-cyan/60" />
+            <span className="tech-label">Warehouses</span>
+          </div>
+          <h2 className="mt-3 font-display text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[0.95]">
+            Two warehouses, one parts network
+          </h2>
+          <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-white/50">
+            Parts ship from our Australia and United States warehouses. Message the location closest
+            to you on WhatsApp and our team will reply with stock, pricing and freight.
+          </p>
+          <div className="mt-8">
+            <WarehouseCards />
           </div>
         </div>
       </section>

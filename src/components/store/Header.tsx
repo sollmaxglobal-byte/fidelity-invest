@@ -1,7 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, ChevronDown, Menu, Phone, Search, ShoppingCart, X } from "lucide-react";
-import { categories, outboardBrands, storeInfo } from "@/data/site";
+import {
+  ArrowRight,
+  ChevronDown,
+  Menu,
+  MessageCircle,
+  Phone,
+  Search,
+  ShoppingCart,
+  X,
+} from "lucide-react";
+import { categories, outboardBrands, warehouses } from "@/data/site";
 import { parts } from "@/data/parts";
 import { engines } from "@/data/engines";
 import { useCart } from "@/lib/store";
@@ -14,6 +23,7 @@ const nav = [
   { label: "Sterndrive", href: "/sterndrive-inboard-engine-parts" },
   { label: "New Suzuki", href: "/new-outboard-motors" },
   { label: "Parts Request", href: "/used-outboard-parts-request" },
+  { label: "Product Request", href: "/product-request" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
@@ -117,13 +127,30 @@ export function SiteHeader() {
             >
               <Search className="h-4 w-4" />
             </button>
-            <a
-              href={storeInfo.phoneHref}
-              className="hidden items-center gap-2 border border-white/15 px-3 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/70 transition hover:border-cyan/40 hover:text-cyan 2xl:flex"
-            >
-              <Phone className="h-3.5 w-3.5" />
-              {storeInfo.phone}
-            </a>
+            <div className="hidden flex-col justify-center gap-1 border border-white/15 px-3 py-1.5 2xl:flex">
+              {warehouses.map((warehouse) => (
+                <div key={warehouse.id} className="flex items-center gap-2">
+                  <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-white/35">
+                    {warehouse.code}
+                  </span>
+                  <a
+                    href={warehouse.phoneHref}
+                    className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.08em] text-white/70 transition hover:text-cyan"
+                  >
+                    <Phone className="h-3 w-3" /> {warehouse.phone}
+                  </a>
+                  <a
+                    href={warehouse.whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`WhatsApp ${warehouse.country} at ${warehouse.whatsapp}`}
+                    className="text-cyan/70 transition hover:text-cyan"
+                  >
+                    <MessageCircle className="h-3 w-3" />
+                  </a>
+                </div>
+              ))}
+            </div>
             <button
               type="button"
               onClick={openCart}
@@ -337,9 +364,24 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             ))}
           </div>
         </div>
-        <a href={storeInfo.phoneHref} className="btn-signal mt-8 w-full">
-          Call {storeInfo.phone}
-        </a>
+        <div className="mt-8 space-y-2">
+          {warehouses.map((warehouse) => (
+            <div key={warehouse.id} className="flex gap-2">
+              <a href={warehouse.phoneHref} className="btn-signal flex-1">
+                <Phone className="h-4 w-4" /> {warehouse.code} {warehouse.phone}
+              </a>
+              <a
+                href={warehouse.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`WhatsApp ${warehouse.country} at ${warehouse.whatsapp}`}
+                className="btn-ghost px-4"
+              >
+                <MessageCircle className="h-4 w-4" />
+              </a>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

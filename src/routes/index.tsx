@@ -1,11 +1,12 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, ChevronDown, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ChevronDown, MapPin } from "lucide-react";
 import { parts } from "@/data/parts";
 import { engines } from "@/data/engines";
 import { promos } from "@/data/site";
 import { PartCard, EngineCard } from "@/components/store/ProductCard";
 import { Magnetic } from "@/components/store/Brand";
+import { PhoneChannels } from "@/components/store/PhoneChannels";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -193,15 +194,10 @@ function Hero() {
             Find my parts <ArrowRight className="h-4 w-4" />
           </button>
 
-          <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-            <a
-              href="tel:2706185200"
-              className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/45 hover:text-cyan"
-            >
-              <Phone className="h-3.5 w-3.5" /> 270-618-5200
-            </a>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+            <PhoneChannels textClassName="text-[10px] uppercase tracking-[0.14em]" />
             <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
-              <MapPin className="h-3 w-3" /> KY warehouse
+              <MapPin className="h-3 w-3" /> AU &amp; US warehouses
             </span>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
-import { storeInfo } from "@/data/site";
+import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { storeInfo, warehouses } from "@/data/site";
 import { PageHero } from "@/components/store/PageParts";
 
 export const Route = createFileRoute("/about")({
@@ -103,14 +103,32 @@ function AboutPage() {
               className="w-full border border-white/10 object-cover"
             />
             <div className="border border-white/10 bg-[#0c1218] p-5">
-              <span className="tech-label">Visit the warehouse</span>
-              <div className="mt-3 space-y-2 text-[13px] text-white/60">
-                <p className="flex items-start gap-2">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan/70" /> {storeInfo.address}
-                </p>
-                <a href={storeInfo.phoneHref} className="flex items-center gap-2 text-cyan">
-                  <Phone className="h-4 w-4" /> {storeInfo.phone}
-                </a>
+              <span className="tech-label">Visit our warehouses</span>
+              <div className="mt-3 space-y-3 text-[13px] text-white/60">
+                {warehouses.map((warehouse) => (
+                  <div key={warehouse.id}>
+                    <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">
+                      {warehouse.country}
+                    </span>
+                    <p className="mt-1 flex items-start gap-2">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan/70" />{" "}
+                      {warehouse.address}
+                    </p>
+                    <div className="mt-1 flex flex-wrap items-center gap-3">
+                      <a href={warehouse.phoneHref} className="flex items-center gap-1.5 text-cyan">
+                        <Phone className="h-3.5 w-3.5" /> {warehouse.phone}
+                      </a>
+                      <a
+                        href={warehouse.whatsappHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center gap-1.5 text-cyan/80 transition hover:text-cyan"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                ))}
                 <a
                   href={`mailto:${storeInfo.email}`}
                   className="flex items-center gap-2 break-all hover:text-cyan"

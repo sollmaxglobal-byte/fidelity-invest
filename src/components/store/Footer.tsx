@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, Mail, MapPin, Phone, ShieldCheck, Truck } from "lucide-react";
+import { ArrowUpRight, Check, Mail, MapPin, MessageCircle, ShieldCheck, Truck } from "lucide-react";
 import { useState } from "react";
-import { categories, outboardBrands, storeInfo } from "@/data/site";
+import { categories, outboardBrands, storeInfo, warehouses } from "@/data/site";
+import { PhoneChannels } from "@/components/store/PhoneChannels";
 import { Logo, TechLabel } from "@/components/store/Brand";
 
 export function Newsletter() {
@@ -79,22 +80,36 @@ export function SiteFooter() {
             <Logo />
             <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-muted-foreground">
               A family business since {storeInfo.since}. New, used and remanufactured outboard
-              parts, used outboards and new Suzuki outboards — shipped worldwide from Scottsville,
-              Kentucky.
+              parts, used outboards and new Suzuki outboards — shipped worldwide from our Australia
+              and United States warehouses.
             </p>
             <div className="mt-5 space-y-2 text-[12.5px] text-white/60">
-              <a href={storeInfo.phoneHref} className="flex items-center gap-2 hover:text-cyan">
-                <Phone className="h-3.5 w-3.5 text-cyan/70" /> {storeInfo.phone}
-              </a>
+              <PhoneChannels />
               <a
                 href={`mailto:${storeInfo.email}`}
                 className="flex items-center gap-2 break-all hover:text-cyan"
               >
                 <Mail className="h-3.5 w-3.5 shrink-0 text-cyan/70" /> {storeInfo.email}
               </a>
-              <p className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan/70" /> {storeInfo.address}
-              </p>
+              {warehouses.map((warehouse) => (
+                <div key={warehouse.id} className="flex items-start gap-2">
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan/70" />
+                  <span>
+                    <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">
+                      {warehouse.country}
+                    </span>
+                    <span className="block leading-relaxed">{warehouse.address}</span>
+                    <a
+                      href={warehouse.whatsappHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-1 inline-flex items-center gap-1.5 text-cyan/80 transition hover:text-cyan"
+                    >
+                      <MessageCircle className="h-3 w-3" /> WhatsApp {warehouse.whatsapp}
+                    </a>
+                  </span>
+                </div>
+              ))}
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
                 {storeInfo.hours}
               </p>
@@ -146,6 +161,7 @@ export function SiteFooter() {
               {[
                 ["Used outboard engines", "/used-outboard-engines"],
                 ["Used parts request", "/used-outboard-parts-request"],
+                ["Product request", "/product-request"],
                 ["Sterndrive & inboard", "/sterndrive-inboard-engine-parts"],
                 ["New Suzuki outboards", "/new-outboard-motors"],
                 ["Determining your year", "/year-guide"],
