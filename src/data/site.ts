@@ -623,8 +623,8 @@ export const warehouses: Warehouse[] = [
 export const storeInfo = {
   name: "Outboard Motors & Boat Parts",
   site: "Outboard Motors & Boat Parts",
-  phone: "270-618-5200",
-  phoneHref: "tel:2706185200",
+  phone: "+1 539 666 1448",
+  phoneHref: "tel:+15396661448",
   email: "customerservice@marinepartswarehouse.com",
   address: "120 Cartertown Road, Scottsville, KY 42164",
   hours: "Mon–Fri · 9:00–4:00 CT",

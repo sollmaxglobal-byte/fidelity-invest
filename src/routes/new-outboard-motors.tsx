@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ArrowRight, ChevronDown, Check } from "lucide-react";
 import { suzukiFaqs, suzukiRanges, suzukiSteps } from "@/data/site";
 import { PageHero } from "@/components/store/PageParts";
+import { PhoneChannels } from "@/components/store/PhoneChannels";
 
 export const Route = createFileRoute("/new-outboard-motors")({
   head: () => ({
@@ -196,9 +197,12 @@ function SuzukiPage() {
             <Link to="/contact" className="btn-signal mt-5">
               Start a repower inquiry
             </Link>
-            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
-              270-618-5200 · Mon–Fri 9–4 CT
-            </p>
+            <div className="mt-4">
+              <PhoneChannels textClassName="text-[10px] uppercase tracking-[0.14em]" />
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
+                Mon–Fri 9–4 CT
+              </p>
+            </div>
           </div>
 
           <div className="border border-white/10 bg-[#0c1218] p-5">

@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ChevronDown, Mail, MapPin, Phone } from "lucide-react";
+import { ChevronDown, Mail, MapPin } from "lucide-react";
 import { faqs, storeInfo, warehouses } from "@/data/site";
+import { PhoneChannels } from "@/components/store/PhoneChannels";
 import { PageHero } from "@/components/store/PageParts";
 
 export const Route = createFileRoute("/faq")({
@@ -64,9 +65,7 @@ function FaqPage() {
             <div className="border border-white/10 bg-[#0c1218] p-5">
               <span className="tech-label">Still need help?</span>
               <div className="mt-3 space-y-3 text-[13px]">
-                <a href={storeInfo.phoneHref} className="flex items-center gap-2 text-cyan">
-                  <Phone className="h-4 w-4" /> {storeInfo.phone}
-                </a>
+                <PhoneChannels textClassName="text-[13px]" />
                 <a
                   href={`mailto:${storeInfo.email}`}
                   className="flex items-center gap-2 break-all text-white/60 hover:text-cyan"

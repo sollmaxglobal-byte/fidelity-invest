@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Check, Clock, Mail, Phone } from "lucide-react";
-import { storeInfo } from "@/data/site";
+import { Check, Clock, Mail, MessageCircle, Phone } from "lucide-react";
+import { storeInfo, warehouses } from "@/data/site";
 import { PageHero } from "@/components/store/PageParts";
 import { WarehouseCards } from "@/components/store/WarehouseCards";
 
@@ -34,18 +34,35 @@ function ContactPage() {
       <section className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="space-y-3">
-            <a
-              href={storeInfo.phoneHref}
-              className="flex items-start gap-4 border border-white/10 bg-[#0c1218] p-5 transition hover:border-cyan/40"
-            >
-              <Phone className="mt-0.5 h-5 w-5 text-cyan" />
-              <span>
-                <span className="tech-label block">Phone</span>
-                <span className="mt-1 block font-mono text-[15px] text-white">
-                  {storeInfo.phone}
-                </span>
+            <div className="border border-white/10 bg-[#0c1218] p-5">
+              <span className="tech-label flex items-center gap-2">
+                <Phone className="h-4 w-4 text-cyan" /> Call or WhatsApp
               </span>
-            </a>
+              <div className="mt-3 space-y-2">
+                {warehouses.map((warehouse) => (
+                  <div key={warehouse.id} className="flex flex-wrap items-center gap-2">
+                    <span className="w-6 shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">
+                      {warehouse.code}
+                    </span>
+                    <a
+                      href={warehouse.phoneHref}
+                      className="font-mono text-[13.5px] text-white transition hover:text-cyan"
+                    >
+                      {warehouse.phone}
+                    </a>
+                    <a
+                      href={warehouse.whatsappHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`WhatsApp ${warehouse.country} at ${warehouse.whatsapp}`}
+                      className="inline-flex items-center gap-1.5 border border-cyan/40 bg-cyan/5 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-cyan transition hover:bg-cyan/10"
+                    >
+                      <MessageCircle className="h-3 w-3" /> WhatsApp
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
             <a
               href={`mailto:${storeInfo.email}`}
               className="flex items-start gap-4 border border-white/10 bg-[#0c1218] p-5 transition hover:border-cyan/40"

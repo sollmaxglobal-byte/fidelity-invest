@@ -1,16 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowUpRight,
-  Check,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  ShieldCheck,
-  Truck,
-} from "lucide-react";
+import { ArrowUpRight, Check, Mail, MapPin, MessageCircle, ShieldCheck, Truck } from "lucide-react";
 import { useState } from "react";
 import { categories, outboardBrands, storeInfo, warehouses } from "@/data/site";
+import { PhoneChannels } from "@/components/store/PhoneChannels";
 import { Logo, TechLabel } from "@/components/store/Brand";
 
 export function Newsletter() {
@@ -92,9 +84,7 @@ export function SiteFooter() {
               and United States warehouses.
             </p>
             <div className="mt-5 space-y-2 text-[12.5px] text-white/60">
-              <a href={storeInfo.phoneHref} className="flex items-center gap-2 hover:text-cyan">
-                <Phone className="h-3.5 w-3.5 text-cyan/70" /> {storeInfo.phone}
-              </a>
+              <PhoneChannels />
               <a
                 href={`mailto:${storeInfo.email}`}
                 className="flex items-center gap-2 break-all hover:text-cyan"
