@@ -1,24 +1,68 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { ArrowLeft, Check, Lock, ShieldCheck } from "lucide-react";
-import { useCart } from "@/lib/store";
+import { useEffect, useState } from "react";
+import { ArrowLeft, Check, Lock, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { toast } from "sonner";
+import { useCart, type CartLine } from "@/lib/store";
 import { useCurrency } from "@/lib/currency";
-import { storeInfo } from "@/data/site";
+import { storeInfo, whatsappHref, type Warehouse } from "@/data/site";
 import { Breadcrumbs } from "@/components/store/PageParts";
+import { dbUntyped } from "@/integrations/supabase/untyped";
+import { COUNTRIES, countryName, detectCountryCode, warehouseForCountry } from "@/lib/country";
+import {
+  buildOrderMessage,
+  generateOrderNumber,
+  generateTransactionRef,
+} from "@/lib/order-message";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({ meta: [{ title: "Checkout — Outboard Motors & Boat Parts" }] }),
   component: CheckoutPage,
 });
 
-type Placed = { number: string; email: string; total: number; method: string };
+type Placed = {
+  number: string;
+  transaction: string;
+  status: string;
+  placedAt: string;
+  email: string;
+  total: number;
+  method: string;
+  warehouse: Warehouse;
+  message: string;
+  subject: string;
+  items: CartLine[];
+  customerName: string;
+  customerPhone: string;
+  country: string;
+  countryCode: string;
+  delivery: { street: string; city: string; region: string; postal: string };
+  subtotal: number;
+  shippingPrice: number;
+};
 
 function CheckoutPage() {
   const { lines, subtotal, shipping, total, weight, count, clear } = useCart();
   const [method, setMethod] = useState("ground");
   const [placed, setPlaced] = useState<Placed | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
-  const { format: money } = useCurrency();
+  const [phone, setPhone] = useState("");
+  const [street, setStreet] = useState("");
+  const [city, setCity] = useState("");
+  const [region, setRegion] = useState("");
+  const [postal, setPostal] = useState("");
+  const [countryCode, setCountryCode] = useState("US");
+
+  const { format: money, currency } = useCurrency();
+
+  useEffect(() => {
+    setCountryCode(detectCountryCode());
+  }, []);
+
+  const warehouse = warehouseForCountry(countryCode);
 
   const methods = [
     {
@@ -38,34 +82,234 @@ function CheckoutPage() {
   const active = methods.find((m) => m.id === method) ?? methods[0];
   const orderTotal = subtotal + active.price;
 
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
+
+    const now = new Date();
+    const number = generateOrderNumber(now);
+    const transaction = generateTransactionRef(now);
+    const customerName = `${firstName.trim()} ${lastName.trim()}`.trim();
+    const country = countryName(countryCode);
+    const placedAt = now.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+    const delivery = {
+      street: street.trim(),
+      city: city.trim(),
+      region: region.trim(),
+      postal: postal.trim(),
+    };
+
+    const message = buildOrderMessage({
+      orderNumber: number,
+      transactionRef: transaction,
+      status: "Pending",
+      placedAt,
+      customer: {
+        name: customerName,
+        email: email.trim(),
+        phone: phone.trim(),
+        country,
+        countryCode,
+      },
+      delivery,
+      items: lines,
+      subtotal,
+      shippingLabel: active.label,
+      shippingPrice: active.price,
+      total: orderTotal,
+      currency,
+      paymentMethod: "Card on file (demonstration storefront)",
+      formatMoney: money,
+    });
+
+    // Best-effort save so the admin dashboard can see the pending order.
+    try {
+      const { error } = await dbUntyped.from("orders").insert({
+        order_number: number,
+        transaction_ref: transaction,
+        status: "pending",
+        customer_name: customerName,
+        email: email.trim(),
+        phone: phone.trim() || null,
+        country,
+        country_code: countryCode,
+        warehouse: warehouse.id,
+        whatsapp_number: warehouse.whatsapp,
+        address: delivery.street,
+        city: delivery.city,
+        region: delivery.region,
+        postal_code: delivery.postal,
+        shipping_method: active.label,
+        shipping_price: active.price,
+        subtotal,
+        total: orderTotal,
+        currency,
+        items: lines.map((line) => ({
+          id: line.id,
+          name: line.name,
+          sku: line.sku,
+          qty: line.qty,
+          price: line.price,
+        })),
+      });
+      if (error) console.warn("[orders] could not save pending order:", error.message);
+    } catch (saveError) {
+      console.warn("[orders] could not save pending order:", saveError);
+    }
+
+    setPlaced({
+      number,
+      transaction,
+      status: "Pending",
+      placedAt,
+      email: email.trim(),
+      total: orderTotal,
+      method: active.label,
+      warehouse,
+      message,
+      subject: `Pending order ${number} — ${customerName}`,
+      items: lines,
+      customerName,
+      customerPhone: phone.trim(),
+      country,
+      countryCode,
+      delivery,
+      subtotal,
+      shippingPrice: active.price,
+    });
+    setSubmitting(false);
+    clear();
+    toast.success("Order placed — send it to our team below.");
+  }
+
   if (placed) {
+    const whatsappLink = whatsappHref(placed.warehouse.whatsapp.replace(/\D/g, ""), placed.message);
+    const mailLink = `mailto:${storeInfo.email}?subject=${encodeURIComponent(
+      placed.subject,
+    )}&body=${encodeURIComponent(`${placed.message}\n\nSent from the checkout page.`)}`;
+
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 lg:py-24">
-        <div className="border border-cyan/40 bg-[#0c1218] p-8 text-center">
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-cyan/60 text-cyan">
-            <Check className="h-6 w-6" />
-          </span>
-          <span className="mt-5 block font-mono text-[10px] uppercase tracking-[0.24em] text-cyan">
-            Order received
-          </span>
-          <h1 className="mt-2 font-display text-[clamp(1.9rem,4vw,2.8rem)]">Manifest logged</h1>
-          <p className="mx-auto mt-3 max-w-md text-sm text-white/55">
-            Order <span className="font-mono text-white">{placed.number}</span> is queued for
-            review. Our team confirms stock, freight and payment before dispatch.
-          </p>
+        <div className="border border-cyan/40 bg-[#0c1218] p-8">
+          <div className="text-center">
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-cyan/60 text-cyan">
+              <Check className="h-6 w-6" />
+            </span>
+            <span className="mt-5 block font-mono text-[10px] uppercase tracking-[0.24em] text-cyan">
+              Order pending
+            </span>
+            <h1 className="mt-2 font-display text-[clamp(1.9rem,4vw,2.8rem)]">
+              Order {placed.number}
+            </h1>
+            <p className="mx-auto mt-3 max-w-md text-sm text-white/55">
+              Your order is pending. Send it to our {placed.warehouse.country} team on WhatsApp or
+              by email so we can confirm stock, freight and payment.
+            </p>
+          </div>
 
-          <div className="mx-auto mt-6 max-w-sm space-y-2 border border-white/10 p-4 text-left font-mono text-[11px] uppercase tracking-[0.1em] text-white/55">
-            <div className="flex justify-between">
-              <span>Confirmation</span>
-              <span className="text-white/85">{placed.email}</span>
+          <div className="mx-auto mt-6 max-w-md space-y-2 border border-white/10 p-4 text-left font-mono text-[11px] uppercase tracking-[0.1em] text-white/55">
+            <div className="flex justify-between gap-3">
+              <span>Order number</span>
+              <span className="text-white/85">{placed.number}</span>
             </div>
-            <div className="flex justify-between">
-              <span>Delivery</span>
-              <span className="text-white/85">{placed.method}</span>
+            <div className="flex justify-between gap-3">
+              <span>Transaction</span>
+              <span className="text-white/85">{placed.transaction}</span>
             </div>
-            <div className="flex justify-between border-t border-white/10 pt-2 text-white">
+            <div className="flex justify-between gap-3">
+              <span>Status</span>
+              <span className="text-cyan">{placed.status}</span>
+            </div>
+            <div className="flex justify-between gap-3">
+              <span>Placed</span>
+              <span className="text-white/85">{placed.placedAt}</span>
+            </div>
+            <div className="flex justify-between gap-3 border-t border-white/10 pt-2 text-white">
               <span>Total</span>
               <span className="text-cyan">{money(placed.total)}</span>
+            </div>
+          </div>
+
+          <div className="mx-auto mt-6 max-w-md space-y-3">
+            <div className="border border-white/10 bg-[#080c10] p-4">
+              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
+                Step 1 · Send on WhatsApp
+              </span>
+              <p className="mt-1.5 text-[12.5px] leading-relaxed text-white/55">
+                This order goes to our {placed.warehouse.country} warehouse on WhatsApp{" "}
+                <span className="font-mono text-white/75">{placed.warehouse.whatsapp}</span>.
+              </p>
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-signal mt-3 inline-flex w-full items-center justify-center gap-2"
+              >
+                <MessageCircle className="h-4 w-4" /> Send order on WhatsApp
+              </a>
+            </div>
+
+            <div className="border border-white/10 bg-[#080c10] p-4">
+              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
+                Step 2 · Email the admin team
+              </span>
+              <p className="mt-1.5 text-[12.5px] leading-relaxed text-white/55">
+                A copy of the order is addressed to{" "}
+                <span className="font-mono text-white/75">{storeInfo.email}</span>.
+              </p>
+              <a
+                href={mailLink}
+                className="btn-ghost mt-3 inline-flex w-full items-center justify-center gap-2"
+              >
+                <Mail className="h-4 w-4" /> Email order to admin
+              </a>
+            </div>
+          </div>
+
+          <div className="mx-auto mt-6 max-w-md border border-white/10 p-4 text-left">
+            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
+              Order details
+            </span>
+            <div className="mt-2 space-y-1 text-[12px] leading-relaxed text-white/60">
+              <p>
+                <span className="text-white/40">Customer:</span> {placed.customerName} ·{" "}
+                {placed.email}
+                {placed.customerPhone ? ` · ${placed.customerPhone}` : ""}
+              </p>
+              <p>
+                <span className="text-white/40">Country:</span> {placed.country}
+              </p>
+              <p>
+                <span className="text-white/40">Delivery:</span> {placed.delivery.street},{" "}
+                {placed.delivery.city}, {placed.delivery.region} {placed.delivery.postal}
+              </p>
+            </div>
+            <div className="mt-3 divide-y divide-white/8 border-t border-white/10 pt-2">
+              {placed.items.map((line) => (
+                <div key={line.id} className="flex justify-between gap-3 py-1.5 text-[12px]">
+                  <span className="min-w-0 flex-1 text-white/65">
+                    {line.name} <span className="text-white/35">× {line.qty}</span>
+                  </span>
+                  <span className="font-mono text-[11px] text-white/75">
+                    {money(line.price * line.qty)}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-3 space-y-1 border-t border-white/10 pt-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-white/50">
+              <div className="flex justify-between">
+                <span>Subtotal</span>
+                <span>{money(placed.subtotal)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>{placed.method}</span>
+                <span>{placed.shippingPrice === 0 ? "Free" : money(placed.shippingPrice)}</span>
+              </div>
+              <div className="flex justify-between text-white">
+                <span>Total</span>
+                <span className="text-cyan">{money(placed.total)}</span>
+              </div>
             </div>
           </div>
 
@@ -77,7 +321,7 @@ function CheckoutPage() {
               Return home
             </Link>
           </div>
-          <p className="mt-6 font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/30">
+          <p className="mt-6 text-center font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/30">
             Questions? {storeInfo.phone} · {storeInfo.hours}
           </p>
         </div>
@@ -102,18 +346,7 @@ function CheckoutPage() {
       <Breadcrumbs items={[{ label: "Cart", href: "/cart" }, { label: "Checkout" }]} />
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.3fr_0.7fr]">
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            setPlaced({
-              number: `OBP-${Math.floor(100000 + Math.random() * 899999)}`,
-              email: email || "customer@example.com",
-              total: orderTotal,
-              method: active.label,
-            });
-            clear();
-          }}
-        >
+        <form onSubmit={onSubmit}>
           <div className="flex items-end justify-between">
             <div>
               <span className="tech-label">Secure checkout</span>
@@ -151,19 +384,38 @@ function CheckoutPage() {
                 <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
                   First name *
                 </span>
-                <input required className="field" placeholder="First" />
+                <input
+                  required
+                  value={firstName}
+                  onChange={(e) => setFirstName(e.target.value)}
+                  className="field"
+                  placeholder="First"
+                />
               </label>
               <label className="block">
                 <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
                   Last name *
                 </span>
-                <input required className="field" placeholder="Last" />
+                <input
+                  required
+                  value={lastName}
+                  onChange={(e) => setLastName(e.target.value)}
+                  className="field"
+                  placeholder="Last"
+                />
               </label>
               <label className="block sm:col-span-2">
                 <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
                   Phone *
                 </span>
-                <input required type="tel" className="field" placeholder="(000) 000-0000" />
+                <input
+                  required
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="field"
+                  placeholder="(000) 000-0000"
+                />
               </label>
             </div>
           </fieldset>
@@ -175,28 +427,75 @@ function CheckoutPage() {
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="block sm:col-span-2">
                 <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                  Country *
+                </span>
+                <select
+                  required
+                  value={countryCode}
+                  onChange={(e) => setCountryCode(e.target.value)}
+                  className="field"
+                >
+                  {COUNTRIES.map((country) => (
+                    <option key={country.code} value={country.code} className="bg-[#0a0e12]">
+                      {country.name}
+                    </option>
+                  ))}
+                  {!COUNTRIES.some((country) => country.code === countryCode) && (
+                    <option value={countryCode} className="bg-[#0a0e12]">
+                      {countryName(countryCode)}
+                    </option>
+                  )}
+                </select>
+              </label>
+              <label className="block sm:col-span-2">
+                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
                   Street address *
                 </span>
-                <input required className="field" placeholder="Street address" />
+                <input
+                  required
+                  value={street}
+                  onChange={(e) => setStreet(e.target.value)}
+                  className="field"
+                  placeholder="Street address"
+                />
               </label>
               <label className="block">
                 <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
                   City *
                 </span>
-                <input required className="field" placeholder="City" />
+                <input
+                  required
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  className="field"
+                  placeholder="City"
+                />
               </label>
               <div className="grid grid-cols-2 gap-3">
                 <label className="block">
                   <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
                     State *
                   </span>
-                  <input required className="field" placeholder="KY" />
+                  <input
+                    required
+                    value={region}
+                    onChange={(e) => setRegion(e.target.value)}
+                    className="field"
+                    placeholder="KY"
+                  />
                 </label>
                 <label className="block">
                   <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
                     ZIP *
                   </span>
-                  <input required inputMode="numeric" className="field" placeholder="42164" />
+                  <input
+                    required
+                    inputMode="numeric"
+                    value={postal}
+                    onChange={(e) => setPostal(e.target.value)}
+                    className="field"
+                    placeholder="42164"
+                  />
                 </label>
               </div>
             </div>
@@ -282,9 +581,12 @@ function CheckoutPage() {
             </p>
           </fieldset>
 
-          <button type="submit" className="btn-signal mt-5 w-full">
-            Place order · {money(orderTotal)}
+          <button type="submit" disabled={submitting} className="btn-signal mt-5 w-full">
+            {submitting ? "Placing order…" : `Place order · ${money(orderTotal)}`}
           </button>
+          <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-white/25">
+            After placing your order you can send it to our team on WhatsApp or by email.
+          </p>
         </form>
 
         <aside className="lg:sticky lg:top-[150px] lg:self-start">
@@ -326,6 +628,18 @@ function CheckoutPage() {
                 <span>Total</span>
                 <span className="text-cyan">{money(orderTotal)}</span>
               </div>
+            </div>
+
+            <div className="mt-4 border-t border-white/10 pt-3">
+              <span className="tech-label">Order routing</span>
+              <p className="mt-2 text-[11.5px] leading-relaxed text-white/50">
+                {countryName(countryCode)} orders go to our{" "}
+                <span className="text-white/80">{warehouse.country} warehouse</span> on WhatsApp{" "}
+                <span className="font-mono text-white/75">{warehouse.whatsapp}</span>.
+              </p>
+              <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-white/30">
+                Australia → Australian WhatsApp · all other countries → USA WhatsApp
+              </p>
             </div>
 
             <p className="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-white/40">
