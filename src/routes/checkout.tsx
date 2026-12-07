@@ -12,10 +12,8 @@ import {
   buildOrderMessage,
   generateOrderNumber,
   generateTransactionRef,
-  type OrderDeliveryResult,
   type OrderPaymentMethod,
 } from "@/lib/order-message";
-import { notifyOrderByEmail, notifyOrderByWhatsApp } from "@/lib/order-notify.functions";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({ meta: [{ title: "Checkout — Outboard Motors & Boat Parts" }] }),
@@ -31,7 +29,6 @@ type Placed = {
   total: number;
   method: string;
   paymentMethod: OrderPaymentMethod;
-  deliveryStatus: OrderDeliveryResult | null;
   warehouse: Warehouse;
   message: string;
   subject: string;
@@ -204,25 +201,6 @@ function CheckoutPage() {
       console.warn("[orders] could not save pending order:", saveError);
     }
 
-    // WhatsApp and email orders are delivered to the admin team right away.
-    let deliveryStatus: OrderDeliveryResult | null = null;
-    try {
-      if (payMethod === "whatsapp") {
-        deliveryStatus = await notifyOrderByWhatsApp({ data: { message } });
-      } else if (payMethod === "email") {
-        deliveryStatus = await notifyOrderByEmail({
-          data: {
-            subject: `New order ${number} — ${customerName}`,
-            message,
-            replyTo: email.trim(),
-          },
-        });
-      }
-    } catch (notifyError) {
-      console.warn("[orders] could not deliver order:", notifyError);
-      deliveryStatus = { sent: false, reason: "failed" };
-    }
-
     setPlaced({
       number,
       transaction,
@@ -232,7 +210,6 @@ function CheckoutPage() {
       total: orderTotal,
       method: active.label,
       paymentMethod: payMethod,
-      deliveryStatus,
       warehouse,
       message,
       subject: `Pending order ${number} — ${customerName}`,
@@ -248,9 +225,11 @@ function CheckoutPage() {
     setSubmitting(false);
     clear();
     toast.success(
-      deliveryStatus?.sent
-        ? "Order sent to our team."
-        : "Order placed — send it to our team below.",
+      payMethod === "whatsapp"
+        ? "Order ready — send it on WhatsApp to confirm."
+        : payMethod === "email"
+          ? "Order ready — send it by email to confirm."
+          : "Order placed.",
     );
   }
 
@@ -268,14 +247,12 @@ function CheckoutPage() {
         className={`border bg-[#080c10] p-4 ${chosenWhatsApp ? "border-cyan/40" : "border-white/10"}`}
       >
         <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
-          {chosenWhatsApp && placed.deliveryStatus?.sent
-            ? "Sent to our team on WhatsApp"
-            : "Send on WhatsApp"}
+          Order on WhatsApp
         </span>
         <p className="mt-1.5 text-[12.5px] leading-relaxed text-white/55">
-          {chosenWhatsApp && placed.deliveryStatus?.sent
-            ? `Order ${placed.number} was delivered to our ${placed.warehouse.country} team. Open the conversation if you want to add anything.`
-            : `This order goes to our ${placed.warehouse.country} warehouse on WhatsApp ${placed.warehouse.whatsapp}.`}
+          Opens WhatsApp to our {placed.warehouse.country} team on{" "}
+          <span className="font-mono text-white/75">{placed.warehouse.whatsapp}</span> with order{" "}
+          {placed.number} written out — just press send.
         </p>
         <a
           href={whatsappLink}
@@ -283,8 +260,7 @@ function CheckoutPage() {
           rel="noreferrer"
           className={`mt-3 inline-flex w-full items-center justify-center gap-2 ${chosenWhatsApp ? "btn-signal" : "btn-ghost"}`}
         >
-          <MessageCircle className="h-4 w-4" />{" "}
-          {chosenWhatsApp ? "Open WhatsApp" : "Send order on WhatsApp"}
+          <MessageCircle className="h-4 w-4" /> Send order on WhatsApp
         </a>
       </div>
     );
@@ -295,20 +271,16 @@ function CheckoutPage() {
         className={`border bg-[#080c10] p-4 ${chosenEmail ? "border-cyan/40" : "border-white/10"}`}
       >
         <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
-          {chosenEmail && placed.deliveryStatus?.sent
-            ? "Emailed to our team"
-            : "Email the admin team"}
+          Order by email
         </span>
         <p className="mt-1.5 text-[12.5px] leading-relaxed text-white/55">
-          {chosenEmail && placed.deliveryStatus?.sent
-            ? `Order ${placed.number} was emailed to ${storeInfo.email}. Our team replies with payment instructions.`
-            : `A copy of the order is addressed to ${storeInfo.email}.`}
+          {`This order is addressed to ${storeInfo.email}. Our team replies with stock, freight and payment instructions.`}
         </p>
         <a
           href={mailLink}
           className={`mt-3 inline-flex w-full items-center justify-center gap-2 ${chosenEmail ? "btn-signal" : "btn-ghost"}`}
         >
-          <Mail className="h-4 w-4" /> {chosenEmail ? "Open email" : "Email order to admin"}
+          <Mail className="h-4 w-4" /> Send order by email
         </a>
       </div>
     );
@@ -328,14 +300,10 @@ function CheckoutPage() {
             </h1>
             <p className="mx-auto mt-3 max-w-md text-sm text-white/55">
               {chosenWhatsApp
-                ? placed.deliveryStatus?.sent
-                  ? `Your order was sent to our ${placed.warehouse.country} team on WhatsApp. They confirm stock, freight and payment with you there.`
-                  : `Your order is pending. Send it to our ${placed.warehouse.country} team on WhatsApp so we can confirm stock, freight and payment.`
+                ? `One more step — send the prepared message to our ${placed.warehouse.country} team on WhatsApp ${placed.warehouse.whatsapp}. They confirm stock, freight and payment there.`
                 : chosenEmail
-                  ? placed.deliveryStatus?.sent
-                    ? "Your order was emailed to our team. We reply with stock, freight and payment instructions."
-                    : "Your order is pending. Email it to our team so we can confirm stock, freight and payment."
-                  : `Your order is pending. Send it to our ${placed.warehouse.country} team on WhatsApp or by email so we can confirm stock, freight and payment.`}
+                  ? "One more step — send the prepared email to our team. We reply with stock, freight and payment instructions."
+                  : `Your order is recorded. Send it to our ${placed.warehouse.country} team on WhatsApp or by email so we can confirm stock, freight and payment.`}
             </p>
           </div>
 
@@ -375,14 +343,6 @@ function CheckoutPage() {
           <div className="mx-auto mt-6 max-w-md space-y-3">
             {chosenEmail ? emailBox : whatsappBox}
             {chosenEmail ? whatsappBox : emailBox}
-            {placed.paymentMethod !== "card" &&
-              placed.deliveryStatus &&
-              !placed.deliveryStatus.sent && (
-                <p className="border border-gold/40 bg-gold/5 px-3 py-2 font-mono text-[9.5px] uppercase leading-relaxed tracking-[0.12em] text-gold/90">
-                  Automatic delivery is unavailable right now — use the button above to send this
-                  order to our team.
-                </p>
-              )}
           </div>
 
           <div className="mx-auto mt-6 max-w-md border border-white/10 p-4 text-left">

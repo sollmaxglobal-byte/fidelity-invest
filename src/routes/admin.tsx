@@ -7,7 +7,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { TechLabel } from "@/components/store/Brand";
 import { ProductRequests } from "@/components/admin/ProductRequests";
 import { Orders } from "@/components/admin/Orders";
-import { sendTestWhatsApp } from "@/lib/order-notify.functions";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -149,25 +148,6 @@ function AdminLogin() {
 }
 
 function AdminSettings({ email }: { email: string }) {
-  const [testing, setTesting] = useState(false);
-
-  async function onTestWhatsApp() {
-    setTesting(true);
-    try {
-      const result = await sendTestWhatsApp();
-      if (result.sent) toast.success("Test WhatsApp sent to the admin number.");
-      else if (result.reason === "not_configured")
-        toast.error("WhatsApp is not configured yet — add the Twilio credentials.");
-      else
-        toast.error(
-          result.error ? `WhatsApp test failed: ${result.error}` : "WhatsApp test failed.",
-        );
-    } catch (error) {
-      toast.error((error as Error).message || "Could not send the test message.");
-    }
-    setTesting(false);
-  }
-
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 lg:py-16">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -189,29 +169,6 @@ function AdminSettings({ email }: { email: string }) {
         <p className="mt-3 text-[13px] leading-relaxed text-white/55">
           The chat widget is built into the storefront and loads on every page.
         </p>
-      </div>
-
-      <div className="mt-4 border border-white/10 bg-[#0c1218] p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <MessageCircle className="h-4 w-4 text-cyan" />
-              <TechLabel>Order notifications</TechLabel>
-            </div>
-            <p className="mt-3 text-[13px] leading-relaxed text-white/55">
-              WhatsApp and email orders from checkout are delivered to the admin number and inbox.
-              Send a test message to confirm delivery works.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => void onTestWhatsApp()}
-            disabled={testing}
-            className="btn-ghost disabled:opacity-50"
-          >
-            {testing ? "Sending…" : "Send test WhatsApp"}
-          </button>
-        </div>
       </div>
 
       <Orders />

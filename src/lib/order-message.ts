@@ -17,13 +17,6 @@ export type OrderDelivery = {
 
 export type OrderPaymentMethod = "card" | "whatsapp" | "email";
 
-/** Result of handing an order to the admin over WhatsApp or email. */
-export type OrderDeliveryResult = {
-  sent: boolean;
-  reason: "sent" | "not_configured" | "failed";
-  error?: string;
-};
-
 export type OrderMessageInput = {
   orderNumber: string;
   transactionRef: string;
