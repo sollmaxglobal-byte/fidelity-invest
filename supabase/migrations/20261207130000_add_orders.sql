@@ -33,14 +33,17 @@ grant all on public.orders to service_role;
 alter table public.orders enable row level security;
 
 -- Visitors can create an order but cannot read any back.
+drop policy if exists "Anyone can create an order" on public.orders;
 create policy "Anyone can create an order"
   on public.orders for insert to anon, authenticated
   with check (true);
 
+drop policy if exists "Admins read orders" on public.orders;
 create policy "Admins read orders"
   on public.orders for select to authenticated
   using (public.has_role(auth.uid(), 'admin'::public.app_role));
 
+drop policy if exists "Admins update orders" on public.orders;
 create policy "Admins update orders"
   on public.orders for update to authenticated
   using (public.has_role(auth.uid(), 'admin'::public.app_role))
