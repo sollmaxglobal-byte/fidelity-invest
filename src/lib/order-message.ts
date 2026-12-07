@@ -15,6 +15,8 @@ export type OrderDelivery = {
   postal: string;
 };
 
+export type OrderPaymentMethod = "card" | "whatsapp" | "email";
+
 export type OrderMessageInput = {
   orderNumber: string;
   transactionRef: string;

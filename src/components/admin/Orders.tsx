@@ -31,6 +31,7 @@ type Order = {
   total: number;
   currency: string;
   items: OrderItem[];
+  payment_method?: string | null;
   created_at: string;
 };
 
@@ -169,6 +170,15 @@ export function Orders() {
                     <span className="border border-white/15 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-white/45">
                       {warehouse.code}
                     </span>
+                    {order.payment_method && (
+                      <span className="border border-cyan/30 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-cyan/80">
+                        {order.payment_method === "whatsapp"
+                          ? "WhatsApp order"
+                          : order.payment_method === "email"
+                            ? "Email order"
+                            : "Card"}
+                      </span>
+                    )}
                     <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
                       {formatDate(order.created_at)}
                     </span>

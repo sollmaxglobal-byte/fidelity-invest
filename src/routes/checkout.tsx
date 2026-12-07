@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Check, Lock, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Check, CreditCard, Lock, Mail, MessageCircle, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { useCart, type CartLine } from "@/lib/store";
 import { useCurrency } from "@/lib/currency";
@@ -12,6 +12,7 @@ import {
   buildOrderMessage,
   generateOrderNumber,
   generateTransactionRef,
+  type OrderPaymentMethod,
 } from "@/lib/order-message";
 
 export const Route = createFileRoute("/checkout")({
@@ -27,6 +28,7 @@ type Placed = {
   email: string;
   total: number;
   method: string;
+  paymentMethod: OrderPaymentMethod;
   warehouse: Warehouse;
   message: string;
   subject: string;
@@ -43,6 +45,7 @@ type Placed = {
 function CheckoutPage() {
   const { lines, subtotal, shipping, total, weight, count, clear } = useCart();
   const [method, setMethod] = useState("ground");
+  const [payMethod, setPayMethod] = useState<OrderPaymentMethod | "">("");
   const [placed, setPlaced] = useState<Placed | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -82,9 +85,35 @@ function CheckoutPage() {
   const active = methods.find((m) => m.id === method) ?? methods[0];
   const orderTotal = subtotal + active.price;
 
+  const paymentOptions: {
+    id: OrderPaymentMethod;
+    label: string;
+    note: string;
+    icon: typeof CreditCard;
+  }[] = [
+    {
+      id: "card",
+      label: "Card payment",
+      note: "Pay by card now. Our team reviews stock, freight and fitment before dispatch.",
+      icon: CreditCard,
+    },
+    {
+      id: "whatsapp",
+      label: "Order via WhatsApp",
+      note: `Your order goes straight to our ${warehouse.country} team on WhatsApp ${warehouse.whatsapp}. Payment is arranged there.`,
+      icon: MessageCircle,
+    },
+    {
+      id: "email",
+      label: "Order via email",
+      note: `Your order is emailed to ${storeInfo.email}. Our team replies with payment instructions.`,
+      icon: Mail,
+    },
+  ];
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (submitting) return;
+    if (submitting || !payMethod) return;
     setSubmitting(true);
 
     const now = new Date();
@@ -99,6 +128,13 @@ function CheckoutPage() {
       region: region.trim(),
       postal: postal.trim(),
     };
+
+    const paymentLabel =
+      payMethod === "card"
+        ? "Card (demonstration storefront — no payment processed)"
+        : payMethod === "whatsapp"
+          ? "Order via WhatsApp — payment arranged with our team"
+          : "Order via email — payment instructions follow by email";
 
     const message = buildOrderMessage({
       orderNumber: number,
@@ -119,40 +155,47 @@ function CheckoutPage() {
       shippingPrice: active.price,
       total: orderTotal,
       currency,
-      paymentMethod: "Card on file (demonstration storefront)",
+      paymentMethod: paymentLabel,
       formatMoney: money,
     });
 
     // Best-effort save so the admin dashboard can see the pending order.
+    const orderRow = {
+      order_number: number,
+      transaction_ref: transaction,
+      status: "pending",
+      customer_name: customerName,
+      email: email.trim(),
+      phone: phone.trim() || null,
+      country,
+      country_code: countryCode,
+      warehouse: warehouse.id,
+      whatsapp_number: warehouse.whatsapp,
+      address: delivery.street,
+      city: delivery.city,
+      region: delivery.region,
+      postal_code: delivery.postal,
+      shipping_method: active.label,
+      shipping_price: active.price,
+      subtotal,
+      total: orderTotal,
+      currency,
+      payment_method: payMethod,
+      items: lines.map((line) => ({
+        id: line.id,
+        name: line.name,
+        sku: line.sku,
+        qty: line.qty,
+        price: line.price,
+      })),
+    };
     try {
-      const { error } = await dbUntyped.from("orders").insert({
-        order_number: number,
-        transaction_ref: transaction,
-        status: "pending",
-        customer_name: customerName,
-        email: email.trim(),
-        phone: phone.trim() || null,
-        country,
-        country_code: countryCode,
-        warehouse: warehouse.id,
-        whatsapp_number: warehouse.whatsapp,
-        address: delivery.street,
-        city: delivery.city,
-        region: delivery.region,
-        postal_code: delivery.postal,
-        shipping_method: active.label,
-        shipping_price: active.price,
-        subtotal,
-        total: orderTotal,
-        currency,
-        items: lines.map((line) => ({
-          id: line.id,
-          name: line.name,
-          sku: line.sku,
-          qty: line.qty,
-          price: line.price,
-        })),
-      });
+      let { error } = await dbUntyped.from("orders").insert(orderRow);
+      if (error && /payment_method/i.test(error.message ?? "")) {
+        // Database without the payment_method column yet — still save the order.
+        const { payment_method: _omit, ...legacyRow } = orderRow;
+        ({ error } = await dbUntyped.from("orders").insert(legacyRow));
+      }
       if (error) console.warn("[orders] could not save pending order:", error.message);
     } catch (saveError) {
       console.warn("[orders] could not save pending order:", saveError);
@@ -166,6 +209,7 @@ function CheckoutPage() {
       email: email.trim(),
       total: orderTotal,
       method: active.label,
+      paymentMethod: payMethod,
       warehouse,
       message,
       subject: `Pending order ${number} — ${customerName}`,
@@ -180,7 +224,13 @@ function CheckoutPage() {
     });
     setSubmitting(false);
     clear();
-    toast.success("Order placed — send it to our team below.");
+    toast.success(
+      payMethod === "whatsapp"
+        ? "Order ready — send it on WhatsApp to confirm."
+        : payMethod === "email"
+          ? "Order ready — send it by email to confirm."
+          : "Order placed.",
+    );
   }
 
   if (placed) {
@@ -188,6 +238,52 @@ function CheckoutPage() {
     const mailLink = `mailto:${storeInfo.email}?subject=${encodeURIComponent(
       placed.subject,
     )}&body=${encodeURIComponent(`${placed.message}\n\nSent from the checkout page.`)}`;
+    const chosenWhatsApp = placed.paymentMethod === "whatsapp";
+    const chosenEmail = placed.paymentMethod === "email";
+
+    const whatsappBox = (
+      <div
+        key="whatsapp"
+        className={`border bg-[#080c10] p-4 ${chosenWhatsApp ? "border-cyan/40" : "border-white/10"}`}
+      >
+        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
+          Order on WhatsApp
+        </span>
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-white/55">
+          Opens WhatsApp to our {placed.warehouse.country} team on{" "}
+          <span className="font-mono text-white/75">{placed.warehouse.whatsapp}</span> with order{" "}
+          {placed.number} written out — just press send.
+        </p>
+        <a
+          href={whatsappLink}
+          target="_blank"
+          rel="noreferrer"
+          className={`mt-3 inline-flex w-full items-center justify-center gap-2 ${chosenWhatsApp ? "btn-signal" : "btn-ghost"}`}
+        >
+          <MessageCircle className="h-4 w-4" /> Send order on WhatsApp
+        </a>
+      </div>
+    );
+
+    const emailBox = (
+      <div
+        key="email"
+        className={`border bg-[#080c10] p-4 ${chosenEmail ? "border-cyan/40" : "border-white/10"}`}
+      >
+        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
+          Order by email
+        </span>
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-white/55">
+          {`This order is addressed to ${storeInfo.email}. Our team replies with stock, freight and payment instructions.`}
+        </p>
+        <a
+          href={mailLink}
+          className={`mt-3 inline-flex w-full items-center justify-center gap-2 ${chosenEmail ? "btn-signal" : "btn-ghost"}`}
+        >
+          <Mail className="h-4 w-4" /> Send order by email
+        </a>
+      </div>
+    );
 
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 lg:py-24">
@@ -203,8 +299,11 @@ function CheckoutPage() {
               Order {placed.number}
             </h1>
             <p className="mx-auto mt-3 max-w-md text-sm text-white/55">
-              Your order is pending. Send it to our {placed.warehouse.country} team on WhatsApp or
-              by email so we can confirm stock, freight and payment.
+              {chosenWhatsApp
+                ? `One more step — send the prepared message to our ${placed.warehouse.country} team on WhatsApp ${placed.warehouse.whatsapp}. They confirm stock, freight and payment there.`
+                : chosenEmail
+                  ? "One more step — send the prepared email to our team. We reply with stock, freight and payment instructions."
+                  : `Your order is recorded. Send it to our ${placed.warehouse.country} team on WhatsApp or by email so we can confirm stock, freight and payment.`}
             </p>
           </div>
 
@@ -225,6 +324,16 @@ function CheckoutPage() {
               <span>Placed</span>
               <span className="text-white/85">{placed.placedAt}</span>
             </div>
+            <div className="flex justify-between gap-3">
+              <span>Payment method</span>
+              <span className="text-white/85">
+                {placed.paymentMethod === "card"
+                  ? "Card"
+                  : placed.paymentMethod === "whatsapp"
+                    ? "WhatsApp"
+                    : "Email"}
+              </span>
+            </div>
             <div className="flex justify-between gap-3 border-t border-white/10 pt-2 text-white">
               <span>Total</span>
               <span className="text-cyan">{money(placed.total)}</span>
@@ -232,39 +341,8 @@ function CheckoutPage() {
           </div>
 
           <div className="mx-auto mt-6 max-w-md space-y-3">
-            <div className="border border-white/10 bg-[#080c10] p-4">
-              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
-                Step 1 · Send on WhatsApp
-              </span>
-              <p className="mt-1.5 text-[12.5px] leading-relaxed text-white/55">
-                This order goes to our {placed.warehouse.country} warehouse on WhatsApp{" "}
-                <span className="font-mono text-white/75">{placed.warehouse.whatsapp}</span>.
-              </p>
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-signal mt-3 inline-flex w-full items-center justify-center gap-2"
-              >
-                <MessageCircle className="h-4 w-4" /> Send order on WhatsApp
-              </a>
-            </div>
-
-            <div className="border border-white/10 bg-[#080c10] p-4">
-              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
-                Step 2 · Email the admin team
-              </span>
-              <p className="mt-1.5 text-[12.5px] leading-relaxed text-white/55">
-                A copy of the order is addressed to{" "}
-                <span className="font-mono text-white/75">{storeInfo.email}</span>.
-              </p>
-              <a
-                href={mailLink}
-                className="btn-ghost mt-3 inline-flex w-full items-center justify-center gap-2"
-              >
-                <Mail className="h-4 w-4" /> Email order to admin
-              </a>
-            </div>
+            {chosenEmail ? emailBox : whatsappBox}
+            {chosenEmail ? whatsappBox : emailBox}
           </div>
 
           <div className="mx-auto mt-6 max-w-md border border-white/10 p-4 text-left">
@@ -543,49 +621,118 @@ function CheckoutPage() {
 
           <fieldset className="mt-4 border border-white/10 bg-[#0c1218] p-5">
             <legend className="px-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-cyan">
-              04 · Payment
+              04 · Payment method
             </legend>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className="block sm:col-span-2">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
-                  Name on card *
-                </span>
-                <input required className="field" placeholder="Name on card" />
-              </label>
-              <label className="block sm:col-span-2">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
-                  Card number *
-                </span>
-                <input
-                  required
-                  inputMode="numeric"
-                  className="field"
-                  placeholder="0000 0000 0000 0000"
-                />
-              </label>
-              <label className="block">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
-                  Expiry *
-                </span>
-                <input required className="field" placeholder="MM / YY" />
-              </label>
-              <label className="block">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
-                  CVC *
-                </span>
-                <input required className="field" placeholder="CVC" />
-              </label>
+            <div className="grid gap-2">
+              {paymentOptions.map((option) => {
+                const Icon = option.icon;
+                const selected = payMethod === option.id;
+                return (
+                  <label
+                    key={option.id}
+                    className={`flex cursor-pointer items-start gap-3 border p-3 transition ${
+                      selected
+                        ? "border-cyan/50 bg-cyan/[0.06]"
+                        : "border-white/10 hover:border-white/25"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="payMethod"
+                      required
+                      checked={selected}
+                      onChange={() => setPayMethod(option.id)}
+                      className="mt-0.5 accent-[#00D1FF]"
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-2 text-[13px] text-white/85">
+                        <Icon className="h-3.5 w-3.5 shrink-0 text-cyan" /> {option.label}
+                      </span>
+                      <span className="mt-0.5 block text-[11.5px] leading-relaxed text-white/45">
+                        {option.note}
+                      </span>
+                    </span>
+                  </label>
+                );
+              })}
             </div>
-            <p className="mt-3 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
-              <Lock className="h-3 w-3" /> Demonstration storefront — no payment is processed.
-            </p>
+
+            {payMethod === "card" && (
+              <div className="mt-4 grid gap-3 border-t border-white/10 pt-4 sm:grid-cols-2">
+                <label className="block sm:col-span-2">
+                  <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    Name on card *
+                  </span>
+                  <input required className="field" placeholder="Name on card" />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    Card number *
+                  </span>
+                  <input
+                    required
+                    inputMode="numeric"
+                    className="field"
+                    placeholder="0000 0000 0000 0000"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    Expiry *
+                  </span>
+                  <input required className="field" placeholder="MM / YY" />
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    CVC *
+                  </span>
+                  <input required className="field" placeholder="CVC" />
+                </label>
+                <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-white/30 sm:col-span-2">
+                  <Lock className="h-3 w-3" /> Demonstration storefront — no payment is processed.
+                </p>
+              </div>
+            )}
+
+            {payMethod === "whatsapp" && (
+              <p className="mt-4 border-t border-white/10 pt-4 text-[12.5px] leading-relaxed text-white/55">
+                No card details needed. When you send this order it goes to our{" "}
+                <span className="text-white/80">{warehouse.country} warehouse</span> on WhatsApp{" "}
+                <span className="font-mono text-white/75">{warehouse.whatsapp}</span>, and the team
+                confirms stock, freight and payment with you there.
+              </p>
+            )}
+
+            {payMethod === "email" && (
+              <p className="mt-4 border-t border-white/10 pt-4 text-[12.5px] leading-relaxed text-white/55">
+                No card details needed. When you send this order it is emailed to{" "}
+                <span className="font-mono text-white/75">{storeInfo.email}</span>, and our team
+                replies with stock, freight and payment instructions.
+              </p>
+            )}
           </fieldset>
 
-          <button type="submit" disabled={submitting} className="btn-signal mt-5 w-full">
-            {submitting ? "Placing order…" : `Place order · ${money(orderTotal)}`}
+          <button
+            type="submit"
+            disabled={submitting || !payMethod}
+            className="btn-signal mt-5 w-full disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {submitting
+              ? "Sending order…"
+              : !payMethod
+                ? "Choose a payment method"
+                : payMethod === "whatsapp"
+                  ? `Send order on WhatsApp · ${money(orderTotal)}`
+                  : payMethod === "email"
+                    ? `Email order · ${money(orderTotal)}`
+                    : `Place order · ${money(orderTotal)}`}
           </button>
           <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-white/25">
-            After placing your order you can send it to our team on WhatsApp or by email.
+            {!payMethod
+              ? "Select card, WhatsApp or email above to continue."
+              : payMethod === "card"
+                ? "After placing your order you can also send it to our team on WhatsApp or by email."
+                : `Your order total of ${money(orderTotal)} is confirmed with our team before payment.`}
           </p>
         </form>
 
