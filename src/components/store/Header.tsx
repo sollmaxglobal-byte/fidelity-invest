@@ -23,6 +23,7 @@ const nav = [
   { label: "Sterndrive", href: "/sterndrive-inboard-engine-parts" },
   { label: "New Suzuki", href: "/new-outboard-motors" },
   { label: "Parts Request", href: "/used-outboard-parts-request" },
+  { label: "Product Request", href: "/product-request" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
