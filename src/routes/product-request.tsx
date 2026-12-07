@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Check, MessageCircle } from "lucide-react";
+import { toast } from "sonner";
 import { PageHero } from "@/components/store/PageParts";
 import { WarehouseCard } from "@/components/store/WarehouseCards";
+import { dbUntyped } from "@/integrations/supabase/untyped";
 import { warehouses, whatsappHref } from "@/data/site";
 
 export const Route = createFileRoute("/product-request")({
@@ -39,6 +41,7 @@ function ProductRequestPage() {
   const [partNumber, setPartNumber] = useState("");
   const [quantity, setQuantity] = useState("1");
   const [details, setDetails] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState<RequestData | null>(null);
 
   const warehouse = warehouses.find((w) => w.id === warehouseId) ?? warehouses[0];
@@ -90,8 +93,9 @@ function ProductRequestPage() {
                 </h2>
                 <p className="mx-auto mt-3 max-w-md text-sm text-white/55">
                   Reference <span className="font-mono text-white">{sent.ref}</span>. Your request
-                  was sent to our {warehouse.country} warehouse and our team will reply within one
-                  business day with availability, pricing and freight.
+                  is saved for our {warehouse.country} warehouse team, who will contact you at{" "}
+                  <span className="text-white/80">{sent.email}</span> within one business day with
+                  availability, pricing and freight.
                 </p>
 
                 <div className="mx-auto mt-5 max-w-sm border border-white/10 bg-[#080c10] p-4 text-left">
@@ -109,24 +113,48 @@ function ProductRequestPage() {
                     href={whatsappHref(warehouse.whatsapp.replace(/\D/g, ""), message)}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-signal inline-flex items-center gap-2"
+                    className="btn-ghost inline-flex items-center gap-2"
                   >
-                    <MessageCircle className="h-4 w-4" /> Send on WhatsApp
+                    <MessageCircle className="h-4 w-4" /> Also chat on WhatsApp
                   </a>
                   <button type="button" onClick={() => setSent(null)} className="btn-ghost">
                     Submit another request
                   </button>
                 </div>
                 <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.12em] text-white/25">
-                  WhatsApp opens with your request pre-filled — press send to deliver it.
+                  Your request is already saved — WhatsApp is optional if you want to talk now.
                 </p>
               </div>
             ) : (
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
+                  if (submitting) return;
+                  setSubmitting(true);
+                  const reference = `PR-${new Date()
+                    .toISOString()
+                    .slice(2, 10)
+                    .replace(/-/g, "")}-${Math.floor(100 + Math.random() * 900)}`;
+                  const { error } = await dbUntyped.from("product_requests").insert({
+                    reference,
+                    name: name.trim(),
+                    email: email.trim(),
+                    phone: phone.trim() || null,
+                    warehouse: warehouse.id,
+                    product: product.trim(),
+                    part_number: partNumber.trim() || null,
+                    quantity: quantity.trim() || null,
+                    details: details.trim() || null,
+                  });
+                  setSubmitting(false);
+                  if (error) {
+                    toast.error(
+                      "We couldn't submit your request. Please try again or contact the warehouse directly.",
+                    );
+                    return;
+                  }
                   setSent({
-                    ref: `PR-${Math.floor(10000 + Math.random() * 89999)}`,
+                    ref: reference,
                     name,
                     email,
                     phone,
@@ -265,8 +293,8 @@ function ProductRequestPage() {
                   </label>
                 </div>
 
-                <button type="submit" className="btn-signal mt-5 w-full">
-                  Send product request
+                <button type="submit" disabled={submitting} className="btn-signal mt-5 w-full">
+                  {submitting ? "Sending request…" : "Send product request"}
                 </button>
                 <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-white/25">
                   Your information will never be sold. We only respond to your inquiry.
