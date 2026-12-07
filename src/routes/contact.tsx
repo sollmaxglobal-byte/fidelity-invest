@@ -38,27 +38,37 @@ function ContactPage() {
               <span className="tech-label flex items-center gap-2">
                 <Phone className="h-4 w-4 text-cyan" /> Call or WhatsApp
               </span>
-              <div className="mt-3 space-y-2">
+              <div className="mt-3 space-y-3">
                 {warehouses.map((warehouse) => (
-                  <div key={warehouse.id} className="flex flex-wrap items-center gap-2">
-                    <span className="w-6 shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">
-                      {warehouse.code}
+                  <div key={warehouse.id} className="border border-white/10 bg-[#080c10] p-3">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">
+                      {warehouse.code} · {warehouse.country}
                     </span>
-                    <a
-                      href={warehouse.phoneHref}
-                      className="font-mono text-[13.5px] text-white transition hover:text-cyan"
-                    >
-                      {warehouse.phone}
-                    </a>
-                    <a
-                      href={warehouse.whatsappHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`WhatsApp ${warehouse.country} at ${warehouse.whatsapp}`}
-                      className="inline-flex items-center gap-1.5 border border-cyan/40 bg-cyan/5 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-cyan transition hover:bg-cyan/10"
-                    >
-                      <MessageCircle className="h-3 w-3" /> WhatsApp
-                    </a>
+                    <div className="mt-2 space-y-1.5">
+                      <a
+                        href={warehouse.phoneHref}
+                        className="flex items-center gap-2 text-[13px] text-white transition hover:text-cyan"
+                      >
+                        <Phone className="h-3.5 w-3.5 shrink-0 text-cyan/70" />
+                        <span className="font-mono">{warehouse.phone}</span>
+                        <span className="ml-auto font-mono text-[9px] uppercase tracking-[0.12em] text-white/35">
+                          Call
+                        </span>
+                      </a>
+                      <a
+                        href={warehouse.whatsappHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`WhatsApp ${warehouse.country} at ${warehouse.whatsapp}`}
+                        className="flex items-center gap-2 text-[13px] text-white/85 transition hover:text-cyan"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5 shrink-0 text-cyan/70" />
+                        <span className="font-mono">{warehouse.whatsapp}</span>
+                        <span className="ml-auto font-mono text-[9px] uppercase tracking-[0.12em] text-cyan/70">
+                          WhatsApp
+                        </span>
+                      </a>
+                    </div>
                   </div>
                 ))}
               </div>
