@@ -1,17 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Check, Lock, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Check, Mail, MessageCircle, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
-import { useCart, type CartLine } from "@/lib/store";
+import { useCart } from "@/lib/store";
 import { useCurrency } from "@/lib/currency";
-import { storeInfo, whatsappHref, type Warehouse } from "@/data/site";
+import { paymentMethods, storeInfo, whatsappHref, type Warehouse } from "@/data/site";
 import { Breadcrumbs } from "@/components/store/PageParts";
-import { dbUntyped } from "@/integrations/supabase/untyped";
 import { COUNTRIES, countryName, detectCountryCode, warehouseForCountry } from "@/lib/country";
 import {
   buildOrderMessage,
   generateOrderNumber,
   generateTransactionRef,
+  type OrderItem,
 } from "@/lib/order-message";
 
 export const Route = createFileRoute("/checkout")({
@@ -30,7 +30,9 @@ type Placed = {
   warehouse: Warehouse;
   message: string;
   subject: string;
-  items: CartLine[];
+  paymentMethod: string;
+  paymentNote: string;
+  items: OrderItem[];
   customerName: string;
   customerPhone: string;
   country: string;
@@ -40,9 +42,26 @@ type Placed = {
   shippingPrice: number;
 };
 
+/**
+ * Saves the pending order so the admin dashboard can list it. Loaded on demand and
+ * never throws: a missing or unreachable database must not block the WhatsApp/email
+ * handoff, which is how the order actually reaches the team.
+ */
+async function savePendingOrder(payload: Record<string, unknown>): Promise<void> {
+  try {
+    const { dbUntyped } = await import("@/integrations/supabase/untyped");
+    const { error } = await dbUntyped.from("orders").insert(payload);
+    if (error) console.warn("[orders] could not save pending order:", error.message);
+  } catch (error) {
+    console.warn("[orders] could not save pending order:", error);
+  }
+}
+
 function CheckoutPage() {
   const { lines, subtotal, shipping, total, weight, count, clear } = useCart();
   const [method, setMethod] = useState("ground");
+  const [payment, setPayment] = useState<string>(paymentMethods[0].id);
+  const [paymentNote, setPaymentNote] = useState("");
   const [placed, setPlaced] = useState<Placed | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -100,6 +119,16 @@ function CheckoutPage() {
       postal: postal.trim(),
     };
 
+    const items: OrderItem[] = lines.map((line) => ({
+      ...line,
+      url: `${window.location.origin}/product/${
+        line.kind === "engine" ? `engine-${line.id}` : line.id
+      }`,
+    }));
+    const paymentLabel =
+      paymentMethods.find((option) => option.id === payment)?.label ?? paymentMethods[0].label;
+    const note = paymentNote.trim();
+
     const message = buildOrderMessage({
       orderNumber: number,
       transactionRef: transaction,
@@ -113,50 +142,48 @@ function CheckoutPage() {
         countryCode,
       },
       delivery,
-      items: lines,
+      items,
       subtotal,
       shippingLabel: active.label,
       shippingPrice: active.price,
       total: orderTotal,
       currency,
-      paymentMethod: "Card on file (demonstration storefront)",
+      paymentMethod: paymentLabel,
+      paymentNote: note,
       formatMoney: money,
     });
 
-    // Best-effort save so the admin dashboard can see the pending order.
-    try {
-      const { error } = await dbUntyped.from("orders").insert({
-        order_number: number,
-        transaction_ref: transaction,
-        status: "pending",
-        customer_name: customerName,
-        email: email.trim(),
-        phone: phone.trim() || null,
-        country,
-        country_code: countryCode,
-        warehouse: warehouse.id,
-        whatsapp_number: warehouse.whatsapp,
-        address: delivery.street,
-        city: delivery.city,
-        region: delivery.region,
-        postal_code: delivery.postal,
-        shipping_method: active.label,
-        shipping_price: active.price,
-        subtotal,
-        total: orderTotal,
-        currency,
-        items: lines.map((line) => ({
-          id: line.id,
-          name: line.name,
-          sku: line.sku,
-          qty: line.qty,
-          price: line.price,
-        })),
-      });
-      if (error) console.warn("[orders] could not save pending order:", error.message);
-    } catch (saveError) {
-      console.warn("[orders] could not save pending order:", saveError);
-    }
+    // The WhatsApp / email handoff must never depend on the database. Saving the
+    // pending order for the admin dashboard is best effort and fails silently.
+    await savePendingOrder({
+      order_number: number,
+      transaction_ref: transaction,
+      status: "pending",
+      customer_name: customerName,
+      email: email.trim(),
+      phone: phone.trim() || null,
+      country,
+      country_code: countryCode,
+      warehouse: warehouse.id,
+      whatsapp_number: warehouse.whatsapp,
+      address: delivery.street,
+      city: delivery.city,
+      region: delivery.region,
+      postal_code: delivery.postal,
+      shipping_method: active.label,
+      shipping_price: active.price,
+      subtotal,
+      total: orderTotal,
+      currency,
+      items: items.map((item) => ({
+        id: item.id,
+        name: item.name,
+        sku: item.sku,
+        qty: item.qty,
+        price: item.price,
+        url: item.url,
+      })),
+    });
 
     setPlaced({
       number,
@@ -169,7 +196,9 @@ function CheckoutPage() {
       warehouse,
       message,
       subject: `Pending order ${number} — ${customerName}`,
-      items: lines,
+      paymentMethod: paymentLabel,
+      paymentNote: note,
+      items,
       customerName,
       customerPhone: phone.trim(),
       country,
@@ -220,6 +249,10 @@ function CheckoutPage() {
             <div className="flex justify-between gap-3">
               <span>Status</span>
               <span className="text-cyan">{placed.status}</span>
+            </div>
+            <div className="flex justify-between gap-3">
+              <span>Payment</span>
+              <span className="text-white/85">{placed.paymentMethod}</span>
             </div>
             <div className="flex justify-between gap-3">
               <span>Placed</span>
@@ -289,7 +322,19 @@ function CheckoutPage() {
               {placed.items.map((line) => (
                 <div key={line.id} className="flex justify-between gap-3 py-1.5 text-[12px]">
                   <span className="min-w-0 flex-1 text-white/65">
-                    {line.name} <span className="text-white/35">× {line.qty}</span>
+                    {line.url ? (
+                      <a
+                        href={line.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="hover:text-cyan hover:underline"
+                      >
+                        {line.name}
+                      </a>
+                    ) : (
+                      line.name
+                    )}{" "}
+                    <span className="text-white/35">× {line.qty}</span>
                   </span>
                   <span className="font-mono text-[11px] text-white/75">
                     {money(line.price * line.qty)}
@@ -543,41 +588,50 @@ function CheckoutPage() {
 
           <fieldset className="mt-4 border border-white/10 bg-[#0c1218] p-5">
             <legend className="px-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-cyan">
-              04 · Payment
+              04 · Preferred payment method
             </legend>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className="block sm:col-span-2">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
-                  Name on card *
-                </span>
-                <input required className="field" placeholder="Name on card" />
-              </label>
-              <label className="block sm:col-span-2">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
-                  Card number *
-                </span>
-                <input
-                  required
-                  inputMode="numeric"
-                  className="field"
-                  placeholder="0000 0000 0000 0000"
-                />
-              </label>
-              <label className="block">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
-                  Expiry *
-                </span>
-                <input required className="field" placeholder="MM / YY" />
-              </label>
-              <label className="block">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
-                  CVC *
-                </span>
-                <input required className="field" placeholder="CVC" />
-              </label>
+            <div className="space-y-2">
+              {paymentMethods.map((option) => (
+                <label
+                  key={option.id}
+                  className={`flex cursor-pointer items-center justify-between gap-3 border p-3 transition ${
+                    payment === option.id
+                      ? "border-cyan/50 bg-cyan/[0.06]"
+                      : "border-white/10 hover:border-white/25"
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <input
+                      type="radio"
+                      name="payment"
+                      checked={payment === option.id}
+                      onChange={() => setPayment(option.id)}
+                      className="accent-[#00D1FF]"
+                    />
+                    <span>
+                      <span className="block text-[13px] text-white/85">{option.label}</span>
+                      <span className="block font-mono text-[9px] uppercase tracking-[0.12em] text-white/35">
+                        {option.note}
+                      </span>
+                    </span>
+                  </span>
+                </label>
+              ))}
             </div>
+            <label className="mt-3 block">
+              <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                Payment note (optional)
+              </span>
+              <input
+                value={paymentNote}
+                onChange={(e) => setPaymentNote(e.target.value)}
+                className="field"
+                placeholder="Anything we should know about your payment"
+              />
+            </label>
             <p className="mt-3 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
-              <Lock className="h-3 w-3" /> Demonstration storefront — no payment is processed.
+              <ShieldCheck className="h-3 w-3" /> No card details are taken here — payment is
+              arranged with our team.
             </p>
           </fieldset>
 
