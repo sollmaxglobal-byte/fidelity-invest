@@ -465,7 +465,7 @@ export const faqs = [
   },
   {
     q: "What is your address and phone number?",
-    a: "Australia warehouse: 1 Barcoo Rd, West Beach SA 5024 — phone and WhatsApp +61 480 806 696. United States warehouse: 33494 OK-51, Wagoner, OK 74467 — phone +1 539 666 1448, WhatsApp +1 918 844 2187.",
+    a: "Australia warehouse: 1 Barcoo Rd, West Beach SA 5024 — phone and WhatsApp +61 480 806 696. United States warehouse: 33494 OK-51, Wagoner, OK 74467 — phone +1 539 666 1448, WhatsApp +1 918 442 1870.",
   },
 ];
 
@@ -614,8 +614,8 @@ export const warehouses: Warehouse[] = [
     address: "33494 OK-51, Wagoner, OK 74467, United States",
     phone: "+1 539 666 1448",
     phoneHref: "tel:+15396661448",
-    whatsapp: "+1 918 844 2187",
-    whatsappHref: whatsappHref("19188442187"),
+    whatsapp: "+1 918 442 1870",
+    whatsappHref: whatsappHref("19184421870"),
     mapUrl: "https://maps.google.com/?q=33494+OK-51,+Wagoner,+OK+74467,+United+States",
   },
 ];
