@@ -1,356 +1,459 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Check, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
-import { PageHero } from "@/components/store/PageParts";
-import { WarehouseCard } from "@/components/store/WarehouseCards";
+import { Breadcrumbs } from "@/components/store/PageParts";
 import { dbUntyped } from "@/integrations/supabase/untyped";
-import { warehouses, whatsappHref } from "@/data/site";
+import { warehouses, whatsappHref, type Warehouse } from "@/data/site";
 
 export const Route = createFileRoute("/product-request")({
   head: () => ({
     meta: [
-      { title: "Product Request — Outboard Motors & Boat Parts" },
+      { title: "Request a Quote — Outboard Motors & Boat Parts" },
       {
         name: "description",
         content:
-          "Can't find a part, engine or accessory? Send a product request to our Australia or United States warehouse and our team will source it, price it and quote freight.",
+          "Can't find a product? Tell us the brand, model, HP, OEM or part number and our team will source it, price it and quote freight. We ship to the USA, Australia and worldwide.",
       },
     ],
   }),
   component: ProductRequestPage,
 });
 
-type RequestData = {
+const productTypes = [
+  "Outboard Motor",
+  "Outboard Motor Part",
+  "Complete Boat",
+  "Boat Part / Accessory",
+  "Other",
+];
+
+const conditions = ["new", "used", "refurbished", "remanufactured", "reconditioned"];
+
+type SentRequest = {
   ref: string;
   name: string;
   email: string;
-  phone: string;
-  product: string;
-  partNumber: string;
-  quantity: string;
-  details: string;
+  message: string;
+  warehouse: Warehouse;
+  saved: boolean;
 };
 
+/** Route the request to the warehouse nearest the visitor's country. */
+function warehouseForCountry(country: string) {
+  const isAustralia = /australia|\bau\b|\bnz\b|new zealand/.test(country.toLowerCase());
+  return warehouses.find((w) => w.id === (isAustralia ? "au" : "us")) ?? warehouses[0];
+}
+
+function Field({
+  label,
+  required,
+  hint,
+  children,
+}: {
+  label: string;
+  required?: boolean;
+  hint?: string;
+  children: ReactNode;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-1.5 block text-[13px] font-semibold text-slate-700">
+        {label}
+        {required && <span className="text-destructive"> *</span>}
+      </span>
+      {children}
+      {hint && <span className="mt-1 block text-[11.5px] text-slate-500">{hint}</span>}
+    </label>
+  );
+}
+
 function ProductRequestPage() {
-  const [warehouseId, setWarehouseId] = useState(warehouses[0].id);
-  const [name, setName] = useState("");
+  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [product, setProduct] = useState("");
+  const [country, setCountry] = useState("");
+
+  const [productType, setProductType] = useState("");
+  const [brand, setBrand] = useState("");
+  const [model, setModel] = useState("");
+  const [modelYear, setModelYear] = useState("");
+  const [horsepower, setHorsepower] = useState("");
+  const [engineType, setEngineType] = useState("");
+  const [shaftType, setShaftType] = useState("");
+  const [condition, setCondition] = useState("");
+  const [oemNumber, setOemNumber] = useState("");
   const [partNumber, setPartNumber] = useState("");
   const [quantity, setQuantity] = useState("1");
+  const [budget, setBudget] = useState("");
   const [details, setDetails] = useState("");
+
   const [submitting, setSubmitting] = useState(false);
-  const [sent, setSent] = useState<RequestData | null>(null);
+  const [sent, setSent] = useState<SentRequest | null>(null);
 
-  const warehouse = warehouses.find((w) => w.id === warehouseId) ?? warehouses[0];
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
 
-  const message = sent
-    ? [
-        `Product request ${sent.ref}`,
-        `Name: ${sent.name}`,
-        `Email: ${sent.email}`,
-        sent.phone ? `Phone: ${sent.phone}` : "",
-        `Product: ${sent.product}`,
-        sent.partNumber ? `Part number: ${sent.partNumber}` : "",
-        `Quantity: ${sent.quantity}`,
-        sent.details ? `Details: ${sent.details}` : "",
-      ]
+    const reference = `PR-${new Date().toISOString().slice(2, 10).replace(/-/g, "")}-${Math.floor(
+      100 + Math.random() * 900,
+    )}`;
+    const warehouse = warehouseForCountry(country);
+
+    const productTitle =
+      [productType, brand, model]
+        .map((v) => v.trim())
         .filter(Boolean)
-        .join("\n")
-    : "";
+        .join(" ") ||
+      details.trim().slice(0, 120) ||
+      "Product request";
+
+    const referenceNumbers = [oemNumber, partNumber]
+      .map((v) => v.trim())
+      .filter(Boolean)
+      .join(" / ")
+      .slice(0, 80);
+
+    const detailLines = [
+      country.trim() && `Country: ${country.trim()}`,
+      modelYear.trim() && `Model year: ${modelYear.trim()}`,
+      horsepower.trim() && `Horsepower: ${horsepower.trim()}`,
+      engineType.trim() && `Engine type: ${engineType.trim()}`,
+      shaftType.trim() && `Shaft length: ${shaftType.trim()}`,
+      condition && `Condition: ${condition}`,
+      budget.trim() && `Budget: ${budget.trim()}`,
+      details.trim(),
+    ]
+      .filter(Boolean)
+      .join("\n")
+      .slice(0, 2000);
+
+    const message = [
+      `Quote request ${reference}`,
+      `Name: ${fullName.trim()}`,
+      `Email: ${email.trim()}`,
+      phone.trim() && `Phone: ${phone.trim()}`,
+      country.trim() && `Country: ${country.trim()}`,
+      `Product: ${productTitle}`,
+      referenceNumbers && `OEM / part number: ${referenceNumbers}`,
+      `Quantity: ${quantity.trim() || "1"}`,
+      detailLines,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    let saved = true;
+    try {
+      const { error } = await dbUntyped.from("product_requests").insert({
+        reference,
+        name: fullName.trim(),
+        email: email.trim(),
+        phone: phone.trim() || null,
+        warehouse: warehouse.id,
+        product: productTitle.slice(0, 200),
+        part_number: referenceNumbers || null,
+        quantity: (quantity.trim() || "1").slice(0, 20),
+        details: detailLines || null,
+      });
+      if (error) saved = false;
+      if (error) console.warn("[product_requests] could not save request:", error.message);
+    } catch (insertError) {
+      // The request queue may be unreachable — keep the WhatsApp handoff open.
+      saved = false;
+      console.warn("[product_requests] could not save request:", insertError);
+    }
+
+    setSubmitting(false);
+
+    setSent({
+      ref: reference,
+      name: fullName.trim(),
+      email: email.trim(),
+      message,
+      warehouse,
+      saved,
+    });
+  };
 
   return (
-    <div>
-      <PageHero
-        kicker="Product request"
-        title={
-          <>
-            Request a
-            <br />
-            product
-          </>
-        }
-        copy="Looking for a part, engine or accessory you can't find on the site? Send us the details and our team in Australia or the United States will source it, price it and quote freight."
-        breadcrumbs={[{ label: "Product Request" }]}
-        image="https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/marine-outboard-component-trio.png?t=1794590188"
-      />
+    <div className="mx-auto max-w-[1440px] px-4 py-8 lg:px-8 lg:py-12">
+      <Breadcrumbs items={[{ label: "Request a Quote" }]} />
 
-      <section className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
-        <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr]">
-          <div className="border border-slate-200 bg-white p-5 sm:p-7">
-            {sent ? (
-              <div className="py-8 text-center">
-                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-cyan/60 text-cyan">
-                  <Check className="h-6 w-6" />
-                </span>
-                <span className="mt-5 block font-mono text-[10px] uppercase tracking-[0.24em] text-cyan">
-                  Request received
-                </span>
-                <h2 className="mt-2 font-display text-3xl">
-                  We're on it{sent.name ? `, ${sent.name.split(" ")[0]}` : ""}
-                </h2>
-                <p className="mx-auto mt-3 max-w-md text-sm text-slate-600">
-                  Reference <span className="font-mono text-slate-900">{sent.ref}</span>. Your request
-                  is saved for our {warehouse.country} warehouse team, who will contact you at{" "}
-                  <span className="text-slate-800">{sent.email}</span> within one business day with
-                  availability, pricing and freight.
-                </p>
+      <div className="mt-5 rounded-xl bg-gradient-to-br from-[#ffb020] to-[#e89a0a] px-5 py-8 text-center text-[#2a1d00] sm:px-8">
+        <h1 className="text-[clamp(1.6rem,3.4vw,2.4rem)] font-bold leading-tight">
+          Can&apos;t Find Your Product? Request a Quote
+        </h1>
+        <p className="mx-auto mt-3 max-w-2xl text-[14.5px] leading-relaxed">
+          Fill in as much detail as you can — the more you give us (brand, model, HP, OEM/part
+          number, photos), the faster we can source it and send you a price. We ship to the USA,
+          Australia and worldwide.
+        </p>
+      </div>
 
-                <div className="mx-auto mt-5 max-w-sm border border-slate-200 bg-slate-50 p-4 text-left">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
-                    {warehouse.country} warehouse
-                  </span>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-slate-700">
-                    {warehouse.address}
-                  </p>
-                  <p className="mt-1 font-mono text-[12px] text-slate-600">{warehouse.phone}</p>
-                </div>
+      {sent ? (
+        <div className="mt-6 rounded-xl border border-slate-200 bg-white px-5 py-10 text-center sm:px-8">
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-cyan/60 text-cyan">
+            <Check className="h-6 w-6" />
+          </span>
+          <span className="mt-5 block font-mono text-[10px] uppercase tracking-[0.24em] text-cyan">
+            Request received
+          </span>
+          <h2 className="mt-2 font-display text-3xl">
+            We&apos;re on it{sent.name ? `, ${sent.name.split(" ")[0]}` : ""}
+          </h2>
+          <p className="mx-auto mt-3 max-w-md text-sm text-slate-600">
+            Reference <span className="font-mono text-slate-900">{sent.ref}</span>. Your request is
+            assigned to our {sent.warehouse.country} warehouse team, who will contact you at{" "}
+            <span className="text-slate-800">{sent.email}</span> within one business day with
+            availability, pricing and freight.
+          </p>
 
-                <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  <a
-                    href={whatsappHref(warehouse.whatsapp.replace(/\D/g, ""), message)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn-ghost inline-flex items-center gap-2"
-                  >
-                    <MessageCircle className="h-4 w-4" /> Also chat on WhatsApp
-                  </a>
-                  <button type="button" onClick={() => setSent(null)} className="btn-ghost">
-                    Submit another request
-                  </button>
-                </div>
-                <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
-                  Your request is already saved — WhatsApp is optional if you want to talk now.
-                </p>
-              </div>
-            ) : (
-              <form
-                onSubmit={async (e) => {
-                  e.preventDefault();
-                  if (submitting) return;
-                  setSubmitting(true);
-                  const reference = `PR-${new Date()
-                    .toISOString()
-                    .slice(2, 10)
-                    .replace(/-/g, "")}-${Math.floor(100 + Math.random() * 900)}`;
-                  const { error } = await dbUntyped.from("product_requests").insert({
-                    reference,
-                    name: name.trim(),
-                    email: email.trim(),
-                    phone: phone.trim() || null,
-                    warehouse: warehouse.id,
-                    product: product.trim(),
-                    part_number: partNumber.trim() || null,
-                    quantity: quantity.trim() || null,
-                    details: details.trim() || null,
-                  });
-                  setSubmitting(false);
-                  if (error) {
-                    toast.error(
-                      "We couldn't submit your request. Please try again or contact the warehouse directly.",
-                    );
-                    return;
-                  }
-                  setSent({
-                    ref: reference,
-                    name,
-                    email,
-                    phone,
-                    product,
-                    partNumber,
-                    quantity,
-                    details,
-                  });
-                }}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="tech-label">Product request</span>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">
-                    * required
-                  </span>
-                </div>
+          {!sent.saved && (
+            <p className="mx-auto mt-4 max-w-md rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-[12.5px] leading-relaxed text-amber-900">
+              We couldn&apos;t queue this request online just now. Send it on WhatsApp so it reaches
+              the {sent.warehouse.country} team straight away.
+            </p>
+          )}
 
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  <div className="block sm:col-span-2">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
-                      Send my request to *
-                    </span>
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {warehouses.map((w) => {
-                        const active = w.id === warehouseId;
-                        return (
-                          <button
-                            key={w.id}
-                            type="button"
-                            onClick={() => setWarehouseId(w.id)}
-                            aria-pressed={active}
-                            className={`border px-3 py-2.5 text-left transition ${
-                              active
-                                ? "border-cyan bg-cyan/10 text-cyan"
-                                : "border-slate-300 text-slate-600 hover:border-slate-300 hover:text-slate-900"
-                            }`}
-                          >
-                            <span className="block font-mono text-[9px] uppercase tracking-[0.16em]">
-                              {w.code} · {w.region}
-                            </span>
-                            <span className="mt-1 block text-[13px] font-semibold">
-                              {w.country}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <label className="block">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
-                      Name *
-                    </span>
-                    <input
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="field"
-                      placeholder="First and last name"
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
-                      Phone
-                    </span>
-                    <input
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="field"
-                      placeholder="(000) 000-0000"
-                    />
-                  </label>
-
-                  <label className="block sm:col-span-2">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
-                      Email address *
-                    </span>
-                    <input
-                      required
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="field"
-                      placeholder="you@example.com"
-                    />
-                  </label>
-
-                  <label className="block sm:col-span-2">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
-                      Product you need *
-                    </span>
-                    <input
-                      required
-                      value={product}
-                      onChange={(e) => setProduct(e.target.value)}
-                      className="field"
-                      placeholder="e.g. Mercury 115 HP water pump kit"
-                    />
-                  </label>
-
-                  <label className="block">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
-                      Part number
-                    </span>
-                    <input
-                      value={partNumber}
-                      onChange={(e) => setPartNumber(e.target.value)}
-                      className="field"
-                      placeholder="If you have it"
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
-                      Quantity
-                    </span>
-                    <input
-                      inputMode="numeric"
-                      value={quantity}
-                      onChange={(e) => setQuantity(e.target.value)}
-                      className="field"
-                    />
-                  </label>
-
-                  <label className="block sm:col-span-2">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
-                      Details
-                    </span>
-                    <textarea
-                      rows={5}
-                      value={details}
-                      onChange={(e) => setDetails(e.target.value)}
-                      className="field resize-y"
-                      placeholder="Engine year, make, model, horsepower, serial number, or anything else that helps us identify the product."
-                    />
-                  </label>
-                </div>
-
-                <button type="submit" disabled={submitting} className="btn-signal mt-5 w-full">
-                  {submitting ? "Sending request…" : "Send product request"}
-                </button>
-                <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
-                  Your information will never be sold. We only respond to your inquiry.
-                </p>
-              </form>
-            )}
+          <div className="mx-auto mt-5 max-w-sm border border-slate-200 bg-slate-50 p-4 text-left">
+            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
+              {sent.warehouse.country} warehouse
+            </span>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-slate-700">
+              {sent.warehouse.address}
+            </p>
+            <p className="mt-1 font-mono text-[12px] text-slate-600">{sent.warehouse.phone}</p>
           </div>
 
-          <aside className="space-y-4">
-            <WarehouseCard warehouse={warehouse} />
-
-            <div className="border border-slate-200 bg-white p-5">
-              <span className="tech-label">How a product request works</span>
-              <ol className="mt-3 space-y-3 text-[12.5px] leading-relaxed text-slate-500">
-                <li className="flex gap-2">
-                  <span className="font-mono text-cyan">01</span> Pick the warehouse closest to you
-                  — Australia or the United States.
-                </li>
-                <li className="flex gap-2">
-                  <span className="font-mono text-cyan">02</span> Tell us the product, part number
-                  and engine details if you have them.
-                </li>
-                <li className="flex gap-2">
-                  <span className="font-mono text-cyan">03</span> We source it and reply within one
-                  business day with price, availability and freight.
-                </li>
-              </ol>
-            </div>
-
-            <div className="border border-slate-200 bg-white p-5">
-              <span className="tech-label">Other ways to reach us</span>
-              <div className="mt-3 space-y-2 text-[12.5px]">
-                {warehouses.map((w) => (
-                  <a
-                    key={w.id}
-                    href={w.whatsappHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-between gap-2 border border-slate-200 px-3 py-2 text-slate-600 transition hover:border-cyan/40 hover:text-cyan"
-                  >
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em]">
-                      {w.code} WhatsApp
-                    </span>
-                    <span className="flex items-center gap-1.5 font-mono text-[11px]">
-                      <MessageCircle className="h-3.5 w-3.5" /> {w.whatsapp}
-                    </span>
-                  </a>
-                ))}
-                <Link to="/contact" className="block pt-1 text-cyan hover:underline">
-                  All warehouse addresses & contact details →
-                </Link>
-              </div>
-            </div>
-          </aside>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <a
+              href={whatsappHref(sent.warehouse.whatsapp.replace(/\D/g, ""), sent.message)}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-signal inline-flex items-center gap-2"
+            >
+              <MessageCircle className="h-4 w-4" /> Send on WhatsApp
+            </a>
+            <button type="button" onClick={() => setSent(null)} className="btn-ghost">
+              Submit another request
+            </button>
+          </div>
+          <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
+            {sent.saved
+              ? "Your request is saved — WhatsApp is optional if you want to talk now."
+              : "WhatsApp is the fastest way to reach the warehouse right now."}
+          </p>
         </div>
-      </section>
+      ) : (
+        <form
+          onSubmit={handleSubmit}
+          className="mt-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-7"
+        >
+          <h2 className="text-[18px] font-semibold text-slate-900">Your details</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <Field label="Full name" required>
+              <input
+                required
+                name="fullName"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                className="field"
+                placeholder="First and last name"
+              />
+            </Field>
+            <Field label="Email" required>
+              <input
+                required
+                type="email"
+                name="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="field"
+                placeholder="you@example.com"
+              />
+            </Field>
+            <Field label="Phone">
+              <input
+                type="tel"
+                name="phone"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className="field"
+                placeholder="(000) 000-0000"
+              />
+            </Field>
+            <Field label="Country">
+              <input
+                name="country"
+                value={country}
+                onChange={(e) => setCountry(e.target.value)}
+                className="field"
+                placeholder="United States, Australia…"
+              />
+            </Field>
+          </div>
+
+          <h2 className="mt-8 text-[18px] font-semibold text-slate-900">
+            What are you looking for?
+          </h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <Field label="Product type">
+              <select
+                name="productType"
+                value={productType}
+                onChange={(e) => setProductType(e.target.value)}
+                className="field"
+              >
+                <option value="">Select…</option>
+                {productTypes.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Brand / Manufacturer">
+              <input
+                name="brand"
+                value={brand}
+                onChange={(e) => setBrand(e.target.value)}
+                className="field"
+                placeholder="Mercury, Yamaha, Suzuki…"
+              />
+            </Field>
+            <Field label="Model">
+              <input
+                name="model"
+                value={model}
+                onChange={(e) => setModel(e.target.value)}
+                className="field"
+                placeholder="e.g. 115 Pro XS"
+              />
+            </Field>
+            <Field label="Model year">
+              <input
+                name="modelYear"
+                value={modelYear}
+                onChange={(e) => setModelYear(e.target.value)}
+                className="field"
+                placeholder="e.g. 2019"
+              />
+            </Field>
+            <Field label="Horsepower">
+              <input
+                name="horsepower"
+                value={horsepower}
+                onChange={(e) => setHorsepower(e.target.value)}
+                className="field"
+                placeholder="e.g. 115 HP"
+              />
+            </Field>
+            <Field label="Engine type">
+              <input
+                name="engineType"
+                value={engineType}
+                onChange={(e) => setEngineType(e.target.value)}
+                className="field"
+                placeholder="2-stroke / 4-stroke / electric"
+              />
+            </Field>
+            <Field label="Shaft length">
+              <input
+                name="shaftType"
+                value={shaftType}
+                onChange={(e) => setShaftType(e.target.value)}
+                className="field"
+                placeholder="Short / long / extra long"
+              />
+            </Field>
+            <Field label="Condition">
+              <select
+                name="condition"
+                value={condition}
+                onChange={(e) => setCondition(e.target.value)}
+                className="field"
+              >
+                <option value="">Any</option>
+                {conditions.map((value) => (
+                  <option key={value} value={value}>
+                    {value}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="OEM number">
+              <input
+                name="oemNumber"
+                value={oemNumber}
+                onChange={(e) => setOemNumber(e.target.value)}
+                className="field"
+                placeholder="If you have it"
+              />
+            </Field>
+            <Field label="Part / replacement number">
+              <input
+                name="partNumber"
+                value={partNumber}
+                onChange={(e) => setPartNumber(e.target.value)}
+                className="field"
+                placeholder="Aftermarket or superseded number"
+              />
+            </Field>
+            <Field label="Quantity">
+              <input
+                type="number"
+                min={1}
+                name="quantity"
+                value={quantity}
+                onChange={(e) => setQuantity(e.target.value)}
+                className="field"
+              />
+            </Field>
+            <Field label="Budget (optional)">
+              <input
+                name="budget"
+                value={budget}
+                onChange={(e) => setBudget(e.target.value)}
+                className="field"
+                placeholder="e.g. $500"
+              />
+            </Field>
+            <div className="sm:col-span-2">
+              <Field
+                label="Details"
+                required
+                hint="Have photos or documents? Send them on WhatsApp after you submit."
+              >
+                <textarea
+                  required
+                  rows={5}
+                  name="details"
+                  value={details}
+                  onChange={(e) => setDetails(e.target.value)}
+                  className="field resize-y"
+                  placeholder="Describe exactly what you need, your engine serial number, intended use, etc."
+                />
+              </Field>
+            </div>
+          </div>
+
+          <button type="submit" disabled={submitting} className="btn-signal mt-6 w-full sm:w-auto">
+            {submitting ? "Sending request…" : "Submit Quote Request"}
+          </button>
+          <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
+            Your information will never be sold. We only respond to your inquiry.
+          </p>
+        </form>
+      )}
+
+      <p className="mt-6 text-[13px] text-slate-500">
+        Need to talk it through?{" "}
+        <Link to="/contact" className="font-semibold text-cyan hover:underline">
+          Contact our USA and Australia warehouses
+        </Link>
+        .
+      </p>
     </div>
   );
 }

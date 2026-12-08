@@ -579,12 +579,21 @@ export type Warehouse = {
   country: string;
   region: string;
   code: string;
+  flag: string;
   address: string;
   phone: string;
   phoneHref: string;
   whatsapp: string;
   whatsappHref: string;
   mapUrl: string;
+};
+
+/** Scheduled sale banner shown site-wide above the header. */
+export const saleBanner = {
+  title: "Holiday & New Year Marine Sale is on now!",
+  copy: "Discounts applied automatically at checkout on eligible products.",
+  /** Same end date as the reference store's scheduled sale. */
+  endsAt: 1798947900000,
 };
 
 export const whatsappMessage =
@@ -599,6 +608,7 @@ export const warehouses: Warehouse[] = [
     country: "Australia",
     region: "West Beach, South Australia",
     code: "AU",
+    flag: "🇦🇺",
     address: "1 Barcoo Rd, West Beach SA 5024, Australia",
     phone: "+61 480 806 696",
     phoneHref: "tel:+61480806696",
@@ -611,6 +621,7 @@ export const warehouses: Warehouse[] = [
     country: "United States",
     region: "Wagoner, Oklahoma",
     code: "US",
+    flag: "🇺🇸",
     address: "33494 OK-51, Wagoner, OK 74467, United States",
     phone: "+1 539 666 1448",
     phoneHref: "tel:+15396661448",
