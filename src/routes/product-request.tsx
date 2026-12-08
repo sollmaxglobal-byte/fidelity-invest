@@ -79,7 +79,7 @@ function ProductRequestPage() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
         <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr]">
-          <div className="border border-white/10 bg-[#0c1218] p-5 sm:p-7">
+          <div className="border border-slate-200 bg-white p-5 sm:p-7">
             {sent ? (
               <div className="py-8 text-center">
                 <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-cyan/60 text-cyan">
@@ -91,21 +91,21 @@ function ProductRequestPage() {
                 <h2 className="mt-2 font-display text-3xl">
                   We're on it{sent.name ? `, ${sent.name.split(" ")[0]}` : ""}
                 </h2>
-                <p className="mx-auto mt-3 max-w-md text-sm text-white/55">
-                  Reference <span className="font-mono text-white">{sent.ref}</span>. Your request
+                <p className="mx-auto mt-3 max-w-md text-sm text-slate-600">
+                  Reference <span className="font-mono text-slate-900">{sent.ref}</span>. Your request
                   is saved for our {warehouse.country} warehouse team, who will contact you at{" "}
-                  <span className="text-white/80">{sent.email}</span> within one business day with
+                  <span className="text-slate-800">{sent.email}</span> within one business day with
                   availability, pricing and freight.
                 </p>
 
-                <div className="mx-auto mt-5 max-w-sm border border-white/10 bg-[#080c10] p-4 text-left">
-                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
+                <div className="mx-auto mt-5 max-w-sm border border-slate-200 bg-slate-50 p-4 text-left">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                     {warehouse.country} warehouse
                   </span>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-white/70">
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-slate-700">
                     {warehouse.address}
                   </p>
-                  <p className="mt-1 font-mono text-[12px] text-white/60">{warehouse.phone}</p>
+                  <p className="mt-1 font-mono text-[12px] text-slate-600">{warehouse.phone}</p>
                 </div>
 
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -121,7 +121,7 @@ function ProductRequestPage() {
                     Submit another request
                   </button>
                 </div>
-                <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.12em] text-white/25">
+                <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
                   Your request is already saved — WhatsApp is optional if you want to talk now.
                 </p>
               </div>
@@ -167,14 +167,14 @@ function ProductRequestPage() {
               >
                 <div className="flex items-center justify-between">
                   <span className="tech-label">Product request</span>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">
                     * required
                   </span>
                 </div>
 
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <div className="block sm:col-span-2">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Send my request to *
                     </span>
                     <div className="grid gap-2 sm:grid-cols-2">
@@ -189,7 +189,7 @@ function ProductRequestPage() {
                             className={`border px-3 py-2.5 text-left transition ${
                               active
                                 ? "border-cyan bg-cyan/10 text-cyan"
-                                : "border-white/15 text-white/60 hover:border-white/30 hover:text-white"
+                                : "border-slate-300 text-slate-600 hover:border-slate-300 hover:text-slate-900"
                             }`}
                           >
                             <span className="block font-mono text-[9px] uppercase tracking-[0.16em]">
@@ -205,7 +205,7 @@ function ProductRequestPage() {
                   </div>
 
                   <label className="block">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Name *
                     </span>
                     <input
@@ -217,7 +217,7 @@ function ProductRequestPage() {
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Phone
                     </span>
                     <input
@@ -230,7 +230,7 @@ function ProductRequestPage() {
                   </label>
 
                   <label className="block sm:col-span-2">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Email address *
                     </span>
                     <input
@@ -244,7 +244,7 @@ function ProductRequestPage() {
                   </label>
 
                   <label className="block sm:col-span-2">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Product you need *
                     </span>
                     <input
@@ -257,7 +257,7 @@ function ProductRequestPage() {
                   </label>
 
                   <label className="block">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Part number
                     </span>
                     <input
@@ -268,7 +268,7 @@ function ProductRequestPage() {
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Quantity
                     </span>
                     <input
@@ -280,7 +280,7 @@ function ProductRequestPage() {
                   </label>
 
                   <label className="block sm:col-span-2">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Details
                     </span>
                     <textarea
@@ -296,7 +296,7 @@ function ProductRequestPage() {
                 <button type="submit" disabled={submitting} className="btn-signal mt-5 w-full">
                   {submitting ? "Sending request…" : "Send product request"}
                 </button>
-                <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-white/25">
+                <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
                   Your information will never be sold. We only respond to your inquiry.
                 </p>
               </form>
@@ -306,9 +306,9 @@ function ProductRequestPage() {
           <aside className="space-y-4">
             <WarehouseCard warehouse={warehouse} />
 
-            <div className="border border-white/10 bg-[#0c1218] p-5">
+            <div className="border border-slate-200 bg-white p-5">
               <span className="tech-label">How a product request works</span>
-              <ol className="mt-3 space-y-3 text-[12.5px] leading-relaxed text-white/50">
+              <ol className="mt-3 space-y-3 text-[12.5px] leading-relaxed text-slate-500">
                 <li className="flex gap-2">
                   <span className="font-mono text-cyan">01</span> Pick the warehouse closest to you
                   — Australia or the United States.
@@ -324,7 +324,7 @@ function ProductRequestPage() {
               </ol>
             </div>
 
-            <div className="border border-white/10 bg-[#0c1218] p-5">
+            <div className="border border-slate-200 bg-white p-5">
               <span className="tech-label">Other ways to reach us</span>
               <div className="mt-3 space-y-2 text-[12.5px]">
                 {warehouses.map((w) => (
@@ -333,7 +333,7 @@ function ProductRequestPage() {
                     href={w.whatsappHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-between gap-2 border border-white/10 px-3 py-2 text-white/60 transition hover:border-cyan/40 hover:text-cyan"
+                    className="flex items-center justify-between gap-2 border border-slate-200 px-3 py-2 text-slate-600 transition hover:border-cyan/40 hover:text-cyan"
                   >
                     <span className="font-mono text-[10px] uppercase tracking-[0.14em]">
                       {w.code} WhatsApp

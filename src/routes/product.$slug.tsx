@@ -45,11 +45,11 @@ function ProductPage() {
 
 function QtyStepper({ qty, setQty }: { qty: number; setQty: (n: number) => void }) {
   return (
-    <div className="flex items-center border border-white/15">
+    <div className="flex items-center border border-slate-300">
       <button
         type="button"
         onClick={() => setQty(Math.max(1, qty - 1))}
-        className="grid h-11 w-11 place-items-center text-white/60 hover:text-white"
+        className="grid h-11 w-11 place-items-center text-slate-600 hover:text-slate-900"
         aria-label="Decrease quantity"
       >
         <Minus className="h-3.5 w-3.5" />
@@ -58,7 +58,7 @@ function QtyStepper({ qty, setQty }: { qty: number; setQty: (n: number) => void 
       <button
         type="button"
         onClick={() => setQty(qty + 1)}
-        className="grid h-11 w-11 place-items-center text-white/60 hover:text-white"
+        className="grid h-11 w-11 place-items-center text-slate-600 hover:text-slate-900"
         aria-label="Increase quantity"
       >
         <Plus className="h-3.5 w-3.5" />
@@ -71,9 +71,9 @@ function Gallery({ images, alt }: { images: string[]; alt: string }) {
   const [active, setActive] = useState(0);
   return (
     <div>
-      <div className="relative overflow-hidden border border-white/10 bg-[#080d12]">
+      <div className="relative overflow-hidden border border-slate-200 bg-slate-100">
         <img src={images[active]} alt={alt} className="aspect-[4/3] w-full object-cover" />
-        <span className="absolute left-3 top-3 border border-white/15 bg-background/70 px-2 py-1 font-mono text-[8.5px] uppercase tracking-[0.18em] text-white/50">
+        <span className="absolute left-3 top-3 border border-slate-300 bg-background/70 px-2 py-1 font-mono text-[8.5px] uppercase tracking-[0.18em] text-slate-500">
           Fig. 01 / {String(active + 1).padStart(2, "0")} of{" "}
           {String(images.length).padStart(2, "0")}
         </span>
@@ -86,7 +86,7 @@ function Gallery({ images, alt }: { images: string[]; alt: string }) {
               key={img + i}
               type="button"
               onClick={() => setActive(i)}
-              className={`overflow-hidden border transition ${i === active ? "border-cyan" : "border-white/10 hover:border-white/30"}`}
+              className={`overflow-hidden border transition ${i === active ? "border-cyan" : "border-slate-200 hover:border-slate-300"}`}
               aria-label={`View image ${i + 1}`}
             >
               <img src={img} alt="" className="aspect-square w-full object-cover" loading="lazy" />
@@ -107,10 +107,10 @@ function ExplodedView({ image, name }: { image: string; name: string }) {
     { x: 34, y: 74, label: "Torque point" },
   ];
   return (
-    <div className="mt-3 border border-white/10 bg-[#080d12] p-3">
+    <div className="mt-3 border border-slate-200 bg-slate-100 p-3">
       <div className="mb-2 flex items-center justify-between">
         <span className="tech-label">Exploded view · interactive</span>
-        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
+        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">
           Tap a node
         </span>
       </div>
@@ -120,7 +120,7 @@ function ExplodedView({ image, name }: { image: string; name: string }) {
           alt={`${name} technical diagram`}
           className="aspect-[4/3] w-full object-cover opacity-80"
         />
-        <div className="absolute inset-0 bg-[#0a0e12]/20" />
+        <div className="absolute inset-0 bg-white" />
         {points.map((p, i) => (
           <button
             key={p.label}
@@ -160,7 +160,7 @@ function FitmentVerifier() {
 
   return (
     <div
-      className={`border p-4 transition ${isComplete && checked ? "border-cyan/60 bg-cyan/[0.06]" : "border-white/12 bg-white/[0.02]"}`}
+      className={`border p-4 transition ${isComplete && checked ? "border-cyan/60 bg-cyan/[0.06]" : "border-slate-200 bg-white/[0.02]"}`}
     >
       <div className="flex items-center justify-between">
         <span className="tech-label">Fitment verification</span>
@@ -169,7 +169,7 @@ function FitmentVerifier() {
             <Check className="h-3 w-3" /> Verified
           </span>
         ) : (
-          <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
+          <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">
             Optional
           </span>
         )}
@@ -283,7 +283,7 @@ function FitmentVerifier() {
 function Tabs({ items }: { items: { label: string; content: React.ReactNode }[] }) {
   const [active, setActive] = useState(0);
   return (
-    <div className="mt-8 border-t border-white/10 pt-5">
+    <div className="mt-8 border-t border-slate-200 pt-5">
       <div className="flex flex-wrap gap-1">
         {items.map((item, i) => (
           <button
@@ -293,14 +293,14 @@ function Tabs({ items }: { items: { label: string; content: React.ReactNode }[] 
             className={`border px-3 py-2 font-mono text-[9.5px] uppercase tracking-[0.14em] transition ${
               i === active
                 ? "border-cyan/50 bg-cyan/10 text-cyan"
-                : "border-transparent text-white/40 hover:text-white/80"
+                : "border-transparent text-slate-500 hover:text-slate-800"
             }`}
           >
             {item.label}
           </button>
         ))}
       </div>
-      <div className="mt-4 text-[13.5px] leading-relaxed text-white/60">
+      <div className="mt-4 text-[13.5px] leading-relaxed text-slate-600">
         {items[active].content}
       </div>
     </div>
@@ -343,7 +343,7 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
             <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
               {part.brand}
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
               {part.sku}
             </span>
           </div>
@@ -351,8 +351,8 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
             {part.name}
           </h1>
 
-          <div className="mt-5 flex flex-wrap items-end gap-4 border-y border-white/10 py-4">
-            <span className="font-display text-4xl text-white">{money(part.price)}</span>
+          <div className="mt-5 flex flex-wrap items-end gap-4 border-y border-slate-200 py-4">
+            <span className="font-display text-4xl text-slate-900">{money(part.price)}</span>
             <span className="flex items-center gap-1.5 pb-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-cyan">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan" /> In stock · {part.stock}{" "}
               available
@@ -367,19 +367,19 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
           </div>
 
           <div className="mt-3 grid grid-cols-2 gap-2">
-            <div className="border border-white/10 p-3">
+            <div className="border border-slate-200 p-3">
               <p className="tech-label">Weight</p>
-              <p className="mt-1 font-mono text-[12px] text-white/80">{part.weight} lb</p>
+              <p className="mt-1 font-mono text-[12px] text-slate-800">{part.weight} lb</p>
             </div>
-            <div className="border border-white/10 p-3">
+            <div className="border border-slate-200 p-3">
               <p className="tech-label">Est. freight</p>
-              <p className="mt-1 font-mono text-[12px] text-white/80">
+              <p className="mt-1 font-mono text-[12px] text-slate-800">
                 {part.price >= storeInfo.freeShippingThreshold ? "Included" : money(12.95)}
               </p>
             </div>
           </div>
 
-          <p className="mt-3 flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/35">
+          <p className="mt-3 flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-slate-500">
             <Truck className="h-3.5 w-3.5 text-cyan/70" /> Ships same or next business day from our
             distributor network
           </p>
@@ -422,7 +422,7 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
                       ].map(([k, v]) => (
                         <tr key={k}>
                           <td>{k}</td>
-                          <td className="text-white/80">{v}</td>
+                          <td className="text-slate-800">{v}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -464,7 +464,7 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
             ]}
           />
 
-          <div className="mt-6 flex items-center gap-2 border border-white/10 bg-white/[0.02] p-3 text-[11.5px] text-white/50">
+          <div className="mt-6 flex items-center gap-2 border border-slate-200 bg-white/[0.02] p-3 text-[11.5px] text-slate-500">
             <Wrench className="h-4 w-4 shrink-0 text-gold" />
             Need help identifying this part? Call{" "}
             <a href={storeInfo.phoneHref} className="text-cyan underline">
@@ -475,7 +475,7 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
       </div>
 
       {addons.length > 0 && (
-        <section className="mt-14 border-t border-white/10 pt-8">
+        <section className="mt-14 border-t border-slate-200 pt-8">
           <div className="mb-4 flex items-end justify-between">
             <div>
               <span className="tech-label">Complete the job</span>
@@ -489,7 +489,7 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
               All maintenance →
             </Link>
           </div>
-          <div className="border border-white/10 bg-[#0c1218] px-4">
+          <div className="border border-slate-200 bg-white px-4">
             {addons.map((p) => (
               <PartRow key={p.id} part={p} />
             ))}
@@ -555,9 +555,9 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
               ["Horsepower", `${engine.hp} HP`],
               ["Shaft", engine.shaft],
             ].map(([k, v]) => (
-              <div key={k} className="border border-white/10 bg-[#0c1218] p-3">
+              <div key={k} className="border border-slate-200 bg-white p-3">
                 <p className="tech-label">{k}</p>
-                <p className="mt-1 font-mono text-[13px] text-white/85">{v}</p>
+                <p className="mt-1 font-mono text-[13px] text-slate-800">{v}</p>
               </div>
             ))}
           </div>
@@ -571,8 +571,8 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
             {engine.title}
           </h1>
 
-          <div className="mt-5 flex flex-wrap items-end gap-4 border-y border-white/10 py-4">
-            <span className="font-display text-4xl text-white">{money(engine.price)}</span>
+          <div className="mt-5 flex flex-wrap items-end gap-4 border-y border-slate-200 py-4">
+            <span className="font-display text-4xl text-slate-900">{money(engine.price)}</span>
             <span className="flex items-center gap-1.5 pb-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-cyan">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan" /> 1 available · sold as-is
             </span>
@@ -585,11 +585,11 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
           >
             Add engine to cart
           </button>
-          <p className="mt-2 text-center font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/35">
+          <p className="mt-2 text-center font-mono text-[9.5px] uppercase tracking-[0.14em] text-slate-500">
             Freight quoted separately · shipping calculated at checkout
           </p>
 
-          <div className="mt-5 border border-white/12 p-4">
+          <div className="mt-5 border border-slate-200 p-4">
             <span className="tech-label">Freight calculator</span>
             <div className="mt-3 flex gap-2">
               <input
@@ -621,7 +621,7 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
                       {engine.specs.map((s) => (
                         <tr key={s.label}>
                           <td>{s.label}</td>
-                          <td className="text-white/80">{s.value}</td>
+                          <td className="text-slate-800">{s.value}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -658,8 +658,8 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
             ]}
           />
 
-          <div className="mt-6 border border-white/10 bg-white/[0.02] p-4 text-[11.5px] leading-relaxed text-white/50">
-            <p className="flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/40">
+          <div className="mt-6 border border-slate-200 bg-white/[0.02] p-4 text-[11.5px] leading-relaxed text-slate-500">
+            <p className="flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-slate-500">
               <ShieldCheck className="h-3.5 w-3.5 text-cyan" /> Inspect on delivery
             </p>
             <p className="mt-2">

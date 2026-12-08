@@ -42,15 +42,15 @@ function CartPage() {
           <span className="tech-label">Fleet manifest</span>
           <h1 className="mt-2 font-display text-[clamp(1.9rem,3.6vw,3rem)]">Your cart</h1>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">
+        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
           {count} item{count === 1 ? "" : "s"} · {weight.toFixed(1)} lb gross
         </span>
       </div>
 
       {lines.length === 0 ? (
-        <div className="mt-10 border border-white/10 bg-[#0c1218] p-14 text-center">
-          <Truck className="mx-auto h-8 w-8 text-white/20" />
-          <p className="mt-4 text-sm text-white/60">No parts on the manifest yet.</p>
+        <div className="mt-10 border border-slate-200 bg-white p-14 text-center">
+          <Truck className="mx-auto h-8 w-8 text-slate-300" />
+          <p className="mt-4 text-sm text-slate-600">No parts on the manifest yet.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link to="/new-outboard-parts" className="btn-signal">
               Shop outboard parts
@@ -62,14 +62,14 @@ function CartPage() {
         </div>
       ) : (
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.5fr_0.7fr]">
-          <div className="border border-white/10 bg-[#0c1218]">
-            <div className="hidden grid-cols-[1fr_120px_140px_40px] gap-4 border-b border-white/10 px-4 py-3 font-mono text-[9px] uppercase tracking-[0.16em] text-white/35 sm:grid">
+          <div className="border border-slate-200 bg-white">
+            <div className="hidden grid-cols-[1fr_120px_140px_40px] gap-4 border-b border-slate-200 px-4 py-3 font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500 sm:grid">
               <span>Component</span>
               <span className="text-center">Qty</span>
               <span className="text-right">Line total</span>
               <span />
             </div>
-            <div className="divide-y divide-white/8">
+            <div className="divide-y divide-slate-200">
               {lines.map((line) => (
                 <div
                   key={line.id}
@@ -79,27 +79,27 @@ function CartPage() {
                     <img
                       src={line.image}
                       alt=""
-                      className="h-16 w-16 shrink-0 border border-white/10 object-cover"
+                      className="h-16 w-16 shrink-0 border border-slate-200 object-cover"
                     />
                     <div className="min-w-0">
                       <Link
                         to="/product/$slug"
                         params={{ slug: productSlug(line.id, line.kind) }}
-                        className="line-clamp-2 text-[13px] text-white/85 hover:text-white"
+                        className="line-clamp-2 text-[13px] text-slate-800 hover:text-slate-900"
                       >
                         {line.name}
                       </Link>
-                      <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">
+                      <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500">
                         {line.sku} · {line.weight} lb · {money(line.price)} ea
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-center border border-white/15">
+                  <div className="flex items-center justify-center border border-slate-300">
                     <button
                       type="button"
                       onClick={() => setQty(line.id, line.qty - 1)}
-                      className="grid h-8 w-8 place-items-center text-white/60 hover:text-white"
+                      className="grid h-8 w-8 place-items-center text-slate-600 hover:text-slate-900"
                       aria-label="Decrease quantity"
                     >
                       <Minus className="h-3 w-3" />
@@ -108,21 +108,21 @@ function CartPage() {
                     <button
                       type="button"
                       onClick={() => setQty(line.id, line.qty + 1)}
-                      className="grid h-8 w-8 place-items-center text-white/60 hover:text-white"
+                      className="grid h-8 w-8 place-items-center text-slate-600 hover:text-slate-900"
                       aria-label="Increase quantity"
                     >
                       <Plus className="h-3 w-3" />
                     </button>
                   </div>
 
-                  <span className="hidden text-right font-mono text-[13px] text-white sm:block">
+                  <span className="hidden text-right font-mono text-[13px] text-slate-900 sm:block">
                     {money(line.price * line.qty)}
                   </span>
 
                   <button
                     type="button"
                     onClick={() => remove(line.id)}
-                    className="justify-self-end text-white/25 hover:text-signal"
+                    className="justify-self-end text-slate-400 hover:text-signal"
                     aria-label={`Remove ${line.name}`}
                   >
                     <Trash2 className="h-4 w-4" />
@@ -133,17 +133,17 @@ function CartPage() {
           </div>
 
           <aside className="lg:sticky lg:top-[150px] lg:self-start">
-            <div className="border border-white/10 bg-[#0c1218] p-5">
+            <div className="border border-slate-200 bg-white p-5">
               <span className="tech-label">Order summary</span>
 
               <div className="mt-4">
-                <div className="flex justify-between font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/45">
+                <div className="flex justify-between font-mono text-[9.5px] uppercase tracking-[0.12em] text-slate-500">
                   <span>Free shipping</span>
                   <span>
                     {freeShipRemaining === 0 ? "Unlocked" : `${money(freeShipRemaining)} away`}
                   </span>
                 </div>
-                <div className="mt-2 h-1.5 bg-white/10">
+                <div className="mt-2 h-1.5 bg-slate-200">
                   <div
                     className="h-full bg-cyan transition-all"
                     style={{ width: `${freeShipProgress}%` }}
@@ -152,15 +152,15 @@ function CartPage() {
               </div>
 
               <div className="mt-5 space-y-2 font-mono text-[11px] uppercase tracking-[0.1em]">
-                <div className="flex justify-between text-white/50">
+                <div className="flex justify-between text-slate-500">
                   <span>Subtotal</span>
                   <span>{money(subtotal)}</span>
                 </div>
-                <div className="flex justify-between text-white/50">
+                <div className="flex justify-between text-slate-500">
                   <span>Freight · {weight.toFixed(1)} lb</span>
                   <span>{shipping === 0 ? "Included" : money(shipping)}</span>
                 </div>
-                <div className="flex justify-between border-t border-white/10 pt-3 text-[13px] text-white">
+                <div className="flex justify-between border-t border-slate-200 pt-3 text-[13px] text-slate-900">
                   <span>Total</span>
                   <span className="text-cyan">{money(total)}</span>
                 </div>
@@ -171,11 +171,11 @@ function CartPage() {
               </Link>
               <Link
                 to="/new-outboard-parts"
-                className="mt-2 block text-center font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 hover:text-white"
+                className="mt-2 block text-center font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500 hover:text-slate-900"
               >
                 Continue shopping
               </Link>
-              <p className="mt-4 flex items-center justify-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
+              <p className="mt-4 flex items-center justify-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">
                 <ShieldCheck className="h-3 w-3" /> Secure · {storeInfo.phone}
               </p>
             </div>

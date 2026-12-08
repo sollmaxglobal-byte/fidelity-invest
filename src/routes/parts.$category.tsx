@@ -85,7 +85,7 @@ function CategoryPage() {
         ]}
       >
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
             {filtered.length} of {all.length} parts
           </span>
           <span className="h-3 w-px bg-white/15" />
@@ -97,7 +97,7 @@ function CategoryPage() {
               className={`border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] transition ${
                 c.slug === slug
                   ? "border-cyan/50 bg-cyan/10 text-cyan"
-                  : "border-white/12 text-white/45 hover:border-white/30 hover:text-white/80"
+                  : "border-slate-200 text-slate-500 hover:border-slate-300 hover:text-slate-800"
               }`}
             >
               {c.short}
@@ -112,7 +112,7 @@ function CategoryPage() {
             <button
               type="button"
               onClick={() => setFiltersOpen((v) => !v)}
-              className="flex w-full items-center justify-between border border-white/15 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-white/70 lg:hidden"
+              className="flex w-full items-center justify-between border border-slate-300 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-700 lg:hidden"
             >
               <span className="flex items-center gap-2">
                 <SlidersHorizontal className="h-3.5 w-3.5" /> Filters{" "}
@@ -122,7 +122,7 @@ function CategoryPage() {
             </button>
 
             <div
-              className={`${filtersOpen ? "block" : "hidden"} mt-3 border border-white/10 bg-[#0c1218] p-4 lg:mt-0 lg:block`}
+              className={`${filtersOpen ? "block" : "hidden"} mt-3 border border-slate-200 bg-white p-4 lg:mt-0 lg:block`}
             >
               <div className="flex items-center justify-between">
                 <span className="tech-label">Refine</span>
@@ -142,11 +142,11 @@ function CategoryPage() {
               </div>
 
               <div className="mt-5">
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-white/40">
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-slate-500">
                   Brand
                 </p>
                 <div className="mt-2 space-y-1.5">
-                  <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-white/65">
+                  <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-slate-600">
                     <input
                       type="radio"
                       name="brand"
@@ -159,7 +159,7 @@ function CategoryPage() {
                   {brandOptions.map((b) => (
                     <label
                       key={b}
-                      className="flex cursor-pointer items-center gap-2 text-[12.5px] text-white/65"
+                      className="flex cursor-pointer items-center gap-2 text-[12.5px] text-slate-600"
                     >
                       <input
                         type="radio"
@@ -174,15 +174,15 @@ function CategoryPage() {
                 </div>
               </div>
 
-              <div className="mt-5 border-t border-white/10 pt-4">
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-white/40">
+              <div className="mt-5 border-t border-slate-200 pt-4">
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-slate-500">
                   Price
                 </p>
                 <div className="mt-2 space-y-1.5">
                   {priceRanges.map((r) => (
                     <label
                       key={r.id}
-                      className="flex cursor-pointer items-center gap-2 text-[12.5px] text-white/65"
+                      className="flex cursor-pointer items-center gap-2 text-[12.5px] text-slate-600"
                     >
                       <input
                         type="radio"
@@ -197,8 +197,8 @@ function CategoryPage() {
                 </div>
               </div>
 
-              <div className="mt-5 border-t border-white/10 pt-4">
-                <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-white/65">
+              <div className="mt-5 border-t border-slate-200 pt-4">
+                <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-slate-600">
                   <input
                     type="checkbox"
                     checked={inStock}
@@ -212,31 +212,31 @@ function CategoryPage() {
           </aside>
 
           <div>
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
                 Showing {Math.min(visible, filtered.length)} of {filtered.length}
               </p>
-              <label className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">
+              <label className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
                 Sort
                 <span className="relative">
                   <select
                     value={sort}
                     onChange={(e) => setSort(e.target.value as SortKey)}
-                    className="border border-white/15 bg-transparent py-1.5 pl-2 pr-7 text-[10px] uppercase tracking-[0.12em] text-white/75 focus:border-cyan focus:outline-none"
+                    className="border border-slate-300 bg-transparent py-1.5 pl-2 pr-7 text-[10px] uppercase tracking-[0.12em] text-slate-700 focus:border-cyan focus:outline-none"
                   >
                     <option value="featured">Featured</option>
                     <option value="price-asc">Price: low to high</option>
                     <option value="price-desc">Price: high to low</option>
                     <option value="name">Name A–Z</option>
                   </select>
-                  <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-white/40" />
+                  <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-slate-500" />
                 </span>
               </label>
             </div>
 
             {filtered.length === 0 ? (
-              <div className="border border-white/10 bg-[#0c1218] p-10 text-center">
-                <p className="text-sm text-white/60">No parts match those filters.</p>
+              <div className="border border-slate-200 bg-white p-10 text-center">
+                <p className="text-sm text-slate-600">No parts match those filters.</p>
                 <button
                   type="button"
                   onClick={() => {

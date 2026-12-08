@@ -67,20 +67,20 @@ export function PurchaseNotifications() {
       <div
         role="status"
         aria-live="polite"
-        className="pointer-events-auto animate-in fade-in slide-in-from-bottom-2 border border-cyan/25 bg-[#0b1117]/95 shadow-[0_18px_50px_-18px_rgba(0,0,0,0.9)] backdrop-blur duration-500"
+        className="pointer-events-auto animate-in fade-in slide-in-from-bottom-2 border border-slate-200 bg-white shadow-xl backdrop-blur duration-500"
       >
         <span className="block h-px w-full bg-gradient-to-r from-cyan/70 via-cyan/20 to-transparent" />
         <div className="flex items-start gap-3 p-3.5">
           <span
             aria-hidden
-            className="grid h-11 w-11 shrink-0 place-items-center border border-white/10 bg-[#0f1720] text-xl leading-none"
+            className="grid h-11 w-11 shrink-0 place-items-center border border-slate-200 bg-slate-100 text-xl leading-none"
           >
             {notice.buyer.flag}
           </span>
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <p className="truncate text-[12.5px] font-semibold leading-none text-white">
+              <p className="truncate text-[12.5px] font-semibold leading-none text-slate-900">
                 {notice.name}
               </p>
               <span className="inline-flex items-center gap-1 border border-cyan/30 bg-cyan/10 px-1.5 py-0.5 font-mono text-[8.5px] font-bold uppercase tracking-[0.14em] text-cyan">
@@ -88,13 +88,13 @@ export function PurchaseNotifications() {
                 Verified
               </span>
             </div>
-            <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/45">
+            <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-slate-500">
               {notice.buyer.city}, {notice.buyer.country}
             </p>
-            <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-snug text-white/85">
-              <span className="text-white/55">has just purchased</span> {notice.purchase.item}
+            <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-snug text-slate-800">
+              <span className="text-slate-600">has just purchased</span> {notice.purchase.item}
             </p>
-            <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/35">
+            <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-slate-500">
               {notice.minutesAgo} min ago
             </p>
           </div>
@@ -103,7 +103,7 @@ export function PurchaseNotifications() {
             type="button"
             onClick={() => setNotice(null)}
             aria-label="Dismiss purchase notification"
-            className="-mr-1 -mt-1 grid h-7 w-7 shrink-0 place-items-center text-white/35 transition hover:text-white"
+            className="-mr-1 -mt-1 grid h-7 w-7 shrink-0 place-items-center text-slate-500 transition hover:text-slate-900"
           >
             <X className="h-3.5 w-3.5" />
           </button>

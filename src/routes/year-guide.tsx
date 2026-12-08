@@ -92,11 +92,11 @@ function YearGuidePage() {
                   "Send us the model and serial. We cross-reference the parts catalog and confirm fitment before dispatch.",
                 ],
               ].map(([n, title, copy]) => (
-                <div key={n} className="flex gap-4 border border-white/10 bg-[#0c1218] p-4">
+                <div key={n} className="flex gap-4 border border-slate-200 bg-white p-4">
                   <span className="font-display text-2xl text-signal/80">{n}</span>
                   <div>
                     <h3 className="font-display text-base">{title}</h3>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-white/50">{copy}</p>
+                    <p className="mt-1 text-[12.5px] leading-relaxed text-slate-500">{copy}</p>
                   </div>
                 </div>
               ))}
@@ -104,10 +104,10 @@ function YearGuidePage() {
           </div>
 
           <div className="lg:sticky lg:top-[150px] lg:self-start">
-            <div className="border border-white/10 bg-[#0c1218] p-5">
+            <div className="border border-slate-200 bg-white p-5">
               <span className="tech-label">Serial check</span>
               <h3 className="mt-2 font-display text-xl">Send us your serial</h3>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">
+              <p className="mt-2 text-[12.5px] leading-relaxed text-slate-500">
                 Enter your serial number and our team will confirm the model year and correct parts
                 catalog.
               </p>
@@ -136,13 +136,13 @@ function YearGuidePage() {
               {result && <p className="mt-3 text-[12px] leading-relaxed text-cyan">{result}</p>}
               <a
                 href={storeInfo.phoneHref}
-                className="mt-4 block font-mono text-[10px] uppercase tracking-[0.14em] text-white/40"
+                className="mt-4 block font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500"
               >
                 Or call {storeInfo.phone}
               </a>
             </div>
 
-            <div className="mt-4 border border-white/10 bg-[#0c1218] p-5">
+            <div className="mt-4 border border-slate-200 bg-white p-5">
               <span className="tech-label">Brands</span>
               <div className="mt-3 grid grid-cols-2 gap-1.5">
                 {outboardBrands.map((b) => (
@@ -150,7 +150,7 @@ function YearGuidePage() {
                     key={b.slug}
                     to="/brands/$brand"
                     params={{ brand: b.slug }}
-                    className="text-[12.5px] text-white/55 hover:text-cyan"
+                    className="text-[12.5px] text-slate-600 hover:text-cyan"
                   >
                     {b.name}
                   </Link>
@@ -161,7 +161,7 @@ function YearGuidePage() {
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-[#0c1218]">
+      <section className="border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
           <span className="tech-label">Brand notes</span>
           <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)]">
@@ -169,9 +169,9 @@ function YearGuidePage() {
           </h2>
           <div className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {notes.map((note) => (
-              <div key={note.brand} className="border border-white/10 bg-[#0a0e12] p-5">
+              <div key={note.brand} className="border border-slate-200 bg-white p-5">
                 <h3 className="font-display text-base">{note.brand}</h3>
-                <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">{note.body}</p>
+                <p className="mt-2 text-[12.5px] leading-relaxed text-slate-500">{note.body}</p>
               </div>
             ))}
           </div>

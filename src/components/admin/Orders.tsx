@@ -49,8 +49,8 @@ const statusTone: Record<OrderStatus, string> = {
   pending: "border-gold/50 bg-gold/10 text-gold",
   confirmed: "border-cyan/50 bg-cyan/10 text-cyan",
   processing: "border-cyan/40 bg-cyan/5 text-cyan",
-  shipped: "border-white/25 bg-white/5 text-white/80",
-  completed: "border-white/20 text-white/60",
+  shipped: "border-slate-300 bg-slate-100 text-slate-800",
+  completed: "border-slate-300 text-slate-600",
   cancelled: "border-signal/40 bg-signal/5 text-signal",
 };
 
@@ -113,11 +113,11 @@ export function Orders() {
   const pendingCount = orders.filter((row) => row.status === "pending").length;
 
   return (
-    <div className="mt-6 border border-white/10 bg-[#0c1218] p-6">
+    <div className="mt-6 border border-slate-200 bg-white p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <TechLabel>Orders</TechLabel>
-          <p className="mt-2 text-sm text-white/50">
+          <p className="mt-2 text-sm text-slate-500">
             Orders placed at checkout. Update the status as stock, freight and payment are
             confirmed.
           </p>
@@ -146,13 +146,13 @@ export function Orders() {
       )}
 
       {!error && loading && orders.length === 0 && (
-        <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">
+        <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
           Loading orders…
         </p>
       )}
 
       {!error && !loading && orders.length === 0 && (
-        <p className="mt-5 border border-white/10 bg-[#080c10] px-4 py-6 text-center text-[13px] text-white/45">
+        <p className="mt-5 border border-slate-200 bg-slate-50 px-4 py-6 text-center text-[13px] text-slate-500">
           No orders yet. Checkout orders appear here as pending.
         </p>
       )}
@@ -163,12 +163,12 @@ export function Orders() {
           const phoneDigits = (order.phone ?? "").replace(/\D/g, "");
           const items = Array.isArray(order.items) ? order.items : [];
           return (
-            <article key={order.id} className="border border-white/10 bg-[#080c10] p-4">
+            <article key={order.id} className="border border-slate-200 bg-slate-50 p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-[11px] text-cyan">{order.order_number}</span>
-                    <span className="border border-white/15 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-white/45">
+                    <span className="border border-slate-300 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-500">
                       {warehouse.code}
                     </span>
                     {order.payment_method && (
@@ -176,16 +176,16 @@ export function Orders() {
                         {paymentMethodLabel(order.payment_method)}
                       </span>
                     )}
-                    <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
                       {formatDate(order.created_at)}
                     </span>
                   </div>
                   <h3 className="mt-2 font-display text-xl leading-tight">{order.customer_name}</h3>
-                  <p className="mt-1 text-[12.5px] text-white/60">
+                  <p className="mt-1 text-[12.5px] text-slate-600">
                     {order.email}
                     {order.phone ? ` · ${order.phone}` : ""} · {order.country}
                   </p>
-                  <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.1em] text-white/35">
+                  <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.1em] text-slate-500">
                     Transaction {order.transaction_ref}
                   </p>
                 </div>
@@ -199,10 +199,10 @@ export function Orders() {
                     value={order.status}
                     onChange={(e) => void updateStatus(order.id, e.target.value as OrderStatus)}
                     aria-label={`Status for ${order.order_number}`}
-                    className="border border-white/15 bg-[#0c1218] px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-white/70 focus:outline-none"
+                    className="border border-slate-300 bg-white px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-700 focus:outline-none"
                   >
                     {statuses.map((status) => (
-                      <option key={status} value={status} className="bg-[#0a0e12]">
+                      <option key={status} value={status} className="bg-white">
                         {status}
                       </option>
                     ))}
@@ -210,9 +210,9 @@ export function Orders() {
                 </div>
               </div>
 
-              <div className="mt-3 grid gap-3 border-t border-white/10 pt-3 text-[12px] leading-relaxed text-white/55 sm:grid-cols-2">
+              <div className="mt-3 grid gap-3 border-t border-slate-200 pt-3 text-[12px] leading-relaxed text-slate-600 sm:grid-cols-2">
                 <div>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">
                     Delivery
                   </span>
                   <p className="mt-1">
@@ -222,32 +222,32 @@ export function Orders() {
                   </p>
                 </div>
                 <div>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">
                     {order.shipping_method}
                   </span>
                   <div className="mt-1 space-y-0.5 font-mono text-[11px]">
                     <p>Subtotal {formatUsd(order.subtotal)}</p>
                     <p>Freight {formatUsd(order.shipping_price)}</p>
-                    <p className="text-white/80">
+                    <p className="text-slate-800">
                       Total {formatUsd(order.total)} {order.currency}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-3 space-y-1 border-t border-white/10 pt-3">
+              <div className="mt-3 space-y-1 border-t border-slate-200 pt-3">
                 {items.map((item, index) => (
                   <div
                     key={`${item.id}-${index}`}
                     className="flex justify-between gap-3 text-[12px]"
                   >
-                    <span className="min-w-0 flex-1 text-white/60">
+                    <span className="min-w-0 flex-1 text-slate-600">
                       {item.name}{" "}
-                      <span className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-white/30">
+                      <span className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-slate-400">
                         {item.sku} · Qty {item.qty}
                       </span>
                     </span>
-                    <span className="font-mono text-[11px] text-white/70">
+                    <span className="font-mono text-[11px] text-slate-700">
                       {formatUsd(item.price * item.qty)}
                     </span>
                   </div>
@@ -259,14 +259,14 @@ export function Orders() {
                   href={`mailto:${order.email}?subject=${encodeURIComponent(
                     `Your order ${order.order_number}`,
                   )}`}
-                  className="inline-flex items-center gap-1.5 border border-white/15 px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/70 transition hover:border-cyan/50 hover:text-cyan"
+                  className="inline-flex items-center gap-1.5 border border-slate-300 px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-slate-700 transition hover:border-cyan/50 hover:text-cyan"
                 >
                   <Mail className="h-3 w-3" /> {order.email}
                 </a>
                 {order.phone && (
                   <a
                     href={`tel:${order.phone.replace(/[^\d+]/g, "")}`}
-                    className="inline-flex items-center gap-1.5 border border-white/15 px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/70 transition hover:border-cyan/50 hover:text-cyan"
+                    className="inline-flex items-center gap-1.5 border border-slate-300 px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-slate-700 transition hover:border-cyan/50 hover:text-cyan"
                   >
                     <Phone className="h-3 w-3" /> {order.phone}
                   </a>
@@ -284,7 +284,7 @@ export function Orders() {
                     <MessageCircle className="h-3 w-3" /> WhatsApp customer
                   </a>
                 )}
-                <span className="inline-flex items-center gap-1.5 border border-white/10 px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/45">
+                <span className="inline-flex items-center gap-1.5 border border-slate-200 px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-slate-500">
                   <MessageCircle className="h-3 w-3" /> {warehouse.code} {order.whatsapp_number}
                 </span>
               </div>

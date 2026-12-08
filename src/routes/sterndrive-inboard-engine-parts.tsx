@@ -39,7 +39,7 @@ function SterndrivePage() {
           <Link
             to="/parts/$category"
             params={{ category: "gearcases-parts" }}
-            className="group relative overflow-hidden border border-white/10 bg-[#0c1218] p-6"
+            className="group relative overflow-hidden border border-slate-200 bg-white p-6"
           >
             <img
               src="https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/p/merc_v6_torquemaster_2__06929%20%281%29_category.original.png"
@@ -51,7 +51,7 @@ function SterndrivePage() {
               <h2 className="mt-2 font-display text-2xl leading-tight">
                 OEM, aftermarket & remanufactured
               </h2>
-              <p className="mt-3 max-w-xs text-[13px] text-white/50">
+              <p className="mt-3 max-w-xs text-[13px] text-slate-500">
                 Browse upper and lower units, cooling components, fuel system parts and electrical
                 parts.
               </p>
@@ -64,7 +64,7 @@ function SterndrivePage() {
 
           <Link
             to="/used-outboard-parts-request"
-            className="group relative overflow-hidden border border-white/10 bg-[#0c1218] p-6"
+            className="group relative overflow-hidden border border-slate-200 bg-white p-6"
           >
             <img
               src="https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/a/download%20%2813%29%20%281%29__40701.original.png"
@@ -76,7 +76,7 @@ function SterndrivePage() {
               <h2 className="mt-2 font-display text-2xl leading-tight">
                 Need a hard-to-find part?
               </h2>
-              <p className="mt-3 max-w-xs text-[13px] text-white/50">
+              <p className="mt-3 max-w-xs text-[13px] text-slate-500">
                 Submit a request and our team will check used inventory and quote new replacements.
               </p>
               <span className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
@@ -88,7 +88,7 @@ function SterndrivePage() {
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-[#0c1218]">
+      <section className="border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
           <div className="mb-6">
             <span className="tech-label">Manufacturer index</span>
@@ -102,7 +102,7 @@ function SterndrivePage() {
                 key={brand.slug}
                 to="/brands/$brand"
                 params={{ brand: brand.slug }}
-                className="group flex flex-col border border-white/10 bg-[#0a0e12] transition hover:border-cyan/40"
+                className="group flex flex-col border border-slate-200 bg-white transition hover:border-cyan/40"
               >
                 <div className="aspect-[16/9] overflow-hidden bg-white/[0.02]">
                   <img
@@ -112,8 +112,8 @@ function SterndrivePage() {
                     className="h-full w-full object-contain p-5 transition duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="flex items-center justify-between border-t border-white/10 p-4">
-                  <span className="text-[14px] text-white/85">{brand.name}</span>
+                <div className="flex items-center justify-between border-t border-slate-200 p-4">
+                  <span className="text-[14px] text-slate-800">{brand.name}</span>
                   <span className="flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.14em] text-cyan">
                     Shop parts <ArrowRight className="h-3 w-3" />
                   </span>
@@ -122,8 +122,8 @@ function SterndrivePage() {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 border border-white/10 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[13px] text-white/55">
+          <div className="mt-6 flex flex-col gap-3 border border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[13px] text-slate-600">
               Need help finding the right part? Have your model, serial number or original part
               number ready.
             </p>

@@ -20,9 +20,9 @@ import {
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <span className="flex items-center gap-3">
-      <span className="relative grid h-10 w-10 place-items-center border border-cyan/50 sm:h-11 sm:w-11">
-        <span className="absolute inset-[5px] border border-white/15" />
+    <span className="flex items-center gap-2.5 sm:gap-3">
+      <span className="relative grid h-10 w-10 place-items-center rounded-lg bg-cyan/10 sm:h-11 sm:w-11">
+        <span className="absolute inset-[5px] rounded border border-cyan/25" />
         <svg viewBox="0 0 32 32" className="h-6 w-6 text-cyan" aria-hidden="true">
           <circle
             cx="16"
@@ -38,8 +38,8 @@ export function Logo({ compact = false }: { compact?: boolean }) {
         </svg>
       </span>
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[15px] leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[19px]">
-          OUTBOARD <span className="text-signal">MOTORS</span>
+        <span className="font-display text-[13.5px] font-bold leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[18px]">
+          OUTBOARD <span className="text-cyan">MOTORS</span>
         </span>
         {!compact && (
           <span className="mt-1 font-mono text-[8.5px] uppercase tracking-[0.24em] text-muted-foreground">
@@ -141,11 +141,11 @@ export function SectionHead({
   return (
     <div className={`flex flex-col gap-6 md:flex-row md:items-end md:justify-between ${className}`}>
       <div className="max-w-2xl">
-        <div className="mb-4 flex items-center gap-3">
+        <div className="mb-3 flex items-center gap-3">
           <span className="h-px w-8 bg-cyan/60" />
           <TechLabel>{kicker}</TechLabel>
         </div>
-        <h2 className="font-display text-[clamp(1.9rem,3.6vw,3.1rem)] leading-[0.94]">{title}</h2>
+        <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.6rem)] leading-tight">{title}</h2>
         {copy && (
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">{copy}</p>
         )}
@@ -199,9 +199,9 @@ export function Pill({
   tone?: "cyan" | "signal" | "muted";
 }) {
   const tones = {
-    cyan: "border-cyan/40 text-cyan bg-cyan/5",
-    signal: "border-signal/50 text-signal bg-signal/5",
-    muted: "border-white/15 text-muted-foreground",
+    cyan: "border-cyan/30 text-cyan bg-cyan/5",
+    signal: "border-amber-300 text-amber-700 bg-amber-50",
+    muted: "border-slate-200 text-muted-foreground bg-slate-50",
   } as const;
   return (
     <span

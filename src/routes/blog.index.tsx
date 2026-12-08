@@ -39,7 +39,7 @@ function BlogIndexPage() {
           {blogPosts.map((post) => (
             <article
               key={post.slug}
-              className="group flex flex-col border border-white/10 bg-[#0c1218] transition hover:border-cyan/40"
+              className="group flex flex-col border border-slate-200 bg-white transition hover:border-cyan/40"
             >
               <Link
                 to="/blog/$slug"
@@ -52,22 +52,22 @@ function BlogIndexPage() {
                   loading="lazy"
                   className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105"
                 />
-                <span className="absolute left-3 top-3 border border-white/15 bg-background/80 px-2 py-1 font-mono text-[8.5px] uppercase tracking-[0.16em] text-white/60">
+                <span className="absolute left-3 top-3 border border-slate-300 bg-background/80 px-2 py-1 font-mono text-[8.5px] uppercase tracking-[0.16em] text-slate-600">
                   Field notes
                 </span>
               </Link>
               <div className="flex flex-1 flex-col p-4">
-                <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/30">
+                <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-400">
                   {post.date} · {post.author}
                 </p>
                 <Link
                   to="/blog/$slug"
                   params={{ slug: post.slug }}
-                  className="mt-2 font-display text-lg leading-tight text-white/90 hover:text-white"
+                  className="mt-2 font-display text-lg leading-tight text-slate-900 hover:text-cyan"
                 >
                   {post.title}
                 </Link>
-                <p className="mt-2 line-clamp-3 flex-1 text-[12.5px] leading-relaxed text-white/50">
+                <p className="mt-2 line-clamp-3 flex-1 text-[12.5px] leading-relaxed text-slate-500">
                   {post.excerpt}
                 </p>
                 <Link

@@ -91,7 +91,7 @@ function BrandPage() {
                 key={c.slug}
                 to="/parts/$category"
                 params={{ category: c.slug }}
-                className="group relative overflow-hidden border border-white/10 bg-[#0c1218] transition hover:border-cyan/40"
+                className="group relative overflow-hidden border border-slate-200 bg-white transition hover:border-cyan/40"
               >
                 <div className="aspect-[16/9] overflow-hidden">
                   <img
@@ -111,7 +111,7 @@ function BrandPage() {
                       {c.name}
                     </h3>
                   </div>
-                  <CategoryIcon name={c.icon} className="h-4 w-4 shrink-0 text-white/40" />
+                  <CategoryIcon name={c.icon} className="h-4 w-4 shrink-0 text-white/60" />
                 </div>
               </Link>
             );
@@ -119,7 +119,7 @@ function BrandPage() {
         </div>
       </section>
 
-      <section className="border-t border-white/10 bg-[#0c1218]">
+      <section className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-14 lg:px-8 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[1.4fr_0.6fr]">
             <div>
@@ -141,10 +141,10 @@ function BrandPage() {
                 </p>
               </Prose>
             </div>
-            <div className="border border-white/10 bg-[#0a0e12] p-6">
+            <div className="border border-slate-200 bg-white p-6">
               <span className="tech-label">Fitment support</span>
               <h3 className="mt-2 font-display text-xl leading-tight">Not sure of the year?</h3>
-              <p className="mt-3 text-[13px] leading-relaxed text-white/50">
+              <p className="mt-3 text-[13px] leading-relaxed text-slate-500">
                 Our year guide maps serial-number ranges to model years for every major
                 manufacturer.
               </p>

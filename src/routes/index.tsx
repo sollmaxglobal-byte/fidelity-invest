@@ -5,7 +5,6 @@ import { parts } from "@/data/parts";
 import { engines } from "@/data/engines";
 import { promos } from "@/data/site";
 import { PartCard, EngineCard } from "@/components/store/ProductCard";
-import { Magnetic } from "@/components/store/Brand";
 import { PhoneChannels } from "@/components/store/PhoneChannels";
 
 export const Route = createFileRoute("/")({
@@ -89,85 +88,75 @@ function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-white/10">
+    <section className="relative overflow-hidden bg-[#1d3557]">
       <div className="absolute inset-0">
         <img
           src="https://cdn11.bigcommerce.com/s-twxpu5v/product_images/uploaded_images/istockphoto-658325786-170667a.jpeg"
           alt=""
-          className="h-full w-full object-cover opacity-40"
+          className="h-full w-full object-cover opacity-25"
         />
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_20%_10%,rgba(10,14,18,0.35)_0%,rgba(10,14,18,0.92)_55%,#0A0E12_100%)]" />
-        <div className="blueprint-grid absolute inset-0 opacity-50" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1d3557] via-[#1d3557]/92 to-[#1d689e]/70" />
       </div>
 
-      <div className="relative mx-auto grid max-w-[1440px] gap-12 px-4 pb-16 pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:px-8 lg:pb-24 lg:pt-24">
+      <div className="relative mx-auto grid max-w-[1440px] gap-10 px-4 pb-14 pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:px-8 lg:pb-20 lg:pt-20">
         <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 border border-cyan/40 bg-cyan/5 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-cyan">
-              <span className="h-1 w-1 animate-pulse bg-cyan" /> OEM & aftermarket replacement parts
-            </span>
-            <span className="tech-coord">37°N / 86°W · SCOTTSVILLE, KY</span>
-          </div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" /> OEM &amp; aftermarket replacement
+            parts
+          </span>
 
-          <h1 className="mt-6 font-display text-[clamp(2.9rem,7vw,6.2rem)] leading-[0.88] tracking-[-0.03em]">
-            Shop marine
-            <br />
-            parts <span className="text-signal">&</span> motors
+          <h1 className="mt-5 font-display text-[clamp(2.2rem,5.4vw,4.4rem)] leading-[1.05] tracking-[-0.02em] text-white">
+            New &amp; used outboard motors, boats &amp; marine parts
           </h1>
 
-          <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-white/65">
-            The precision components that keep outboards running — powerheads, gearcases, cooling,
-            ignition and everything between. Family operated since 1970.
+          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/75">
+            Browse new, used, and reconditioned outboard motors, complete boats, and marine parts.
+            Need a specific model or a hard-to-find component? Send us the details and we&apos;ll
+            check availability.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Magnetic>
-              <Link to="/new-outboard-parts" className="btn-signal">
-                Shop outboard parts <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Magnetic>
-            <Link to="/used-outboard-engines" className="btn-ghost">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link to="/new-outboard-parts" className="btn-signal">
+              Shop outboard parts <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/used-outboard-engines"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/50 px-5 py-[0.8rem] text-[13.5px] font-semibold text-white transition hover:bg-white/10"
+            >
               Browse used engines
             </Link>
           </div>
 
-          <div className="mt-9 grid max-w-md grid-cols-3 gap-4 border-t border-white/10 pt-5">
+          <div className="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-white/20 pt-5">
             {[
               ["1970", "Family owned"],
               ["10k+", "Parts in catalog"],
               ["Worldwide", "Freight shipping"],
             ].map(([k, v]) => (
               <div key={v}>
-                <p className="font-display text-base text-white sm:text-xl">{k}</p>
-                <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
-                  {v}
-                </p>
+                <p className="text-lg font-bold text-white sm:text-xl">{k}</p>
+                <p className="mt-1 text-[10px] uppercase tracking-[0.1em] text-white/60">{v}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="panel corner-ticks relative p-5 backdrop-blur-md sm:p-6">
-          <div className="flex items-center justify-between">
-            <span className="tech-label">Mechanical search interface</span>
-            <span className="tech-coord">SYS.01</span>
-          </div>
-          <div className="hairline my-4" />
-          <p className="text-sm text-white/60">
+        <div className="rounded-xl border border-white/20 bg-white p-5 shadow-2xl shadow-slate-900/20 sm:p-6">
+          <p className="text-[15px] font-semibold text-slate-900">Find parts for your engine</p>
+          <p className="mt-1 text-[13px] text-slate-500">
             Select your engine to filter compatible components.
           </p>
 
           <div className="mt-5 space-y-3">
             <SelectField
-              label="01 / Year"
+              label="Year"
               value={year}
               onChange={setYear}
               options={years.map(String)}
               placeholder="Engine year"
             />
             <SelectField
-              label="02 / Brand"
+              label="Brand"
               value={brand}
               onChange={setBrand}
               options={[
@@ -182,7 +171,7 @@ function Hero() {
               placeholder="Manufacturer"
             />
             <SelectField
-              label="03 / Horsepower"
+              label="Horsepower"
               value={hp}
               onChange={setHp}
               options={hpOptions.map((h) => `${h} HP`)}
@@ -194,9 +183,9 @@ function Hero() {
             Find my parts <ArrowRight className="h-4 w-4" />
           </button>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-            <PhoneChannels textClassName="text-[10px] uppercase tracking-[0.14em]" />
-            <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
+            <PhoneChannels textClassName="text-[11px]" />
+            <span className="flex items-center gap-1.5 text-[11px] text-slate-500">
               <MapPin className="h-3 w-3" /> AU &amp; US warehouses
             </span>
           </div>
@@ -221,7 +210,7 @@ function SelectField({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.2em] text-white/40">
+      <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500">
         {label}
       </span>
       <span className="relative block">
@@ -233,7 +222,7 @@ function SelectField({
             </option>
           ))}
         </select>
-        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
+        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
       </span>
     </label>
   );
@@ -249,15 +238,15 @@ function TickerStrip() {
     "10,000+ SKUs",
   ];
   return (
-    <div className="overflow-hidden border-b border-white/10 bg-[#080c10]">
+    <div className="overflow-hidden border-b border-slate-200 bg-white">
       <div className="marquee-track flex w-max items-center gap-10 py-3">
         {[...items, ...items, ...items, ...items].map((item, i) => (
           <span
             key={i}
-            className="flex items-center gap-10 font-mono text-[10px] uppercase tracking-[0.22em] text-white/35"
+            className="flex items-center gap-10 text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500"
           >
             {item}
-            <span className="h-1 w-1 bg-signal/70" />
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           </span>
         ))}
       </div>
@@ -310,54 +299,47 @@ function CategoryGrid() {
   ];
 
   return (
-    <section className="mx-auto max-w-[1440px] px-4 py-16 lg:px-8 lg:py-24">
+    <section className="mx-auto max-w-[1440px] px-4 py-14 lg:px-8 lg:py-20">
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="mb-3 flex items-center gap-3">
             <span className="h-px w-8 bg-cyan/60" />
-            <span className="tech-label">Catalog index · 01</span>
+            <span className="tech-label">Shop by department</span>
           </div>
-          <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-[0.92]">
-            Shop marine parts & motors
+          <h2 className="font-display text-[clamp(1.8rem,3.4vw,2.7rem)] leading-tight">
+            Shop marine parts &amp; motors
           </h2>
         </div>
-        <p className="max-w-sm text-[13px] leading-relaxed text-white/50">
+        <p className="max-w-sm text-[13.5px] leading-relaxed text-slate-500">
           Four entry points into the warehouse: new components, inspected used engines, sterndrive
           parts and new Suzuki power.
         </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((card) => (
           <Link
             key={card.name}
             to={card.href}
-            className={`exploded group relative overflow-hidden border border-white/10 bg-[#0c1218] ${card.span}`}
+            className={`group overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/5 ${card.span}`}
           >
-            <div className="relative aspect-[16/11] overflow-hidden">
+            <div className="relative aspect-[16/11] overflow-hidden bg-slate-100">
               <img
                 src={card.image}
                 alt={card.name}
-                className="drift-a h-full w-full object-cover opacity-80 transition duration-700 group-hover:opacity-100"
+                className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
               />
-              <img
-                src={card.image}
-                alt=""
-                aria-hidden="true"
-                className="drift-b pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 mix-blend-screen transition group-hover:opacity-30"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080d12] via-[#080d12]/25 to-transparent" />
             </div>
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+            <div className="flex items-center justify-between gap-3 bg-[#1d689e] p-4">
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan/80">
+                <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-white/70">
                   {card.note}
                 </p>
-                <h3 className="mt-1 font-display text-lg leading-tight text-white sm:text-xl">
+                <h3 className="mt-1 text-[16px] font-semibold leading-tight text-white">
                   {card.name}
                 </h3>
               </div>
-              <span className="grid h-9 w-9 shrink-0 place-items-center border border-white/25 text-white/70 transition group-hover:border-signal group-hover:bg-signal group-hover:text-white">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15 text-white transition group-hover:bg-primary group-hover:text-primary-foreground">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </div>
@@ -370,44 +352,36 @@ function CategoryGrid() {
 
 function StorySection() {
   return (
-    <section className="border-y border-white/10 bg-[#0c1218]">
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-16 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:px-8 lg:py-24">
+    <section className="border-y border-slate-200 bg-slate-50">
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:px-8 lg:py-20">
         <div className="relative">
-          <div className="relative overflow-hidden border border-white/10">
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
             <img
               src="https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/marine-outboard-component-trio.png?t=1794590188"
               alt="Outboard lower unit, propeller and power trim components"
               className="aspect-[4/3] w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-tr from-background/60 via-transparent to-transparent" />
-            <span className="absolute left-4 top-4 border border-cyan/40 bg-background/70 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-cyan">
-              Fig. 01 · Lower unit assembly
-            </span>
           </div>
-          <div className="absolute -bottom-5 -right-3 hidden border border-white/10 bg-[#0a0e12] px-5 py-4 sm:block">
-            <p className="font-display text-3xl text-signal">54</p>
-            <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
-              Years in service
-            </p>
+          <div className="absolute -bottom-5 right-4 hidden rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-lg shadow-slate-900/5 sm:block">
+            <p className="text-3xl font-bold text-cyan">54</p>
+            <p className="text-[10px] uppercase tracking-[0.1em] text-slate-500">Years in service</p>
           </div>
         </div>
 
         <div>
           <div className="mb-3 flex items-center gap-3">
-            <span className="h-px w-8 bg-signal" />
-            <span className="tech-label">The warehouse · 02</span>
+            <span className="h-px w-8 bg-cyan/60" />
+            <span className="tech-label">The warehouse</span>
           </div>
-          <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[0.94]">
-            Outboard motor parts
-            <br />
-            <span className="text-cyan">& marine engines</span>
+          <h2 className="font-display text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight">
+            Outboard motor parts &amp; marine engines
           </h2>
-          <p className="mt-5 text-[15px] leading-relaxed text-white/60">
+          <p className="mt-5 text-[15px] leading-relaxed text-slate-600">
             Marine Parts Warehouse has served boat owners and marine repair shops since 1970. Our
             family-operated business offers new, used and remanufactured outboard motor parts —
             including powerheads, lower units and engine repair components.
           </p>
-          <p className="mt-4 text-[15px] leading-relaxed text-white/60">
+          <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
             We also offer used outboard motors, new Suzuki outboards and sterndrive parts to help
             keep you on the water.
           </p>
@@ -435,26 +409,26 @@ function TopSellers() {
   const list = chosen.length === 4 ? chosen : parts.slice(0, 4);
 
   return (
-    <section className="mx-auto max-w-[1440px] px-4 py-16 lg:px-8 lg:py-24">
+    <section className="mx-auto max-w-[1440px] px-4 py-14 lg:px-8 lg:py-20">
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="mb-3 flex items-center gap-3">
             <span className="h-px w-8 bg-cyan/60" />
-            <span className="tech-label">Top sellers · 03</span>
+            <span className="tech-label">Top sellers</span>
           </div>
-          <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[0.94]">
+          <h2 className="font-display text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight">
             High-demand components
           </h2>
         </div>
         <Link
           to="/new-outboard-parts"
-          className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan"
+          className="group inline-flex items-center gap-2 text-[13px] font-semibold text-cyan"
         >
           Shop all parts <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {list.map((part) => (
           <PartCard key={part!.id} part={part!} />
         ))}
@@ -465,43 +439,44 @@ function TopSellers() {
 
 function PromoGrid() {
   return (
-    <section className="border-t border-white/10 bg-[#080c10]">
-      <div className="mx-auto max-w-[1440px] px-4 py-16 lg:px-8 lg:py-24">
+    <section className="border-t border-slate-200 bg-slate-50">
+      <div className="mx-auto max-w-[1440px] px-4 py-14 lg:px-8 lg:py-20">
         <div className="mb-8">
           <div className="mb-3 flex items-center gap-3">
-            <span className="h-px w-8 bg-signal" />
-            <span className="tech-label">Partner signals · 04</span>
+            <span className="h-px w-8 bg-cyan/60" />
+            <span className="tech-label">Beyond the parts bin</span>
           </div>
-          <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[0.94]">
-            Beyond the parts bin
+          <h2 className="font-display text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight">
+            More from the warehouse
           </h2>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {promos.map((promo, i) => (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {promos.map((promo) => (
             <a
               key={promo.title}
               href={promo.href}
-              className={`group relative flex min-h-[230px] flex-col justify-end overflow-hidden border border-white/10 bg-[#0c1218] p-4 ${i === 0 ? "lg:row-span-2 lg:min-h-[476px]" : ""}`}
+              className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/5"
             >
-              <img
-                src={promo.image}
-                alt=""
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover opacity-25 transition duration-700 group-hover:scale-105 group-hover:opacity-40"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080d12] via-[#080d12]/70 to-transparent" />
-              <div className="relative">
-                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan/80">
+              <div className="aspect-[16/10] overflow-hidden bg-slate-100">
+                <img
+                  src={promo.image}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-4">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-cyan">
                   {promo.tag}
                 </p>
-                <h3 className="mt-2 font-display text-lg leading-tight text-white">
+                <h3 className="mt-1.5 text-[15px] font-semibold leading-snug text-slate-900">
                   {promo.title}
                 </h3>
-                <p className="mt-2 line-clamp-3 text-[12px] leading-relaxed text-white/50">
+                <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-slate-500">
                   {promo.copy}
                 </p>
-                <span className="mt-3 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-signal">
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-[12px] font-semibold text-cyan">
                   {promo.cta}{" "}
                   <ArrowRight className="h-3 w-3 transition group-hover:translate-x-1" />
                 </span>
@@ -516,25 +491,25 @@ function PromoGrid() {
 
 function UsedEngineStrip() {
   return (
-    <section className="mx-auto max-w-[1440px] px-4 py-16 lg:px-8 lg:py-24">
+    <section className="mx-auto max-w-[1440px] px-4 py-14 lg:px-8 lg:py-20">
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="mb-3 flex items-center gap-3">
             <span className="h-px w-8 bg-cyan/60" />
-            <span className="tech-label">Used inventory · 05</span>
+            <span className="tech-label">Used inventory</span>
           </div>
-          <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[0.94]">
-            Inspected & pre-owned outboards
+          <h2 className="font-display text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight">
+            Inspected &amp; pre-owned outboards
           </h2>
         </div>
         <Link
           to="/used-outboard-engines"
-          className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan"
+          className="group inline-flex items-center gap-2 text-[13px] font-semibold text-cyan"
         >
           All 18 engines <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
         </Link>
       </div>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {engines.slice(0, 4).map((engine) => (
           <EngineCard key={engine.id} engine={engine} />
         ))}

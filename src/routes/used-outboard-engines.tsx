@@ -65,20 +65,20 @@ function UsedEnginesPage() {
           <Link to="/used-outboard-parts-request" className="btn-signal">
             Request a used part
           </Link>
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
             {engines.length} engines in stock · sold as-is
           </span>
         </div>
       </PageHero>
 
       <section className="mx-auto max-w-[1440px] px-4 py-10 lg:px-8 lg:py-14">
-        <div className="mb-6 flex flex-col gap-3 border-b border-white/10 pb-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mb-6 flex flex-col gap-3 border-b border-slate-200 pb-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             <label className="relative">
               <select
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
-                className="border border-white/15 bg-transparent py-2 pl-3 pr-8 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 focus:border-cyan focus:outline-none"
+                className="border border-slate-300 bg-transparent py-2 pl-3 pr-8 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-700 focus:border-cyan focus:outline-none"
                 aria-label="Filter by brand"
               >
                 <option value="all">All brands</option>
@@ -88,13 +88,13 @@ function UsedEnginesPage() {
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/40" />
+              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
             </label>
             <label className="relative">
               <select
                 value={band}
                 onChange={(e) => setBand(e.target.value)}
-                className="border border-white/15 bg-transparent py-2 pl-3 pr-8 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 focus:border-cyan focus:outline-none"
+                className="border border-slate-300 bg-transparent py-2 pl-3 pr-8 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-700 focus:border-cyan focus:outline-none"
                 aria-label="Filter by horsepower"
               >
                 {hpBands.map((b) => (
@@ -103,21 +103,21 @@ function UsedEnginesPage() {
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/40" />
+              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
             </label>
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
               {list.length} of {engines.length} items
             </span>
-            <label className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">
+            <label className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
               Sort
               <span className="relative">
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value)}
-                  className="border border-white/15 bg-transparent py-1.5 pl-2 pr-7 text-[10px] uppercase tracking-[0.12em] text-white/75 focus:border-cyan focus:outline-none"
+                  className="border border-slate-300 bg-transparent py-1.5 pl-2 pr-7 text-[10px] uppercase tracking-[0.12em] text-slate-700 focus:border-cyan focus:outline-none"
                 >
                   <option value="featured">Featured</option>
                   <option value="price-asc">Price: low to high</option>
@@ -125,7 +125,7 @@ function UsedEnginesPage() {
                   <option value="hp-desc">Horsepower</option>
                   <option value="year-desc">Newest year</option>
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-white/40" />
+                <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-slate-500" />
               </span>
             </label>
           </div>
@@ -137,25 +137,25 @@ function UsedEnginesPage() {
           ))}
         </div>
 
-        <div className="mt-12 grid gap-4 border border-white/10 bg-[#0c1218] p-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-4 border border-slate-200 bg-white p-6 md:grid-cols-3">
           <div>
             <Truck className="h-5 w-5 text-cyan" />
             <h3 className="mt-3 font-display text-base">Freight</h3>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">
+            <p className="mt-2 text-[12.5px] leading-relaxed text-slate-500">
               Shipping is available from Scottsville, Kentucky. Contact our team for a freight quote
               to your ZIP code.
             </p>
           </div>
           <div>
             <h3 className="font-display text-base">Sold as-is</h3>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">
+            <p className="mt-2 text-[12.5px] leading-relaxed text-slate-500">
               Used outboard motors are sold as-is with no returns under our used-engine policy.
               Review photos, compression readings and running videos before purchase.
             </p>
           </div>
           <div>
             <h3 className="font-display text-base">Trade-ins accepted</h3>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">
+            <p className="mt-2 text-[12.5px] leading-relaxed text-slate-500">
               We accept trade-ins. Contact our team for an evaluation and shipping instructions.
             </p>
             <Link
