@@ -1,4 +1,5 @@
 import type { CartLine } from "@/lib/store";
+import type { PaymentMethodId } from "@/data/paymentMethods";
 
 export type OrderCustomer = {
   name: string;
@@ -15,7 +16,7 @@ export type OrderDelivery = {
   postal: string;
 };
 
-export type OrderPaymentMethod = "card" | "whatsapp" | "email";
+export type OrderPaymentMethod = PaymentMethodId;
 
 export type OrderMessageInput = {
   orderNumber: string;

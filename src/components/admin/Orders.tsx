@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { dbUntyped } from "@/integrations/supabase/untyped";
 import { TechLabel } from "@/components/store/Brand";
 import { warehouses, whatsappHref } from "@/data/site";
+import { paymentMethodLabel } from "@/data/paymentMethods";
 
 type OrderStatus = "pending" | "confirmed" | "processing" | "shipped" | "completed" | "cancelled";
 
@@ -172,11 +173,7 @@ export function Orders() {
                     </span>
                     {order.payment_method && (
                       <span className="border border-cyan/30 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-cyan/80">
-                        {order.payment_method === "whatsapp"
-                          ? "WhatsApp order"
-                          : order.payment_method === "email"
-                            ? "Email order"
-                            : "Card"}
+                        {paymentMethodLabel(order.payment_method)}
                       </span>
                     )}
                     <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
