@@ -10,8 +10,8 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
   const { format: money } = useCurrency();
 
   return (
-    <article className="group relative flex flex-col border border-white/10 bg-[#0c1218] transition duration-300 hover:border-cyan/35">
-      <div className="relative overflow-hidden bg-[#080d12]">
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-0.5 hover:border-cyan/40 hover:shadow-lg hover:shadow-slate-900/5">
+      <div className="relative overflow-hidden bg-slate-50">
         <Link
           to="/product/$slug"
           params={{ slug: part.id }}
@@ -23,28 +23,27 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
               src={part.image}
               alt={part.name}
               loading="lazy"
-              className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
+              className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
             />
           </div>
         </Link>
-        <div className="pointer-events-none absolute left-0 top-0 flex flex-col gap-1 p-2">
+        <div className="pointer-events-none absolute left-2 top-2 flex flex-col gap-1">
           {part.oem && (
-            <span className="bg-cyan px-1.5 py-0.5 font-mono text-[8.5px] font-bold uppercase tracking-[0.14em] text-[#061016]">
+            <span className="rounded bg-cyan px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-white">
               OEM
             </span>
           )}
           {part.stock <= 3 && (
-            <span className="bg-signal px-1.5 py-0.5 font-mono text-[8.5px] font-bold uppercase tracking-[0.14em] text-white">
+            <span className="rounded bg-signal px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-white">
               Low stock
             </span>
           )}
         </div>
-        <span className="pointer-events-none absolute inset-0 border border-cyan/0 transition group-hover:border-cyan/20" />
         <button
           type="button"
           onClick={() => addPart(part)}
           aria-label={`Add ${part.name} to cart`}
-          className="absolute bottom-2 right-2 grid h-9 w-9 translate-y-2 place-items-center border border-white/25 bg-background/85 text-white opacity-0 transition duration-300 hover:border-signal hover:bg-signal group-hover:translate-y-0 group-hover:opacity-100"
+          className="absolute bottom-2 right-2 grid h-9 w-9 translate-y-2 place-items-center rounded-full bg-primary text-primary-foreground opacity-0 shadow-md transition duration-300 hover:bg-primary/90 group-hover:translate-y-0 group-hover:opacity-100"
         >
           <Plus className="h-4 w-4" />
         </button>
@@ -52,23 +51,23 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
 
       <div className="flex flex-1 flex-col p-3.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="truncate font-mono text-[9px] uppercase tracking-[0.18em] text-gold/80">
+          <span className="truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-cyan">
             {part.brand}
           </span>
-          <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
+          <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-slate-400">
             {part.sku}
           </span>
         </div>
         <Link
           to="/product/$slug"
           params={{ slug: part.id }}
-          className="mt-2 line-clamp-2 min-h-[2.6em] text-[13px] leading-snug text-white/85 transition group-hover:text-white"
+          className="mt-1.5 line-clamp-2 min-h-[2.6em] text-[13px] leading-snug text-slate-700 transition group-hover:text-cyan"
         >
           {part.name}
         </Link>
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
-          <span className="font-mono text-[15px] font-semibold text-cyan">{money(part.price)}</span>
-          <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
+          <span className="text-[16px] font-bold text-slate-900">{money(part.price)}</span>
+          <span className="text-[10px] uppercase tracking-[0.06em] text-slate-400">
             {part.stock} in stock
           </span>
         </div>
@@ -80,11 +79,11 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
 export function EngineCard({ engine }: { engine: Engine }) {
   const { format: money } = useCurrency();
   return (
-    <article className="group flex flex-col border border-white/10 bg-[#0c1218] transition hover:border-cyan/35">
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-cyan/40 hover:shadow-lg hover:shadow-slate-900/5">
       <Link
         to="/product/$slug"
         params={{ slug: `engine-${engine.slug}` }}
-        className="relative block overflow-hidden bg-[#080d12]"
+        className="relative block overflow-hidden bg-slate-50"
       >
         <div className="aspect-[4/5]">
           <img
@@ -94,31 +93,29 @@ export function EngineCard({ engine }: { engine: Engine }) {
             className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
           />
         </div>
-        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/90 to-transparent px-3 pb-2.5 pt-10">
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan">
+        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-slate-900/80 to-transparent px-3 pb-2.5 pt-10">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-white">
             {engine.year} · {engine.hp} HP
           </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+          <span className="text-[10px] uppercase tracking-[0.06em] text-white/75">
             {engine.shaft}
           </span>
         </div>
       </Link>
       <div className="flex flex-1 flex-col p-3.5">
-        <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-gold/80">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-cyan">
           {engine.brand}
         </span>
         <Link
           to="/product/$slug"
           params={{ slug: `engine-${engine.slug}` }}
-          className="mt-2 line-clamp-2 min-h-[2.6em] text-[13px] leading-snug text-white/85 transition group-hover:text-white"
+          className="mt-1.5 line-clamp-2 min-h-[2.6em] text-[13px] leading-snug text-slate-700 transition group-hover:text-cyan"
         >
           {engine.title}
         </Link>
         <div className="mt-auto flex items-center justify-between pt-3">
-          <span className="font-mono text-[15px] font-semibold text-cyan">
-            {money(engine.price)}
-          </span>
-          <span className="flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/45">
+          <span className="text-[16px] font-bold text-slate-900">{money(engine.price)}</span>
+          <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-cyan">
             Inspect <ArrowRight className="h-3 w-3" />
           </span>
         </div>
@@ -131,33 +128,35 @@ export function PartRow({ part }: { part: Part }) {
   const { addPart } = useCart();
   const { format: money } = useCurrency();
   return (
-    <div className="group flex items-center gap-4 border-b border-white/8 py-3">
+    <div className="group flex items-center gap-4 border-b border-slate-200 py-3">
       <Link to="/product/$slug" params={{ slug: part.id }} className="shrink-0">
         <img
           src={part.image}
           alt=""
           loading="lazy"
-          className="h-14 w-14 border border-white/10 object-cover"
+          className="h-14 w-14 rounded-lg border border-slate-200 object-cover"
         />
       </Link>
       <div className="min-w-0 flex-1">
         <Link
           to="/product/$slug"
           params={{ slug: part.id }}
-          className="line-clamp-1 text-[13px] text-white/85 hover:text-white"
+          className="line-clamp-1 text-[13px] text-slate-700 hover:text-cyan"
         >
           {part.name}
         </Link>
-        <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/35">
+        <p className="text-[10px] uppercase tracking-[0.06em] text-slate-400">
           {part.brand} · {part.sku}
         </p>
       </div>
-      <span className="hidden font-mono text-[12px] text-cyan sm:block">{money(part.price)}</span>
+      <span className="hidden text-[13px] font-semibold text-slate-900 sm:block">
+        {money(part.price)}
+      </span>
       <button
         type="button"
         onClick={() => addPart(part)}
         aria-label={`Add ${part.name} to cart`}
-        className="grid h-8 w-8 place-items-center border border-white/15 text-white/60 transition hover:border-signal hover:bg-signal hover:text-white"
+        className="grid h-8 w-8 place-items-center rounded-full border border-slate-200 text-slate-500 transition hover:border-primary hover:bg-primary hover:text-primary-foreground"
       >
         <Plus className="h-3.5 w-3.5" />
       </button>

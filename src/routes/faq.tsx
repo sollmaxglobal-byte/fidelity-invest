@@ -33,9 +33,9 @@ function FaqPage() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
         <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
-          <div className="border border-white/10 bg-[#0c1218]">
+          <div className="border border-slate-200 bg-white">
             {faqs.map((faq, i) => (
-              <div key={faq.q} className="border-b border-white/8 last:border-0">
+              <div key={faq.q} className="border-b border-slate-200 last:border-0">
                 <button
                   type="button"
                   onClick={() => setOpen(open === i ? null : i)}
@@ -46,14 +46,14 @@ function FaqPage() {
                     <span className="font-mono text-[10px] text-cyan/70">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-[14px] text-white/85">{faq.q}</span>
+                    <span className="text-[14px] text-slate-800">{faq.q}</span>
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-white/35 transition ${open === i ? "rotate-180 text-cyan" : ""}`}
+                    className={`h-4 w-4 shrink-0 text-slate-500 transition ${open === i ? "rotate-180 text-cyan" : ""}`}
                   />
                 </button>
                 {open === i && (
-                  <p className="px-5 pb-5 pl-[3.1rem] text-[13.5px] leading-relaxed text-white/55">
+                  <p className="px-5 pb-5 pl-[3.1rem] text-[13.5px] leading-relaxed text-slate-600">
                     {faq.a}
                   </p>
                 )}
@@ -62,34 +62,34 @@ function FaqPage() {
           </div>
 
           <aside className="space-y-4">
-            <div className="border border-white/10 bg-[#0c1218] p-5">
+            <div className="border border-slate-200 bg-white p-5">
               <span className="tech-label">Still need help?</span>
               <div className="mt-3 space-y-3 text-[13px]">
                 <PhoneChannels textClassName="text-[13px]" />
                 <a
                   href={`mailto:${storeInfo.email}`}
-                  className="flex items-center gap-2 break-all text-white/60 hover:text-cyan"
+                  className="flex items-center gap-2 break-all text-slate-600 hover:text-cyan"
                 >
                   <Mail className="h-4 w-4 shrink-0" /> {storeInfo.email}
                 </a>
                 {warehouses.map((warehouse) => (
-                  <p key={warehouse.id} className="flex items-start gap-2 text-white/60">
+                  <p key={warehouse.id} className="flex items-start gap-2 text-slate-600">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan/70" />
                     <span>
-                      <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">
+                      <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500">
                         {warehouse.country}
                       </span>
                       {warehouse.address}
                     </span>
                   </p>
                 ))}
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/30">
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-slate-400">
                   {storeInfo.hours}
                 </p>
               </div>
             </div>
 
-            <div className="border border-white/10 bg-[#0c1218] p-5">
+            <div className="border border-slate-200 bg-white p-5">
               <span className="tech-label">Quick links</span>
               <div className="mt-3 space-y-2">
                 {[
@@ -102,7 +102,7 @@ function FaqPage() {
                   <Link
                     key={href}
                     to={href}
-                    className="block text-[13px] text-white/55 hover:text-cyan"
+                    className="block text-[13px] text-slate-600 hover:text-cyan"
                   >
                     {label} →
                   </Link>

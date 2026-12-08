@@ -64,7 +64,7 @@ function AboutPage() {
             <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)]">
               Precision parts, human support
             </h2>
-            <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-white/60">
+            <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-slate-600">
               <p>
                 Marine Parts Warehouse has served boat owners and marine repair shops since 1970.
                 Our family-operated business offers new, used and remanufactured outboard motor
@@ -89,7 +89,7 @@ function AboutPage() {
                   </span>
                   <div>
                     <h3 className="font-display text-base">{title}</h3>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-white/50">{copy}</p>
+                    <p className="mt-1 text-[12.5px] leading-relaxed text-slate-500">{copy}</p>
                   </div>
                 </div>
               ))}
@@ -100,14 +100,14 @@ function AboutPage() {
             <img
               src="https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/marine-outboard-component-trio.png?t=1794590188"
               alt="Outboard components"
-              className="w-full border border-white/10 object-cover"
+              className="w-full border border-slate-200 object-cover"
             />
-            <div className="border border-white/10 bg-[#0c1218] p-5">
+            <div className="border border-slate-200 bg-white p-5">
               <span className="tech-label">Visit our warehouses</span>
-              <div className="mt-3 space-y-3 text-[13px] text-white/60">
+              <div className="mt-3 space-y-3 text-[13px] text-slate-600">
                 {warehouses.map((warehouse) => (
                   <div key={warehouse.id}>
-                    <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">
+                    <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500">
                       {warehouse.country}
                     </span>
                     <p className="mt-1 flex items-start gap-2">
@@ -135,7 +135,7 @@ function AboutPage() {
                 >
                   <Mail className="h-4 w-4 shrink-0" /> {storeInfo.email}
                 </a>
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/30">
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-slate-400">
                   {storeInfo.hours}
                 </p>
               </div>

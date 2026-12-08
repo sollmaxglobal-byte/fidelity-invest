@@ -3,14 +3,16 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
   ChevronDown,
+  Mail,
   Menu,
   MessageCircle,
   Phone,
   Search,
   ShoppingCart,
+  Truck,
   X,
 } from "lucide-react";
-import { categories, outboardBrands, warehouses } from "@/data/site";
+import { categories, outboardBrands, storeInfo, warehouses } from "@/data/site";
 import { parts } from "@/data/parts";
 import { engines } from "@/data/engines";
 import { useCart } from "@/lib/store";
@@ -30,15 +32,14 @@ const nav = [
 
 export function HolidayNotice() {
   return (
-    <div className="relative z-40 border-b border-gold/60 bg-[#6d1a20]">
-      <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-center gap-1 px-4 py-2.5 text-center sm:flex-row sm:gap-3">
-        <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.24em] text-[#FFE0A0]">
+    <div className="relative z-40 border-b border-amber-200 bg-amber-50">
+      <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-center gap-0.5 px-4 py-2 text-center sm:flex-row sm:gap-2">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-amber-800">
           Holiday Shipping Notice
         </span>
-        <span className="hidden h-3 w-px bg-gold/50 sm:block" />
-        <span className="text-[12px] leading-snug text-white/90">
+        <span className="hidden h-3 w-px bg-amber-300 sm:block" />
+        <span className="text-[12px] leading-snug text-amber-900/80">
           Estimated delivery dates may shift due to increased carrier volume and holiday delays.
-          Thank you for your understanding.
         </span>
       </div>
     </div>
@@ -81,96 +82,107 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50">
       <HolidayNotice />
-      <div className="border-b border-white/10 bg-[#080c10]/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-[74px] max-w-[1440px] items-center gap-4 px-4 lg:px-8">
+
+      <div className="border-b border-slate-200 bg-[#1d3557] text-white/80">
+        <div className="mx-auto flex h-9 max-w-[1440px] items-center gap-4 px-4 text-[11px] lg:px-8">
+          <span className="flex items-center gap-1.5">
+            <Truck className="h-3.5 w-3.5 text-white/60" />
+            <span className="hidden sm:inline">Worldwide shipping · USA &amp; Australia warehouses</span>
+            <span className="sm:hidden">Worldwide shipping</span>
+          </span>
+          <div className="ml-auto flex items-center gap-3">
+            {warehouses.map((warehouse) => (
+              <a
+                key={warehouse.id}
+                href={warehouse.phoneHref}
+                className="hidden items-center gap-1.5 transition hover:text-white md:flex"
+              >
+                <Phone className="h-3 w-3" /> {warehouse.phone}
+              </a>
+            ))}
+            <a
+              href={`mailto:${storeInfo.email}`}
+              className="hidden items-center gap-1.5 transition hover:text-white sm:flex"
+            >
+              <Mail className="h-3 w-3" /> Email
+            </a>
+            <CurrencySwitch />
+          </div>
+        </div>
+      </div>
+
+      <div className="border-b border-slate-200 bg-white">
+        <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-2 px-3 sm:px-4 lg:gap-6 lg:px-8">
           <Link to="/" className="shrink-0" aria-label="Outboard Motors & Boat Parts home">
             <Logo />
           </Link>
 
-          <nav className="ml-5 hidden items-center gap-4 xl:flex" aria-label="Primary">
-            {nav.map((item) =>
-              item.mega ? (
-                <div key={item.label} onMouseEnter={openMega} onMouseLeave={closeMegaSoon}>
-                  <button
-                    type="button"
-                    aria-expanded={mega}
-                    onClick={() => setMega((v) => !v)}
-                    className="flex items-center gap-1.5 py-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/80 transition hover:text-cyan"
-                  >
-                    {item.label}
-                    <ChevronDown
-                      className={`h-3.5 w-3.5 transition ${mega ? "rotate-180 text-cyan" : ""}`}
-                    />
-                  </button>
-                </div>
-              ) : (
-                <Link
-                  key={item.label}
-                  to={item.href}
-                  className="py-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/80 transition hover:text-cyan"
-                  activeProps={{ className: "text-cyan" }}
-                >
-                  {item.label}
-                </Link>
-              ),
-            )}
-          </nav>
+          <PartQuickEntry className="ml-2 hidden flex-1 md:flex" />
 
-          <div className="ml-auto flex items-center gap-2 sm:gap-3">
-            <PartQuickEntry className="hidden xl:flex" />
-            <CurrencySwitch />
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden h-10 w-10 place-items-center border border-white/15 text-white/75 transition hover:border-cyan/50 hover:text-cyan sm:grid"
+              className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-cyan/50 hover:text-cyan sm:h-10 sm:w-10 md:hidden"
               aria-label="Search catalog"
             >
               <Search className="h-4 w-4" />
             </button>
-            <div className="hidden flex-col justify-center gap-1 border border-white/15 px-3 py-1.5 2xl:flex">
-              {warehouses.map((warehouse) => (
-                <div key={warehouse.id} className="flex items-center gap-2">
-                  <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-white/35">
-                    {warehouse.code}
-                  </span>
-                  <a
-                    href={warehouse.phoneHref}
-                    className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.08em] text-white/70 transition hover:text-cyan"
-                  >
-                    <Phone className="h-3 w-3" /> {warehouse.phone}
-                  </a>
-                  <a
-                    href={warehouse.whatsappHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`WhatsApp ${warehouse.country} at ${warehouse.whatsapp}`}
-                    className="text-cyan/70 transition hover:text-cyan"
-                  >
-                    <MessageCircle className="h-3 w-3" />
-                  </a>
-                </div>
-              ))}
-            </div>
             <button
               type="button"
               onClick={openCart}
-              className="relative flex h-10 items-center gap-2 border border-signal/60 bg-signal/10 px-3 text-signal transition hover:bg-signal hover:text-white"
+              className="relative flex h-9 items-center gap-1.5 rounded-lg bg-primary px-2.5 font-semibold text-primary-foreground transition hover:bg-primary/90 sm:h-10 sm:px-3"
               aria-label={`Open cart, ${count} items`}
             >
               <ShoppingCart key={pulseKey} className={`h-4 w-4 ${pulse > 0 ? "cart-pulse" : ""}`} />
-              <span className="font-mono text-[11px] font-bold">
-                {String(count).padStart(2, "0")}
-              </span>
+              <span className="text-[12px] font-bold">{String(count).padStart(2, "0")}</span>
             </button>
             <button
               type="button"
               onClick={() => setMobile(true)}
-              className="grid h-10 w-10 place-items-center border border-white/15 text-white xl:hidden"
+              className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-700 sm:h-10 sm:w-10 lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
             </button>
           </div>
+        </div>
+      </div>
+
+      <div className="relative hidden bg-[#16324f] lg:block">
+        <div className="mx-auto flex max-w-[1440px] items-center gap-1 px-4 lg:px-8">
+          {nav.map((item) =>
+            item.mega ? (
+              <div key={item.label} onMouseEnter={openMega} onMouseLeave={closeMegaSoon}>
+                <button
+                  type="button"
+                  aria-expanded={mega}
+                  onClick={() => setMega((v) => !v)}
+                  className="flex items-center gap-1.5 px-3 py-3 text-[12.5px] font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
+                >
+                  {item.label}
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition ${mega ? "rotate-180" : ""}`}
+                  />
+                </button>
+              </div>
+            ) : (
+              <Link
+                key={item.label}
+                to={item.href}
+                className="px-3 py-3 text-[12.5px] font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
+                activeProps={{ className: "bg-white/10 text-white" }}
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
+          <Link
+            to="/product-request"
+            className="ml-auto flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-[12px] font-semibold text-primary-foreground"
+          >
+            Request a Quote <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
 
         <MegaMenu
@@ -190,22 +202,22 @@ export function SiteHeader() {
 function CurrencySwitch() {
   const { currency, setCurrency } = useCurrency();
   return (
-    <label className="relative hidden h-10 items-center border border-white/15 px-2.5 sm:flex">
+    <label className="relative flex h-7 items-center rounded border border-white/25 px-2">
       <span className="sr-only">Currency</span>
       <select
         value={currency}
         onChange={(e) => setCurrency(e.target.value as Currency)}
         aria-label="Display currency"
-        className="appearance-none bg-transparent pr-4 font-mono text-[10px] uppercase tracking-[0.16em] text-white/70 focus:outline-none"
+        className="appearance-none bg-transparent pr-4 text-[10px] font-semibold uppercase tracking-[0.06em] text-white/85 focus:outline-none"
       >
-        <option value="USD" className="bg-[#0a0e12]">
+        <option value="USD" className="bg-white text-slate-900">
           USD $
         </option>
-        <option value="AUD" className="bg-[#0a0e12]">
+        <option value="AUD" className="bg-white text-slate-900">
           AUD A$
         </option>
       </select>
-      <ChevronDown className="pointer-events-none absolute right-2 h-3 w-3 text-white/40" />
+      <ChevronDown className="pointer-events-none absolute right-2 h-3 w-3 text-white/60" />
     </label>
   );
 }
@@ -216,7 +228,7 @@ function PartQuickEntry({ className = "" }: { className?: string }) {
 
   return (
     <form
-      className={`items-center border border-white/15 ${className}`}
+      className={`h-10 items-center overflow-hidden rounded-lg border border-slate-200 bg-white ${className}`}
       onSubmit={(e) => {
         e.preventDefault();
         const q = value.trim();
@@ -225,22 +237,19 @@ function PartQuickEntry({ className = "" }: { className?: string }) {
         setValue("");
       }}
     >
-      <span className="hidden border-r border-white/10 px-2.5 py-2.5 font-mono text-[9px] uppercase tracking-[0.18em] text-white/40 lg:block">
-        Part #
-      </span>
+      <Search className="ml-3 h-4 w-4 shrink-0 text-slate-400" />
       <input
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        placeholder="Quick entry"
-        aria-label="Part number quick entry"
-        className="w-[118px] bg-transparent px-2.5 py-2.5 font-mono text-[11px] text-white placeholder:text-white/30 focus:outline-none"
+        placeholder="Search motors, parts, OEM number, brand…"
+        aria-label="Search motors, parts, OEM number or brand"
+        className="min-w-0 flex-1 bg-transparent px-2.5 text-[13px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
       />
       <button
         type="submit"
-        className="px-2 text-white/50 transition hover:text-cyan"
-        aria-label="Search part number"
+        className="h-full shrink-0 bg-primary px-4 text-[12px] font-semibold text-primary-foreground transition hover:bg-primary/90"
       >
-        <ArrowRight className="h-3.5 w-3.5" />
+        Search
       </button>
     </form>
   );
@@ -262,16 +271,16 @@ function MegaMenu({
     <div
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
-      className="absolute inset-x-0 top-full hidden border-b border-white/10 bg-[#0b1016]/98 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl xl:block"
+      className="absolute inset-x-0 top-full z-50 hidden border-b border-slate-200 bg-white shadow-xl lg:block"
     >
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-8 py-9 lg:grid-cols-[1.9fr_1fr]">
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-8 py-8 lg:grid-cols-[1.9fr_1fr]">
         <div>
-          <div className="mb-5 flex items-center justify-between">
-            <TechLabel>Component systems — 13</TechLabel>
+          <div className="mb-4 flex items-center justify-between">
+            <TechLabel>Component systems</TechLabel>
             <Link
               to="/new-outboard-parts"
               onClick={onNavigate}
-              className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan"
+              className="text-[12px] font-semibold text-cyan"
             >
               View all parts →
             </Link>
@@ -283,12 +292,12 @@ function MegaMenu({
                 to="/parts/$category"
                 params={{ category: cat.slug }}
                 onClick={onNavigate}
-                className="group flex items-center gap-3 border-b border-white/5 py-2.5 transition hover:border-cyan/30"
+                className="group flex items-center gap-3 border-b border-slate-100 py-2.5"
               >
-                <span className="grid h-7 w-7 shrink-0 place-items-center border border-white/10 text-white/45 transition group-hover:border-cyan/40 group-hover:text-cyan">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded bg-slate-50 text-slate-500 transition group-hover:bg-cyan/10 group-hover:text-cyan">
                   <CategoryIcon name={cat.icon} className="h-3.5 w-3.5" />
                 </span>
-                <span className="text-[13px] text-white/75 transition group-hover:text-white">
+                <span className="text-[13px] text-slate-600 transition group-hover:text-cyan">
                   {cat.name}
                 </span>
               </Link>
@@ -296,7 +305,7 @@ function MegaMenu({
           </div>
         </div>
 
-        <div className="border-l border-white/10 pl-8">
+        <div className="border-l border-slate-200 pl-8">
           <TechLabel>Shop by manufacturer</TechLabel>
           <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2">
             {outboardBrands.map((b) => (
@@ -305,7 +314,7 @@ function MegaMenu({
                 to="/brands/$brand"
                 params={{ brand: b.slug }}
                 onClick={onNavigate}
-                className="py-1 text-[13px] text-white/65 transition hover:text-cyan"
+                className="py-1 text-[13px] text-slate-600 transition hover:text-cyan"
               >
                 {b.name}
               </Link>
@@ -314,7 +323,7 @@ function MegaMenu({
           <Link
             to="/new-outboard-parts"
             onClick={onNavigate}
-            className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-cyan"
+            className="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold text-cyan"
           >
             All manufacturers <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -327,12 +336,12 @@ function MegaMenu({
 function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-[70] xl:hidden">
-      <div className="absolute inset-0 bg-black/70" onClick={onClose} />
-      <div className="absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col overflow-y-auto border-l border-white/10 bg-[#0a0e12] p-6">
+    <div className="fixed inset-0 z-[70] lg:hidden">
+      <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col overflow-y-auto bg-white p-6 shadow-2xl">
         <div className="flex items-center justify-between">
           <Logo compact />
-          <button type="button" onClick={onClose} aria-label="Close menu" className="text-white/70">
+          <button type="button" onClick={onClose} aria-label="Close menu" className="text-slate-500">
             <X className="h-6 w-6" />
           </button>
         </div>
@@ -342,7 +351,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
               key={item.label}
               to={item.href}
               onClick={onClose}
-              className="block border-b border-white/8 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-white/85"
+              className="block border-b border-slate-100 py-3 text-[14px] font-medium text-slate-700"
             >
               {item.label}
             </Link>
@@ -357,7 +366,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                 to="/parts/$category"
                 params={{ category: c.slug }}
                 onClick={onClose}
-                className="py-1.5 text-[13px] text-white/60"
+                className="py-1.5 text-[13px] text-slate-600"
               >
                 {c.short}
               </Link>
@@ -427,14 +436,14 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
 
   return (
     <div className="fixed inset-0 z-[70]">
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative mx-auto mt-[10vh] w-[92%] max-w-3xl border border-white/15 bg-[#0b1016] shadow-2xl">
+      <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={onClose} />
+      <div className="relative mx-auto mt-[10vh] w-[92%] max-w-3xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl">
         <form
           onSubmit={(e) => {
             e.preventDefault();
             submit();
           }}
-          className="flex items-center gap-3 border-b border-white/10 px-5 py-4"
+          className="flex items-center gap-3 border-b border-slate-200 px-5 py-4"
         >
           <Search className="h-5 w-5 text-cyan" />
           <input
@@ -442,14 +451,14 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search by part number, SKU, engine or brand…"
-            className="flex-1 bg-transparent text-[15px] text-white placeholder:text-white/35 focus:outline-none"
+            className="flex-1 bg-transparent text-[15px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
             aria-label="Search the catalog"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="text-white/50 hover:text-white"
+            className="text-slate-400 hover:text-slate-700"
           >
             <X className="h-5 w-5" />
           </button>
@@ -473,7 +482,7 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
                     key={t}
                     type="button"
                     onClick={() => setQ(t)}
-                    className="border border-white/15 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white/60 transition hover:border-cyan/50 hover:text-cyan"
+                    className="rounded-full border border-slate-200 px-3 py-1.5 text-[11px] font-medium text-slate-600 transition hover:border-cyan/50 hover:text-cyan"
                   >
                     {t}
                   </button>
@@ -483,14 +492,14 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
           ) : (
             <div className="space-y-5">
               {results.parts.length === 0 && results.engines.length === 0 && (
-                <p className="py-8 text-center text-sm text-white/50">
+                <p className="py-8 text-center text-sm text-slate-500">
                   No catalog match. Try a part number, or request a used part.
                 </p>
               )}
               {results.parts.length > 0 && (
                 <div>
                   <TechLabel>Parts</TechLabel>
-                  <div className="mt-2 divide-y divide-white/8">
+                  <div className="mt-2 divide-y divide-slate-100">
                     {results.parts.map((p) => (
                       <Link
                         key={p.id}
@@ -502,16 +511,18 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
                         <img
                           src={p.image}
                           alt=""
-                          className="h-12 w-12 shrink-0 object-cover"
+                          className="h-12 w-12 shrink-0 rounded object-cover"
                           loading="lazy"
                         />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[13px] text-white/85">{p.name}</span>
-                          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
+                          <span className="block truncate text-[13px] text-slate-700">{p.name}</span>
+                          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate-400">
                             {p.sku}
                           </span>
                         </span>
-                        <span className="font-mono text-[12px] text-cyan">{money(p.price)}</span>
+                        <span className="text-[12px] font-semibold text-slate-900">
+                          {money(p.price)}
+                        </span>
                       </Link>
                     ))}
                   </div>
@@ -520,7 +531,7 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
               {results.engines.length > 0 && (
                 <div>
                   <TechLabel>Used engines</TechLabel>
-                  <div className="mt-2 divide-y divide-white/8">
+                  <div className="mt-2 divide-y divide-slate-100">
                     {results.engines.map((e) => (
                       <Link
                         key={e.id}
@@ -532,18 +543,20 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
                         <img
                           src={e.images[0]}
                           alt=""
-                          className="h-12 w-12 shrink-0 object-cover"
+                          className="h-12 w-12 shrink-0 rounded object-cover"
                           loading="lazy"
                         />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[13px] text-white/85">
+                          <span className="block truncate text-[13px] text-slate-700">
                             {e.title}
                           </span>
-                          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate-400">
                             {e.year} · {e.hp} HP
                           </span>
                         </span>
-                        <span className="font-mono text-[12px] text-cyan">{money(e.price)}</span>
+                        <span className="text-[12px] font-semibold text-slate-900">
+                          {money(e.price)}
+                        </span>
                       </Link>
                     ))}
                   </div>

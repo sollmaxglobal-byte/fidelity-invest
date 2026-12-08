@@ -34,24 +34,24 @@ function ContactPage() {
       <section className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="space-y-3">
-            <div className="border border-white/10 bg-[#0c1218] p-5">
+            <div className="border border-slate-200 bg-white p-5">
               <span className="tech-label flex items-center gap-2">
                 <Phone className="h-4 w-4 text-cyan" /> Call or WhatsApp
               </span>
               <div className="mt-3 space-y-3">
                 {warehouses.map((warehouse) => (
-                  <div key={warehouse.id} className="border border-white/10 bg-[#080c10] p-3">
-                    <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/35">
+                  <div key={warehouse.id} className="border border-slate-200 bg-slate-50 p-3">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500">
                       {warehouse.code} · {warehouse.country}
                     </span>
                     <div className="mt-2 space-y-1.5">
                       <a
                         href={warehouse.phoneHref}
-                        className="flex items-center gap-2 text-[13px] text-white transition hover:text-cyan"
+                        className="flex items-center gap-2 text-[13px] text-slate-900 transition hover:text-cyan"
                       >
                         <Phone className="h-3.5 w-3.5 shrink-0 text-cyan/70" />
                         <span className="font-mono">{warehouse.phone}</span>
-                        <span className="ml-auto font-mono text-[9px] uppercase tracking-[0.12em] text-white/35">
+                        <span className="ml-auto font-mono text-[9px] uppercase tracking-[0.12em] text-slate-500">
                           Call
                         </span>
                       </a>
@@ -60,7 +60,7 @@ function ContactPage() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`WhatsApp ${warehouse.country} at ${warehouse.whatsapp}`}
-                        className="flex items-center gap-2 text-[13px] text-white/85 transition hover:text-cyan"
+                        className="flex items-center gap-2 text-[13px] text-slate-800 transition hover:text-cyan"
                       >
                         <MessageCircle className="h-3.5 w-3.5 shrink-0 text-cyan/70" />
                         <span className="font-mono">{warehouse.whatsapp}</span>
@@ -75,38 +75,38 @@ function ContactPage() {
             </div>
             <a
               href={`mailto:${storeInfo.email}`}
-              className="flex items-start gap-4 border border-white/10 bg-[#0c1218] p-5 transition hover:border-cyan/40"
+              className="flex items-start gap-4 border border-slate-200 bg-white p-5 transition hover:border-cyan/40"
             >
               <Mail className="mt-0.5 h-5 w-5 text-cyan" />
               <span className="min-w-0">
                 <span className="tech-label block">Email</span>
-                <span className="mt-1 block break-all text-[13px] text-white/85">
+                <span className="mt-1 block break-all text-[13px] text-slate-800">
                   {storeInfo.email}
                 </span>
               </span>
             </a>
-            <div className="flex items-start gap-4 border border-white/10 bg-[#0c1218] p-5">
+            <div className="flex items-start gap-4 border border-slate-200 bg-white p-5">
               <Clock className="mt-0.5 h-5 w-5 text-cyan" />
               <span>
                 <span className="tech-label block">Hours</span>
-                <span className="mt-1 block font-mono text-[12px] uppercase tracking-[0.1em] text-white/85">
+                <span className="mt-1 block font-mono text-[12px] uppercase tracking-[0.1em] text-slate-800">
                   {storeInfo.hours}
                 </span>
-                <span className="mt-1 block text-[12px] text-white/40">
+                <span className="mt-1 block text-[12px] text-slate-500">
                   Central Time · closed weekends
                 </span>
               </span>
             </div>
           </div>
 
-          <div className="border border-white/10 bg-[#0c1218] p-5 sm:p-7">
+          <div className="border border-slate-200 bg-white p-5 sm:p-7">
             {sent ? (
               <div className="py-12 text-center">
                 <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-cyan/60 text-cyan">
                   <Check className="h-6 w-6" />
                 </span>
                 <h2 className="mt-5 font-display text-3xl">Message received</h2>
-                <p className="mx-auto mt-3 max-w-sm text-sm text-white/55">
+                <p className="mx-auto mt-3 max-w-sm text-sm text-slate-600">
                   Our team will reply within one business day. For urgent parts questions, call{" "}
                   {storeInfo.phone}.
                 </p>
@@ -126,25 +126,25 @@ function ContactPage() {
 
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                   <label className="block">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Name *
                     </span>
                     <input required className="field" placeholder="Your name" />
                   </label>
                   <label className="block">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Phone
                     </span>
                     <input type="tel" className="field" placeholder="(000) 000-0000" />
                   </label>
                   <label className="block sm:col-span-2">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Email *
                     </span>
                     <input required type="email" className="field" placeholder="you@example.com" />
                   </label>
                   <label className="block sm:col-span-2">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Subject *
                     </span>
                     <select required className="field" defaultValue="">
@@ -161,7 +161,7 @@ function ContactPage() {
                     </select>
                   </label>
                   <label className="block sm:col-span-2">
-                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Message *
                     </span>
                     <textarea
@@ -176,7 +176,7 @@ function ContactPage() {
                 <button type="submit" className="btn-signal mt-5 w-full">
                   Send message
                 </button>
-                <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-white/25">
+                <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
                   We never sell your personal information.
                 </p>
               </form>
@@ -185,7 +185,7 @@ function ContactPage() {
         </div>
       </section>
 
-      <section className="border-t border-white/10 bg-[#080c10]">
+      <section className="border-t border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-cyan/60" />
@@ -194,7 +194,7 @@ function ContactPage() {
           <h2 className="mt-3 font-display text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[0.95]">
             Two warehouses, one parts network
           </h2>
-          <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-white/50">
+          <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-slate-500">
             Parts ship from our Australia and United States warehouses. Message the location closest
             to you on WhatsApp and our team will reply with stock, pricing and freight.
           </p>

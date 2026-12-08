@@ -44,7 +44,7 @@ function NewPartsPage() {
               Shop parts by manufacturer
             </h2>
           </div>
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-white/30 sm:block">
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400 sm:block">
             7 brands · {parts.length} catalogued parts
           </span>
         </div>
@@ -55,7 +55,7 @@ function NewPartsPage() {
               key={brand.slug}
               to="/brands/$brand"
               params={{ brand: brand.slug }}
-              className="group flex flex-col border border-white/10 bg-[#0c1218] transition hover:border-cyan/40"
+              className="group flex flex-col border border-slate-200 bg-white transition hover:border-cyan/40"
             >
               <div className="aspect-[4/3] overflow-hidden bg-white/[0.02]">
                 <img
@@ -65,8 +65,8 @@ function NewPartsPage() {
                   className="h-full w-full object-contain p-3 transition duration-500 group-hover:scale-105"
                 />
               </div>
-              <div className="flex flex-1 flex-col justify-between border-t border-white/10 p-3">
-                <span className="text-[12.5px] font-medium leading-tight text-white/80">
+              <div className="flex flex-1 flex-col justify-between border-t border-slate-200 p-3">
+                <span className="text-[12.5px] font-medium leading-tight text-slate-800">
                   {brand.name}
                 </span>
                 <span className="mt-2 flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.14em] text-cyan">
@@ -78,9 +78,9 @@ function NewPartsPage() {
           ))}
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border border-white/10 bg-[#0c1218] p-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[13px] text-white/60">
-            <span className="font-semibold text-white">Need help finding the right part?</span> Our
+        <div className="mt-8 flex flex-col gap-3 border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[13px] text-slate-600">
+            <span className="font-semibold text-slate-900">Need help finding the right part?</span> Our
             team identifies parts by manufacturer, model and serial number.
           </p>
           <div className="flex flex-wrap items-center gap-4">
@@ -100,7 +100,7 @@ function NewPartsPage() {
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-[#0c1218]">
+      <section className="border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-14 lg:px-8 lg:py-20">
           <div className="mb-8">
             <span className="tech-label">Component systems · 02</span>
@@ -114,18 +114,18 @@ function NewPartsPage() {
                   key={c.slug}
                   to="/parts/$category"
                   params={{ category: c.slug }}
-                  className="group flex items-center gap-4 border border-white/10 bg-[#0a0e12] p-4 transition hover:border-cyan/40"
+                  className="group flex items-center gap-4 border border-slate-200 bg-white p-4 transition hover:border-cyan/40"
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center border border-white/10 text-white/40 transition group-hover:border-cyan/40 group-hover:text-cyan">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center border border-slate-200 text-slate-500 transition group-hover:border-cyan/40 group-hover:text-cyan">
                     <CategoryIcon name={c.icon} className="h-5 w-5" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[13.5px] font-medium text-white/85">{c.name}</span>
-                    <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
+                    <span className="block text-[13.5px] font-medium text-slate-800">{c.name}</span>
+                    <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">
                       {count} parts
                     </span>
                   </span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-white/25 transition group-hover:translate-x-0.5 group-hover:text-cyan" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-cyan" />
                 </Link>
               );
             })}
@@ -159,10 +159,10 @@ function NewPartsPage() {
               </p>
             </Prose>
           </div>
-          <div className="border border-white/10 bg-[#0c1218] p-6">
+          <div className="border border-slate-200 bg-white p-6">
             <span className="tech-label">Looking for used?</span>
             <h3 className="mt-2 font-display text-2xl leading-tight">Hard-to-find inventory</h3>
-            <p className="mt-3 text-[13px] leading-relaxed text-white/50">
+            <p className="mt-3 text-[13px] leading-relaxed text-slate-500">
               Our used inventory includes parts that are not individually listed online. Tell us
               what you need and we will check availability.
             </p>

@@ -239,13 +239,13 @@ function CheckoutPage() {
       placed.subject,
     )}&body=${encodeURIComponent(`${placed.message}\n\nSent from the checkout page.`)}`;
     const whatsappBox = (
-      <div key="whatsapp" className="border border-white/10 bg-[#080c10] p-4">
-        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
+      <div key="whatsapp" className="border border-slate-200 bg-slate-50 p-4">
+        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
           Order on WhatsApp
         </span>
-        <p className="mt-1.5 text-[12.5px] leading-relaxed text-white/55">
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-600">
           Opens WhatsApp to our {placed.warehouse.country} team on{" "}
-          <span className="font-mono text-white/75">{placed.warehouse.whatsapp}</span> with order{" "}
+          <span className="font-mono text-slate-700">{placed.warehouse.whatsapp}</span> with order{" "}
           {placed.number} written out — just press send. Payment details are shared on request.
         </p>
         <a
@@ -260,11 +260,11 @@ function CheckoutPage() {
     );
 
     const emailBox = (
-      <div key="email" className="border border-white/10 bg-[#080c10] p-4">
-        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
+      <div key="email" className="border border-slate-200 bg-slate-50 p-4">
+        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
           Order by email
         </span>
-        <p className="mt-1.5 text-[12.5px] leading-relaxed text-white/55">
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-600">
           {`This order is addressed to ${storeInfo.email}. Our team replies with stock, freight and payment details on request.`}
         </p>
         <a
@@ -278,7 +278,7 @@ function CheckoutPage() {
 
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 lg:py-24">
-        <div className="border border-cyan/40 bg-[#0c1218] p-8">
+        <div className="border border-cyan/40 bg-white p-8">
           <div className="text-center">
             <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-cyan/60 text-cyan">
               <Check className="h-6 w-6" />
@@ -289,21 +289,21 @@ function CheckoutPage() {
             <h1 className="mt-2 font-display text-[clamp(1.9rem,4vw,2.8rem)]">
               Order {placed.number}
             </h1>
-            <p className="mx-auto mt-3 max-w-md text-sm text-white/55">
+            <p className="mx-auto mt-3 max-w-md text-sm text-slate-600">
               Your order is recorded. Send it to our {placed.warehouse.country} team on WhatsApp{" "}
               {placed.warehouse.whatsapp} or by email — the payment details for{" "}
               {paymentMethodLabel(placed.paymentMethod)} will be available upon request.
             </p>
           </div>
 
-          <div className="mx-auto mt-6 max-w-md space-y-2 border border-white/10 p-4 text-left font-mono text-[11px] uppercase tracking-[0.1em] text-white/55">
+          <div className="mx-auto mt-6 max-w-md space-y-2 border border-slate-200 p-4 text-left font-mono text-[11px] uppercase tracking-[0.1em] text-slate-600">
             <div className="flex justify-between gap-3">
               <span>Order number</span>
-              <span className="text-white/85">{placed.number}</span>
+              <span className="text-slate-800">{placed.number}</span>
             </div>
             <div className="flex justify-between gap-3">
               <span>Transaction</span>
-              <span className="text-white/85">{placed.transaction}</span>
+              <span className="text-slate-800">{placed.transaction}</span>
             </div>
             <div className="flex justify-between gap-3">
               <span>Status</span>
@@ -311,17 +311,17 @@ function CheckoutPage() {
             </div>
             <div className="flex justify-between gap-3">
               <span>Placed</span>
-              <span className="text-white/85">{placed.placedAt}</span>
+              <span className="text-slate-800">{placed.placedAt}</span>
             </div>
             <div className="flex justify-between gap-3">
               <span>Payment method</span>
-              <span className="text-white/85">{paymentMethodLabel(placed.paymentMethod)}</span>
+              <span className="text-slate-800">{paymentMethodLabel(placed.paymentMethod)}</span>
             </div>
             <div className="flex justify-between gap-3">
               <span>Payment details</span>
-              <span className="text-white/85">On request</span>
+              <span className="text-slate-800">On request</span>
             </div>
-            <div className="flex justify-between gap-3 border-t border-white/10 pt-2 text-white">
+            <div className="flex justify-between gap-3 border-t border-slate-200 pt-2 text-slate-900">
               <span>Total</span>
               <span className="text-cyan">{money(placed.total)}</span>
             </div>
@@ -332,37 +332,37 @@ function CheckoutPage() {
             {emailBox}
           </div>
 
-          <div className="mx-auto mt-6 max-w-md border border-white/10 p-4 text-left">
-            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
+          <div className="mx-auto mt-6 max-w-md border border-slate-200 p-4 text-left">
+            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
               Order details
             </span>
-            <div className="mt-2 space-y-1 text-[12px] leading-relaxed text-white/60">
+            <div className="mt-2 space-y-1 text-[12px] leading-relaxed text-slate-600">
               <p>
-                <span className="text-white/40">Customer:</span> {placed.customerName} ·{" "}
+                <span className="text-slate-500">Customer:</span> {placed.customerName} ·{" "}
                 {placed.email}
                 {placed.customerPhone ? ` · ${placed.customerPhone}` : ""}
               </p>
               <p>
-                <span className="text-white/40">Country:</span> {placed.country}
+                <span className="text-slate-500">Country:</span> {placed.country}
               </p>
               <p>
-                <span className="text-white/40">Delivery:</span> {placed.delivery.street},{" "}
+                <span className="text-slate-500">Delivery:</span> {placed.delivery.street},{" "}
                 {placed.delivery.city}, {placed.delivery.region} {placed.delivery.postal}
               </p>
             </div>
-            <div className="mt-3 divide-y divide-white/8 border-t border-white/10 pt-2">
+            <div className="mt-3 divide-y divide-slate-200 border-t border-slate-200 pt-2">
               {placed.items.map((line) => (
                 <div key={line.id} className="flex justify-between gap-3 py-1.5 text-[12px]">
-                  <span className="min-w-0 flex-1 text-white/65">
-                    {line.name} <span className="text-white/35">× {line.qty}</span>
+                  <span className="min-w-0 flex-1 text-slate-600">
+                    {line.name} <span className="text-slate-500">× {line.qty}</span>
                   </span>
-                  <span className="font-mono text-[11px] text-white/75">
+                  <span className="font-mono text-[11px] text-slate-700">
                     {money(line.price * line.qty)}
                   </span>
                 </div>
               ))}
             </div>
-            <div className="mt-3 space-y-1 border-t border-white/10 pt-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-white/50">
+            <div className="mt-3 space-y-1 border-t border-slate-200 pt-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-slate-500">
               <div className="flex justify-between">
                 <span>Subtotal</span>
                 <span>{money(placed.subtotal)}</span>
@@ -371,7 +371,7 @@ function CheckoutPage() {
                 <span>{placed.method}</span>
                 <span>{placed.shippingPrice === 0 ? "Free" : money(placed.shippingPrice)}</span>
               </div>
-              <div className="flex justify-between text-white">
+              <div className="flex justify-between text-slate-900">
                 <span>Total</span>
                 <span className="text-cyan">{money(placed.total)}</span>
               </div>
@@ -386,7 +386,7 @@ function CheckoutPage() {
               Return home
             </Link>
           </div>
-          <p className="mt-6 text-center font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/30">
+          <p className="mt-6 text-center font-mono text-[9.5px] uppercase tracking-[0.14em] text-slate-400">
             Questions? {storeInfo.phone} · {storeInfo.hours}
           </p>
         </div>
@@ -398,7 +398,7 @@ function CheckoutPage() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-20 text-center">
         <h1 className="font-display text-4xl">Nothing to check out</h1>
-        <p className="mt-3 text-sm text-white/55">Add components to your manifest first.</p>
+        <p className="mt-3 text-sm text-slate-600">Add components to your manifest first.</p>
         <Link to="/new-outboard-parts" className="btn-signal mt-6">
           Browse parts
         </Link>
@@ -421,19 +421,19 @@ function CheckoutPage() {
             </div>
             <Link
               to="/cart"
-              className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/40 hover:text-white"
+              className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500 hover:text-slate-900"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> Cart
             </Link>
           </div>
 
-          <fieldset className="mt-7 border border-white/10 bg-[#0c1218] p-5">
+          <fieldset className="mt-7 border border-slate-200 bg-white p-5">
             <legend className="px-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-cyan">
               01 · Contact
             </legend>
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="block sm:col-span-2">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                   Email address *
                 </span>
                 <input
@@ -446,7 +446,7 @@ function CheckoutPage() {
                 />
               </label>
               <label className="block">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                   First name *
                 </span>
                 <input
@@ -458,7 +458,7 @@ function CheckoutPage() {
                 />
               </label>
               <label className="block">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                   Last name *
                 </span>
                 <input
@@ -470,7 +470,7 @@ function CheckoutPage() {
                 />
               </label>
               <label className="block sm:col-span-2">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                   Phone *
                 </span>
                 <input
@@ -485,13 +485,13 @@ function CheckoutPage() {
             </div>
           </fieldset>
 
-          <fieldset className="mt-4 border border-white/10 bg-[#0c1218] p-5">
+          <fieldset className="mt-4 border border-slate-200 bg-white p-5">
             <legend className="px-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-cyan">
               02 · Delivery address
             </legend>
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="block sm:col-span-2">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                   Country *
                 </span>
                 <select
@@ -501,19 +501,19 @@ function CheckoutPage() {
                   className="field"
                 >
                   {COUNTRIES.map((country) => (
-                    <option key={country.code} value={country.code} className="bg-[#0a0e12]">
+                    <option key={country.code} value={country.code} className="bg-white">
                       {country.name}
                     </option>
                   ))}
                   {!COUNTRIES.some((country) => country.code === countryCode) && (
-                    <option value={countryCode} className="bg-[#0a0e12]">
+                    <option value={countryCode} className="bg-white">
                       {countryName(countryCode)}
                     </option>
                   )}
                 </select>
               </label>
               <label className="block sm:col-span-2">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                   Street address *
                 </span>
                 <input
@@ -525,7 +525,7 @@ function CheckoutPage() {
                 />
               </label>
               <label className="block">
-                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                   City *
                 </span>
                 <input
@@ -538,7 +538,7 @@ function CheckoutPage() {
               </label>
               <div className="grid grid-cols-2 gap-3">
                 <label className="block">
-                  <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                  <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                     State *
                   </span>
                   <input
@@ -550,7 +550,7 @@ function CheckoutPage() {
                   />
                 </label>
                 <label className="block">
-                  <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+                  <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                     ZIP *
                   </span>
                   <input
@@ -566,7 +566,7 @@ function CheckoutPage() {
             </div>
           </fieldset>
 
-          <fieldset className="mt-4 border border-white/10 bg-[#0c1218] p-5">
+          <fieldset className="mt-4 border border-slate-200 bg-white p-5">
             <legend className="px-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-cyan">
               03 · Freight method
             </legend>
@@ -577,7 +577,7 @@ function CheckoutPage() {
                   className={`flex cursor-pointer items-center justify-between gap-3 border p-3 transition ${
                     method === m.id
                       ? "border-cyan/50 bg-cyan/[0.06]"
-                      : "border-white/10 hover:border-white/25"
+                      : "border-slate-200 hover:border-slate-300"
                   }`}
                 >
                   <span className="flex items-center gap-3">
@@ -589,24 +589,24 @@ function CheckoutPage() {
                       className="accent-[#00D1FF]"
                     />
                     <span>
-                      <span className="block text-[13px] text-white/85">{m.label}</span>
-                      <span className="block font-mono text-[9px] uppercase tracking-[0.12em] text-white/35">
+                      <span className="block text-[13px] text-slate-800">{m.label}</span>
+                      <span className="block font-mono text-[9px] uppercase tracking-[0.12em] text-slate-500">
                         {m.note}
                       </span>
                     </span>
                   </span>
-                  <span className="font-mono text-[11px] text-white/70">
+                  <span className="font-mono text-[11px] text-slate-700">
                     {m.price === 0 ? "Free" : money(m.price)}
                   </span>
                 </label>
               ))}
             </div>
-            <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
+            <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
               Gross weight {weight.toFixed(1)} lb · oversize freight quoted before dispatch
             </p>
           </fieldset>
 
-          <fieldset className="mt-4 border border-white/10 bg-[#0c1218] p-5">
+          <fieldset className="mt-4 border border-slate-200 bg-white p-5">
             <legend className="px-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-cyan">
               04 · Payment method
             </legend>
@@ -620,7 +620,7 @@ function CheckoutPage() {
                     className={`flex cursor-pointer items-start gap-3 border p-3 transition ${
                       selected
                         ? "border-cyan/50 bg-cyan/[0.06]"
-                        : "border-white/10 hover:border-white/25"
+                        : "border-slate-200 hover:border-slate-300"
                     }`}
                   >
                     <input
@@ -632,13 +632,13 @@ function CheckoutPage() {
                       className="mt-0.5 accent-[#00D1FF]"
                     />
                     <span className="min-w-0 flex-1">
-                      <span className="flex flex-wrap items-center gap-2 text-[13px] text-white/85">
+                      <span className="flex flex-wrap items-center gap-2 text-[13px] text-slate-800">
                         <Icon className="h-3.5 w-3.5 shrink-0 text-cyan" /> {option.label}
-                        <span className="border border-white/15 px-1 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.12em] text-white/40">
+                        <span className="border border-slate-300 px-1 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.12em] text-slate-500">
                           {option.region}
                         </span>
                       </span>
-                      <span className="mt-0.5 block text-[11.5px] leading-relaxed text-white/45">
+                      <span className="mt-0.5 block text-[11.5px] leading-relaxed text-slate-500">
                         {option.note}
                       </span>
                     </span>
@@ -648,11 +648,11 @@ function CheckoutPage() {
             </div>
 
             {selectedPayment && (
-              <p className="mt-4 border-t border-white/10 pt-4 text-[12.5px] leading-relaxed text-white/55">
-                <span className="text-white/80">{selectedPayment.label}</span> — payment details
+              <p className="mt-4 border-t border-slate-200 pt-4 text-[12.5px] leading-relaxed text-slate-600">
+                <span className="text-slate-800">{selectedPayment.label}</span> — payment details
                 will be available upon request. Place your order and our {warehouse.country} team
                 sends them to you on WhatsApp{" "}
-                <span className="font-mono text-white/75">{warehouse.whatsapp}</span> or by email.
+                <span className="font-mono text-slate-700">{warehouse.whatsapp}</span> or by email.
               </p>
             )}
           </fieldset>
@@ -668,7 +668,7 @@ function CheckoutPage() {
                 ? "Choose a payment method"
                 : `Place order · ${money(orderTotal)}`}
           </button>
-          <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-white/25">
+          <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
             {!payMethod
               ? "Select a payment method above to continue."
               : "Payment details will be available upon request."}
@@ -676,59 +676,59 @@ function CheckoutPage() {
         </form>
 
         <aside className="lg:sticky lg:top-[150px] lg:self-start">
-          <div className="border border-white/10 bg-[#0c1218] p-5">
+          <div className="border border-slate-200 bg-white p-5">
             <span className="tech-label">Order summary</span>
-            <div className="mt-4 max-h-[300px] divide-y divide-white/8 overflow-y-auto">
+            <div className="mt-4 max-h-[300px] divide-y divide-slate-200 overflow-y-auto">
               {lines.map((line) => (
                 <div key={line.id} className="flex gap-3 py-3">
                   <img
                     src={line.image}
                     alt=""
-                    className="h-12 w-12 shrink-0 border border-white/10 object-cover"
+                    className="h-12 w-12 shrink-0 border border-slate-200 object-cover"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="line-clamp-2 text-[11.5px] leading-snug text-white/75">
+                    <p className="line-clamp-2 text-[11.5px] leading-snug text-slate-700">
                       {line.name}
                     </p>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
                       Qty {line.qty}
                     </p>
                   </div>
-                  <span className="font-mono text-[11px] text-white/80">
+                  <span className="font-mono text-[11px] text-slate-800">
                     {money(line.price * line.qty)}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-4 space-y-2 border-t border-white/10 pt-3 font-mono text-[11px] uppercase tracking-[0.1em]">
-              <div className="flex justify-between text-white/50">
+            <div className="mt-4 space-y-2 border-t border-slate-200 pt-3 font-mono text-[11px] uppercase tracking-[0.1em]">
+              <div className="flex justify-between text-slate-500">
                 <span>Subtotal · {count}</span>
                 <span>{money(subtotal)}</span>
               </div>
-              <div className="flex justify-between text-white/50">
+              <div className="flex justify-between text-slate-500">
                 <span>{active.label}</span>
                 <span>{active.price === 0 ? "Free" : money(active.price)}</span>
               </div>
-              <div className="flex justify-between border-t border-white/10 pt-3 text-[13px] text-white">
+              <div className="flex justify-between border-t border-slate-200 pt-3 text-[13px] text-slate-900">
                 <span>Total</span>
                 <span className="text-cyan">{money(orderTotal)}</span>
               </div>
             </div>
 
-            <div className="mt-4 border-t border-white/10 pt-3">
+            <div className="mt-4 border-t border-slate-200 pt-3">
               <span className="tech-label">Order routing</span>
-              <p className="mt-2 text-[11.5px] leading-relaxed text-white/50">
+              <p className="mt-2 text-[11.5px] leading-relaxed text-slate-500">
                 {countryName(countryCode)} orders go to our{" "}
-                <span className="text-white/80">{warehouse.country} warehouse</span> on WhatsApp{" "}
-                <span className="font-mono text-white/75">{warehouse.whatsapp}</span>.
+                <span className="text-slate-800">{warehouse.country} warehouse</span> on WhatsApp{" "}
+                <span className="font-mono text-slate-700">{warehouse.whatsapp}</span>.
               </p>
-              <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-white/30">
+              <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-slate-400">
                 Australia → Australian WhatsApp · all other countries → USA WhatsApp
               </p>
             </div>
 
-            <p className="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-white/40">
+            <p className="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-slate-500">
               <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan" />
               Every order is reviewed by our team for fitment, stock and freight before it ships.
             </p>

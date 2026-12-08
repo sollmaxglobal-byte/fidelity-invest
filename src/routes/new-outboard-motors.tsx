@@ -53,10 +53,10 @@ function SuzukiPage() {
           </h2>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="border border-white/10 bg-[#0c1218] p-6">
+          <div className="border border-slate-200 bg-white p-6">
             <span className="tech-label">Portable Suzuki · 2.5–30 HP</span>
             <h3 className="mt-2 font-display text-2xl">Buy online</h3>
-            <p className="mt-3 text-[13px] leading-relaxed text-white/50">
+            <p className="mt-3 text-[13px] leading-relaxed text-slate-500">
               Portable four-stroke outboards for tenders, inflatables and small boats. Nationwide
               shipping available.
             </p>
@@ -68,10 +68,10 @@ function SuzukiPage() {
               Shop portable outboards
             </Link>
           </div>
-          <div className="border border-white/10 bg-[#0c1218] p-6">
+          <div className="border border-slate-200 bg-white p-6">
             <span className="tech-label">Installed repowers · 40 HP & up</span>
             <h3 className="mt-2 font-display text-2xl">Choose your horsepower</h3>
-            <p className="mt-3 text-[13px] leading-relaxed text-white/50">
+            <p className="mt-3 text-[13px] leading-relaxed text-slate-500">
               Engine, rigging and installation package handled by our dealership team. Trade-in
               options available.
             </p>
@@ -82,7 +82,7 @@ function SuzukiPage() {
         </div>
       </section>
 
-      <section id="ranges" className="border-y border-white/10 bg-[#0c1218]">
+      <section id="ranges" className="border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
           <div className="mb-6">
             <span className="tech-label">Model ranges</span>
@@ -95,7 +95,7 @@ function SuzukiPage() {
             {suzukiRanges.map((range) => (
               <article
                 key={range.name}
-                className="group flex flex-col border border-white/10 bg-[#0a0e12] transition hover:border-cyan/40"
+                className="group flex flex-col border border-slate-200 bg-white transition hover:border-cyan/40"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-white/[0.02]">
                   <img
@@ -110,10 +110,10 @@ function SuzukiPage() {
                 </div>
                 <div className="flex flex-1 flex-col p-4">
                   <h3 className="font-display text-lg leading-tight">{range.name}</h3>
-                  <p className="mt-2 flex-1 text-[12.5px] leading-relaxed text-white/50">
+                  <p className="mt-2 flex-1 text-[12.5px] leading-relaxed text-slate-500">
                     {range.copy}
                   </p>
-                  <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.14em] text-white/30">
+                  <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">
                     {range.note}
                   </p>
                   <a
@@ -136,23 +136,23 @@ function SuzukiPage() {
           <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)]">
             Not sure which Suzuki you need?
           </h2>
-          <p className="mt-3 max-w-xl text-[13.5px] text-white/50">
+          <p className="mt-3 max-w-xl text-[13.5px] text-slate-500">
             Horsepower, shaft length, steering, controls and propeller choice all matter. Here is
             how our repower process works.
           </p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {suzukiSteps.map((step) => (
-            <div key={step.n} className="border border-white/10 bg-[#0c1218] p-5">
+            <div key={step.n} className="border border-slate-200 bg-white p-5">
               <span className="font-display text-3xl text-signal/80">{step.n}</span>
               <h3 className="mt-3 font-display text-base leading-tight">{step.title}</h3>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">{step.copy}</p>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-slate-500">{step.copy}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-[#0c1218]">
+      <section className="border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
           <div className="mb-6">
             <span className="tech-label">Dealer support</span>
@@ -173,10 +173,10 @@ function SuzukiPage() {
                 "Ask about trading in your current engine toward a new Suzuki.",
               ],
             ].map(([title, copy]) => (
-              <div key={title} className="border border-white/10 p-5">
+              <div key={title} className="border border-slate-200 p-5">
                 <Check className="h-4 w-4 text-cyan" />
                 <h3 className="mt-3 font-display text-base leading-tight">{title}</h3>
-                <p className="mt-2 text-[12.5px] leading-relaxed text-white/50">{copy}</p>
+                <p className="mt-2 text-[12.5px] leading-relaxed text-slate-500">{copy}</p>
               </div>
             ))}
           </div>
@@ -190,7 +190,7 @@ function SuzukiPage() {
             <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)] leading-tight">
               Your current engine may have trade-in value
             </h2>
-            <p className="mt-3 text-[13.5px] leading-relaxed text-white/50">
+            <p className="mt-3 text-[13.5px] leading-relaxed text-slate-500">
               Share information and photos of your current outboard so we can review its possible
               trade-in value with your new Suzuki package.
             </p>
@@ -199,15 +199,15 @@ function SuzukiPage() {
             </Link>
             <div className="mt-4">
               <PhoneChannels textClassName="text-[10px] uppercase tracking-[0.14em]" />
-              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/35">
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
                 Mon–Fri 9–4 CT
               </p>
             </div>
           </div>
 
-          <div className="border border-white/10 bg-[#0c1218] p-5">
+          <div className="border border-slate-200 bg-white p-5">
             <span className="tech-label">New Suzuki FAQ</span>
-            <div className="mt-3 divide-y divide-white/8">
+            <div className="mt-3 divide-y divide-slate-200">
               {suzukiFaqs.map((faq) => (
                 <AccordionItem key={faq.q} q={faq.q} a={faq.a} />
               ))}
@@ -229,12 +229,12 @@ function AccordionItem({ q, a }: { q: string; a: string }) {
         aria-expanded={open}
         className="flex w-full items-center justify-between gap-4 py-3 text-left"
       >
-        <span className="text-[13px] text-white/80">{q}</span>
+        <span className="text-[13px] text-slate-800">{q}</span>
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-white/35 transition ${open ? "rotate-180 text-cyan" : ""}`}
+          className={`h-4 w-4 shrink-0 text-slate-500 transition ${open ? "rotate-180 text-cyan" : ""}`}
         />
       </button>
-      {open && <p className="pb-3 text-[12.5px] leading-relaxed text-white/50">{a}</p>}
+      {open && <p className="pb-3 text-[12.5px] leading-relaxed text-slate-500">{a}</p>}
     </div>
   );
 }

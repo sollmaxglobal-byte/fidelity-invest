@@ -27,8 +27,8 @@ const statuses: RequestStatus[] = ["new", "contacted", "quoted", "closed"];
 const statusTone: Record<RequestStatus, string> = {
   new: "border-cyan/50 bg-cyan/10 text-cyan",
   contacted: "border-gold/50 bg-gold/10 text-gold",
-  quoted: "border-white/25 bg-white/5 text-white/80",
-  closed: "border-white/15 text-white/40",
+  quoted: "border-slate-300 bg-slate-100 text-slate-800",
+  closed: "border-slate-300 text-slate-500",
 };
 
 function formatDate(value: string) {
@@ -85,11 +85,11 @@ export function ProductRequests() {
   const newCount = requests.filter((row) => row.status === "new").length;
 
   return (
-    <div className="mt-6 border border-white/10 bg-[#0c1218] p-6">
+    <div className="mt-6 border border-slate-200 bg-white p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <TechLabel>Product requests</TechLabel>
-          <p className="mt-2 text-sm text-white/50">
+          <p className="mt-2 text-sm text-slate-500">
             Requests submitted from the product request form. Contact the customer, then set the
             status.
           </p>
@@ -118,13 +118,13 @@ export function ProductRequests() {
       )}
 
       {!error && loading && requests.length === 0 && (
-        <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">
+        <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
           Loading requests…
         </p>
       )}
 
       {!error && !loading && requests.length === 0 && (
-        <p className="mt-5 border border-white/10 bg-[#080c10] px-4 py-6 text-center text-[13px] text-white/45">
+        <p className="mt-5 border border-slate-200 bg-slate-50 px-4 py-6 text-center text-[13px] text-slate-500">
           No product requests yet. Submissions from the product request page appear here.
         </p>
       )}
@@ -134,20 +134,20 @@ export function ProductRequests() {
           const warehouse = warehouses.find((w) => w.id === request.warehouse) ?? warehouses[0];
           const phoneDigits = (request.phone ?? "").replace(/\D/g, "");
           return (
-            <article key={request.id} className="border border-white/10 bg-[#080c10] p-4">
+            <article key={request.id} className="border border-slate-200 bg-slate-50 p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-[11px] text-cyan">{request.reference}</span>
-                    <span className="border border-white/15 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-white/45">
+                    <span className="border border-slate-300 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-500">
                       {warehouse.code}
                     </span>
-                    <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/30">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
                       {formatDate(request.created_at)}
                     </span>
                   </div>
                   <h3 className="mt-2 font-display text-xl leading-tight">{request.product}</h3>
-                  <p className="mt-1 text-[12.5px] text-white/60">
+                  <p className="mt-1 text-[12.5px] text-slate-600">
                     {request.name}
                     {request.quantity ? ` · Qty ${request.quantity}` : ""}
                     {request.part_number ? ` · Part # ${request.part_number}` : ""}
@@ -163,10 +163,10 @@ export function ProductRequests() {
                     value={request.status}
                     onChange={(e) => void updateStatus(request.id, e.target.value as RequestStatus)}
                     aria-label={`Status for ${request.reference}`}
-                    className="border border-white/15 bg-[#0c1218] px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-white/70 focus:outline-none"
+                    className="border border-slate-300 bg-white px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-700 focus:outline-none"
                   >
                     {statuses.map((status) => (
-                      <option key={status} value={status} className="bg-[#0a0e12]">
+                      <option key={status} value={status} className="bg-white">
                         {status}
                       </option>
                     ))}
@@ -175,7 +175,7 @@ export function ProductRequests() {
               </div>
 
               {request.details && (
-                <p className="mt-3 whitespace-pre-line border-l border-white/10 pl-3 text-[12.5px] leading-relaxed text-white/55">
+                <p className="mt-3 whitespace-pre-line border-l border-slate-200 pl-3 text-[12.5px] leading-relaxed text-slate-600">
                   {request.details}
                 </p>
               )}
@@ -185,7 +185,7 @@ export function ProductRequests() {
                   href={`mailto:${request.email}?subject=${encodeURIComponent(
                     `Your product request ${request.reference}`,
                   )}`}
-                  className="inline-flex items-center gap-1.5 border border-white/15 px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/70 transition hover:border-cyan/50 hover:text-cyan"
+                  className="inline-flex items-center gap-1.5 border border-slate-300 px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-slate-700 transition hover:border-cyan/50 hover:text-cyan"
                 >
                   <Mail className="h-3 w-3" /> {request.email}
                 </a>
@@ -193,7 +193,7 @@ export function ProductRequests() {
                   <>
                     <a
                       href={`tel:${request.phone.replace(/[^\d+]/g, "")}`}
-                      className="inline-flex items-center gap-1.5 border border-white/15 px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/70 transition hover:border-cyan/50 hover:text-cyan"
+                      className="inline-flex items-center gap-1.5 border border-slate-300 px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-slate-700 transition hover:border-cyan/50 hover:text-cyan"
                     >
                       <Phone className="h-3 w-3" /> {request.phone}
                     </a>

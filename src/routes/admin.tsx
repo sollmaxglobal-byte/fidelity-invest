@@ -58,7 +58,7 @@ function AdminPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-20 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
+      <div className="mx-auto max-w-xl px-4 py-20 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500">
         Checking session…
       </div>
     );
@@ -68,7 +68,7 @@ function AdminPage() {
 
   if (checkingRole) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-20 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
+      <div className="mx-auto max-w-xl px-4 py-20 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500">
         Verifying access…
       </div>
     );
@@ -78,7 +78,7 @@ function AdminPage() {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
         <h1 className="font-display text-3xl">Not authorized</h1>
-        <p className="mt-3 text-sm text-white/55">
+        <p className="mt-3 text-sm text-slate-600">
           This account does not have administrator access.
         </p>
         <button type="button" onClick={() => supabase.auth.signOut()} className="btn-ghost mt-6">
@@ -110,13 +110,13 @@ function AdminLogin() {
     <div className="mx-auto max-w-md px-4 py-16 lg:py-24">
       <span className="tech-label">Store admin</span>
       <h1 className="mt-2 font-display text-4xl">Sign in</h1>
-      <p className="mt-2 text-sm text-white/55">
+      <p className="mt-2 text-sm text-slate-600">
         Administrator access is required to manage the live chat widget.
       </p>
 
-      <form onSubmit={onSubmit} className="mt-7 border border-white/10 bg-[#0c1218] p-5">
+      <form onSubmit={onSubmit} className="mt-7 border border-slate-200 bg-white p-5">
         <label className="block">
-          <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+          <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
             Email *
           </span>
           <input
@@ -128,7 +128,7 @@ function AdminLogin() {
           />
         </label>
         <label className="mt-4 block">
-          <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-white/40">
+          <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
             Password *
           </span>
           <input
@@ -154,19 +154,19 @@ function AdminSettings({ email }: { email: string }) {
         <div>
           <span className="tech-label">Store admin</span>
           <h1 className="mt-2 font-display text-[clamp(1.9rem,3.6vw,2.8rem)]">Settings</h1>
-          <p className="mt-2 text-sm text-white/50">Signed in as {email}</p>
+          <p className="mt-2 text-sm text-slate-500">Signed in as {email}</p>
         </div>
         <button type="button" onClick={() => supabase.auth.signOut()} className="btn-ghost">
           <LogOut className="mr-2 h-3.5 w-3.5" /> Sign out
         </button>
       </div>
 
-      <div className="mt-8 border border-white/10 bg-[#0c1218] p-6">
+      <div className="mt-8 border border-slate-200 bg-white p-6">
         <div className="flex items-center gap-2">
           <MessageCircle className="h-4 w-4 text-cyan" />
           <TechLabel>Live chat — tawk.to</TechLabel>
         </div>
-        <p className="mt-3 text-[13px] leading-relaxed text-white/55">
+        <p className="mt-3 text-[13px] leading-relaxed text-slate-600">
           The chat widget is built into the storefront and loads on every page.
         </p>
       </div>
