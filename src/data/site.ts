@@ -1,3 +1,5 @@
+import { parts } from "@/data/parts";
+
 export type Category = {
   slug: string;
   name: string;
@@ -13,6 +15,8 @@ export type Brand = {
   image: string;
   blurb: string;
   family: "outboard" | "sterndrive";
+  /** Exact `Part.brand` values that belong to this manufacturer. */
+  match: string[];
 };
 
 const CDN = "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil";
@@ -135,6 +139,7 @@ export const brands: Brand[] = [
     image: "https://cdn11.bigcommerce.com/s-twxpu5v/product_images/uploaded_images/xsxsxsxsssx.jpg",
     blurb: "2-stroke and 4-stroke Mercury & Mariner outboard parts, from powerheads to gearcases.",
     family: "outboard",
+    match: ["Mercury & Mariner"],
   },
   {
     slug: "johnson-evinrude",
@@ -142,6 +147,7 @@ export const brands: Brand[] = [
     image: "https://cdn11.bigcommerce.com/s-twxpu5v/product_images/uploaded_images/johnevin.png",
     blurb: "Legacy OMC, Johnson and Evinrude components, ignition and gearcase parts in stock.",
     family: "outboard",
+    match: ["Johnson & Evinrude"],
   },
   {
     slug: "yamaha",
@@ -149,6 +155,7 @@ export const brands: Brand[] = [
     image: "https://cdn11.bigcommerce.com/s-twxpu5v/product_images/uploaded_images/wwdw.png",
     blurb: "Yamaha outboard replacement parts for two- and four-stroke engines.",
     family: "outboard",
+    match: ["Yamaha"],
   },
   {
     slug: "chrysler-force",
@@ -156,6 +163,7 @@ export const brands: Brand[] = [
     image: "https://cdn11.bigcommerce.com/s-twxpu5v/product_images/uploaded_images/chrys.png",
     blurb: "Hard-to-find Chrysler and Force outboard parts sourced from specialist inventory.",
     family: "outboard",
+    match: ["Chrysler & Force", "Chrysler Marine"],
   },
   {
     slug: "honda",
@@ -163,6 +171,7 @@ export const brands: Brand[] = [
     image: "https://cdn11.bigcommerce.com/s-twxpu5v/product_images/uploaded_images/hond.png",
     blurb: "Honda Marine four-stroke parts, service components and replacement hardware.",
     family: "outboard",
+    match: ["Honda"],
   },
   {
     slug: "suzuki",
@@ -170,6 +179,7 @@ export const brands: Brand[] = [
     image: "https://cdn11.bigcommerce.com/s-twxpu5v/product_images/uploaded_images/suzu.png",
     blurb: "Suzuki outboard parts for DF series four-stroke engines, new and aftermarket.",
     family: "outboard",
+    match: ["Suzuki"],
   },
   {
     slug: "nissan-tohatsu",
@@ -177,6 +187,7 @@ export const brands: Brand[] = [
     image: "https://cdn11.bigcommerce.com/s-twxpu5v/product_images/uploaded_images/tohat.png",
     blurb: "Nissan and Tohatsu outboard parts for portable and mid-range engines.",
     family: "outboard",
+    match: ["Nissan & Tohatsu"],
   },
   {
     slug: "mercruiser",
@@ -185,6 +196,7 @@ export const brands: Brand[] = [
       "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/dddddfgrt.png?t=1755634919",
     blurb: "Alpha and Bravo sterndrive parts, cooling, fuel and electrical components.",
     family: "sterndrive",
+    match: ["Mercruiser"],
   },
   {
     slug: "omc",
@@ -193,6 +205,7 @@ export const brands: Brand[] = [
       "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/frfrgtrgt.jpg?t=1755634611",
     blurb: "OMC Cobra and Stringer sterndrive replacement parts.",
     family: "sterndrive",
+    match: ["OMC"],
   },
   {
     slug: "volvo-penta",
@@ -201,8 +214,16 @@ export const brands: Brand[] = [
       "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/efefefefefefeefe.png?t=1736523844",
     blurb: "Volvo Penta sterndrive and inboard engine parts for maintenance and rebuilds.",
     family: "sterndrive",
+    match: ["Volvo Penta"],
   },
 ];
+
+/** Parts that belong to a manufacturer, by its brand slug. */
+export const partsOfBrand = (slug: string) => {
+  const brand = brandBySlug(slug);
+  if (!brand) return [];
+  return parts.filter((p) => brand.match.includes(p.brand));
+};
 
 export const outboardBrands = brands.filter((b) => b.family === "outboard");
 export const sterndriveBrands = brands.filter((b) => b.family === "sterndrive");

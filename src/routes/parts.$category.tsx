@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ChevronDown, SlidersHorizontal, X } from "lucide-react";
-import { categories, categoryBySlug } from "@/data/site";
+import { brandBySlug, brands, categories, categoryBySlug } from "@/data/site";
 import { parts } from "@/data/parts";
 import { PartCard } from "@/components/store/ProductCard";
 import { PageHero } from "@/components/store/PageParts";
