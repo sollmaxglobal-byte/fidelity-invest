@@ -38,7 +38,10 @@ function CategoryPage() {
   if (!category) throw notFound();
 
   const all = useMemo(() => parts.filter((p) => p.category === slug), [slug]);
-  const brandOptions = useMemo(() => Array.from(new Set(all.map((p) => p.brand))).sort(), [all]);
+  const brandOptions = useMemo(
+    () => brands.filter((b) => all.some((p) => b.match.includes(p.brand))),
+    [all],
+  );
 
   const [brand, setBrand] = useState<string>("all");
   const [range, setRange] = useState<string>("all");
@@ -48,7 +51,8 @@ function CategoryPage() {
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const filtered = useMemo(() => {
-    let list = all.filter((p) => (brand === "all" ? true : p.brand === brand));
+    const selected = brand === "all" ? null : brandBySlug(brand);
+    let list = all.filter((p) => (selected ? selected.match.includes(p.brand) : true));
     if (range !== "all") {
       const [min, max] = range.split("-").map(Number);
       list = list.filter((p) => p.price >= min && p.price <= max);
@@ -64,8 +68,20 @@ function CategoryPage() {
       case "name":
         list = [...list].sort((a, b) => a.name.localeCompare(b.name));
         break;
-      default:
+      default: {
+        // Keep each manufacturer's products together instead of mixing brands.
+        const rank = (name: string) => {
+          const index = brands.findIndex((b) => b.match.includes(name));
+          return index === -1 ? brands.length : index;
+        };
+        list = [...list].sort(
+          (a, b) =>
+            rank(a.brand) - rank(b.brand) ||
+            a.brand.localeCompare(b.brand) ||
+            a.name.localeCompare(b.name),
+        );
         break;
+      }
     }
     return list;
   }, [all, brand, range, inStock, sort]);
@@ -158,17 +174,17 @@ function CategoryPage() {
                   </label>
                   {brandOptions.map((b) => (
                     <label
-                      key={b}
+                      key={b.slug}
                       className="flex cursor-pointer items-center gap-2 text-[12.5px] text-slate-600"
                     >
                       <input
                         type="radio"
                         name="brand"
-                        checked={brand === b}
-                        onChange={() => setBrand(b)}
+                        checked={brand === b.slug}
+                        onChange={() => setBrand(b.slug)}
                         className="accent-[#00D1FF]"
                       />
-                      {b}
+                      {b.name}
                     </label>
                   ))}
                 </div>
@@ -224,7 +240,7 @@ function CategoryPage() {
                     onChange={(e) => setSort(e.target.value as SortKey)}
                     className="border border-slate-300 bg-transparent py-1.5 pl-2 pr-7 text-[10px] uppercase tracking-[0.12em] text-slate-700 focus:border-cyan focus:outline-none"
                   >
-                    <option value="featured">Featured</option>
+                    <option value="featured">Brand A–Z</option>
                     <option value="price-asc">Price: low to high</option>
                     <option value="price-desc">Price: high to low</option>
                     <option value="name">Name A–Z</option>

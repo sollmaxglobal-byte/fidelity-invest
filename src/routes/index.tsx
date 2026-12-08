@@ -5,6 +5,7 @@ import { engines } from "@/data/engines";
 import { promos, warehouses } from "@/data/site";
 import { PartCard, EngineCard } from "@/components/store/ProductCard";
 import { CatalogSearchForm } from "@/components/store/SearchBar";
+import { SaleBanner } from "@/components/store/SaleBanner";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,6 +25,9 @@ function HomePage() {
   return (
     <div>
       <Hero />
+      <div className="mx-auto max-w-[1440px] px-4 pt-5 lg:px-8 lg:pt-6">
+        <SaleBanner />
+      </div>
       <TickerStrip />
       <CategoryGrid />
       <StorySection />
@@ -431,10 +435,27 @@ function WarehouseSection() {
                 href={warehouse.whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-4 inline-flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2 text-[12px] font-semibold text-slate-700 transition hover:border-cyan hover:text-cyan"
+                className="mt-1.5 flex items-center gap-2 text-[13px] text-slate-700 transition hover:text-cyan"
               >
-                <MessageCircle className="h-4 w-4" /> WhatsApp us
+                <MessageCircle className="h-4 w-4 shrink-0 text-[#25d366]" />
+                <span className="font-mono">{warehouse.whatsapp}</span>
               </a>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <a
+                  href={warehouse.phoneHref}
+                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-[12px] font-semibold text-primary-foreground transition hover:bg-primary/90"
+                >
+                  <Phone className="h-3.5 w-3.5" /> Call {warehouse.code}
+                </a>
+                <a
+                  href={warehouse.whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2 text-[12px] font-semibold text-slate-700 transition hover:border-cyan hover:text-cyan"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" /> WhatsApp {warehouse.code}
+                </a>
+              </div>
             </div>
           ))}
         </div>
