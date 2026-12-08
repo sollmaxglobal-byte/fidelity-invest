@@ -1,8 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { brandBySlug, categories, storeInfo } from "@/data/site";
-import { parts } from "@/data/parts";
+import { brandBySlug, categories, partsOfBrand, storeInfo } from "@/data/site";
 import { CategoryIcon } from "@/components/store/Brand";
+import { PartCard } from "@/components/store/ProductCard";
 import { PageHero, Prose } from "@/components/store/PageParts";
 
 export const Route = createFileRoute("/brands/$brand")({
@@ -24,7 +25,10 @@ export const Route = createFileRoute("/brands/$brand")({
 function BrandPage() {
   const { brand: slug } = Route.useParams();
   const brand = brandBySlug(slug);
+  const [visible, setVisible] = useState(12);
   if (!brand) throw notFound();
+
+  const brandParts = partsOfBrand(slug);
 
   const copy: Record<string, string> = {
     "mercury-mariner":
@@ -85,7 +89,7 @@ function BrandPage() {
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((c) => {
-            const count = parts.filter((p) => p.category === c.slug).length;
+            const count = brandParts.filter((p) => p.category === c.slug).length;
             return (
               <Link
                 key={c.slug}
@@ -116,6 +120,52 @@ function BrandPage() {
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      <section className="border-t border-slate-200 bg-slate-50">
+        <div className="mx-auto max-w-[1440px] px-4 py-14 lg:px-8 lg:py-20">
+          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="tech-label">{brand.name} catalog</span>
+              <h2 className="mt-2 font-display text-[clamp(1.6rem,3vw,2.4rem)]">
+                {brand.name} products
+              </h2>
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+              {brandParts.length} parts · {brand.name} only
+            </span>
+          </div>
+
+          {brandParts.length === 0 ? (
+            <div className="border border-slate-200 bg-white p-10 text-center">
+              <p className="text-sm text-slate-600">
+                {brand.name} parts are quoted on request. Send us your model and serial number.
+              </p>
+              <Link to="/used-outboard-parts-request" className="btn-signal mt-4">
+                Request a part
+              </Link>
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+                {brandParts.slice(0, visible).map((part) => (
+                  <PartCard key={part.id} part={part} />
+                ))}
+              </div>
+              {visible < brandParts.length && (
+                <div className="mt-8 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setVisible((v) => v + 12)}
+                    className="btn-ghost"
+                  >
+                    Load more {brand.name} parts ({brandParts.length - visible} remaining)
+                  </button>
+                </div>
+              )}
+            </>
+          )}
         </div>
       </section>
 

@@ -12,8 +12,8 @@ function formatRemaining(ms: number) {
   return `${days}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
 }
 
-/** Time-based promotion banner, styled after the reference store's scheduled sale. */
-export function SaleBanner() {
+/** Time-based promotion card, styled after the reference store's scheduled sale. */
+export function SaleBanner({ className = "" }: { className?: string }) {
   // Starts empty so the server and client markup match, then ticks every second.
   const [now, setNow] = useState<number | null>(null);
 
@@ -27,18 +27,24 @@ export function SaleBanner() {
   if (remaining !== null && remaining <= 0) return null;
 
   return (
-    <div className="bg-gradient-to-br from-[#c0392b] to-[#e05a43] text-white">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-        <div className="flex items-start gap-2.5">
-          <Tag className="mt-0.5 h-4 w-4 shrink-0 text-white/90" />
+    <div
+      className={`rounded-xl bg-gradient-to-br from-[#c0392b] to-[#e05a43] px-5 py-4 text-white sm:px-6 ${className}`}
+    >
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <div className="flex items-start gap-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15">
+            <Tag className="h-4 w-4" />
+          </span>
           <div>
-            <p className="text-[13.5px] font-bold leading-snug">{saleBanner.title}</p>
-            <p className="text-[11.5px] leading-snug text-[#ffe] opacity-95">{saleBanner.copy}</p>
+            <h3 className="text-[17px] font-bold leading-snug text-white sm:text-[20px]">
+              {saleBanner.title}
+            </h3>
+            <p className="mt-0.5 text-[12px] leading-snug text-white/90">{saleBanner.copy}</p>
           </div>
         </div>
         <div className="shrink-0 sm:text-right">
-          <p className="text-[10px] uppercase tracking-[0.14em] text-[#ffe] opacity-95">Ends in</p>
-          <p className="text-[20px] font-extrabold tabular-nums tracking-[0.06em]">
+          <p className="text-[10px] uppercase tracking-[0.14em] text-white/85">Ends in</p>
+          <p className="text-[22px] font-extrabold tabular-nums tracking-[0.04em] sm:text-[24px]">
             {remaining === null ? "—" : formatRemaining(remaining)}
           </p>
         </div>

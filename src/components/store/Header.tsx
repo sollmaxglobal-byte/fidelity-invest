@@ -18,7 +18,6 @@ import { engines } from "@/data/engines";
 import { useCart } from "@/lib/store";
 import { useCurrency, type Currency } from "@/lib/currency";
 import { CategoryIcon, Logo, TechLabel } from "@/components/store/Brand";
-import { SaleBanner } from "@/components/store/SaleBanner";
 
 const nav = [
   { label: "Shop Outboard Parts", href: "/new-outboard-parts", mega: true },
@@ -66,26 +65,38 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50">
-      <SaleBanner />
-
-      <div className="border-b border-slate-200 bg-[#1d3557] text-white/80">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-1.5 text-[11px] lg:px-8">
+      <div className="border-b border-white/10 bg-[#16324f] text-white/80">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-1.5 text-[10.5px] lg:px-8 lg:text-[11px]">
           <span className="flex items-center gap-1.5">
-            <Truck className="h-3.5 w-3.5 text-white/60" />
+            <Truck className="h-3.5 w-3.5 shrink-0 text-white/60" />
             <span className="hidden sm:inline">
               Worldwide shipping · USA &amp; Australia warehouses
             </span>
-            <span className="sm:hidden">Worldwide shipping</span>
+            <span className="sm:hidden">USA &amp; Australia warehouses</span>
           </span>
           <div className="ml-auto flex flex-wrap items-center gap-x-3 gap-y-1">
             {warehouses.map((warehouse) => (
-              <a
-                key={warehouse.id}
-                href={warehouse.phoneHref}
-                className="flex items-center gap-1.5 transition hover:text-white"
-              >
-                <span aria-hidden>{warehouse.flag}</span> {warehouse.phone}
-              </a>
+              <span key={warehouse.id} className="flex items-center gap-1.5">
+                <span aria-hidden>{warehouse.flag}</span>
+                <a
+                  href={warehouse.phoneHref}
+                  title={`Call the ${warehouse.country} warehouse`}
+                  className="font-mono tracking-[0.02em] transition hover:text-white"
+                >
+                  {warehouse.phone}
+                </a>
+                <a
+                  href={warehouse.whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`WhatsApp the ${warehouse.country} warehouse at ${warehouse.whatsapp}`}
+                  title={`WhatsApp ${warehouse.country}: ${warehouse.whatsapp}`}
+                  className="flex items-center gap-1 text-[#8ee6a9] transition hover:text-white"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  <span className="hidden lg:inline">WhatsApp</span>
+                </a>
+              </span>
             ))}
             <a
               href={`mailto:${storeInfo.email}`}
