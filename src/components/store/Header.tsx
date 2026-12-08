@@ -18,6 +18,7 @@ import { engines } from "@/data/engines";
 import { useCart } from "@/lib/store";
 import { useCurrency, type Currency } from "@/lib/currency";
 import { CategoryIcon, Logo, TechLabel } from "@/components/store/Brand";
+import { SaleBanner } from "@/components/store/SaleBanner";
 
 const nav = [
   { label: "Shop Outboard Parts", href: "/new-outboard-parts", mega: true },
@@ -29,22 +30,6 @@ const nav = [
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
-
-export function HolidayNotice() {
-  return (
-    <div className="relative z-40 border-b border-amber-200 bg-amber-50">
-      <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-center gap-0.5 px-4 py-2 text-center sm:flex-row sm:gap-2">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-amber-800">
-          Holiday Shipping Notice
-        </span>
-        <span className="hidden h-3 w-px bg-amber-300 sm:block" />
-        <span className="text-[12px] leading-snug text-amber-900/80">
-          Estimated delivery dates may shift due to increased carrier volume and holiday delays.
-        </span>
-      </div>
-    </div>
-  );
-}
 
 export function SiteHeader() {
   const [mega, setMega] = useState(false);
@@ -81,23 +66,25 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50">
-      <HolidayNotice />
+      <SaleBanner />
 
       <div className="border-b border-slate-200 bg-[#1d3557] text-white/80">
-        <div className="mx-auto flex h-9 max-w-[1440px] items-center gap-4 px-4 text-[11px] lg:px-8">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-1.5 text-[11px] lg:px-8">
           <span className="flex items-center gap-1.5">
             <Truck className="h-3.5 w-3.5 text-white/60" />
-            <span className="hidden sm:inline">Worldwide shipping · USA &amp; Australia warehouses</span>
+            <span className="hidden sm:inline">
+              Worldwide shipping · USA &amp; Australia warehouses
+            </span>
             <span className="sm:hidden">Worldwide shipping</span>
           </span>
-          <div className="ml-auto flex items-center gap-3">
+          <div className="ml-auto flex flex-wrap items-center gap-x-3 gap-y-1">
             {warehouses.map((warehouse) => (
               <a
                 key={warehouse.id}
                 href={warehouse.phoneHref}
-                className="hidden items-center gap-1.5 transition hover:text-white md:flex"
+                className="flex items-center gap-1.5 transition hover:text-white"
               >
-                <Phone className="h-3 w-3" /> {warehouse.phone}
+                <span aria-hidden>{warehouse.flag}</span> {warehouse.phone}
               </a>
             ))}
             <a
@@ -161,9 +148,7 @@ export function SiteHeader() {
                   className="flex items-center gap-1.5 px-3 py-3 text-[12.5px] font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
                 >
                   {item.label}
-                  <ChevronDown
-                    className={`h-3.5 w-3.5 transition ${mega ? "rotate-180" : ""}`}
-                  />
+                  <ChevronDown className={`h-3.5 w-3.5 transition ${mega ? "rotate-180" : ""}`} />
                 </button>
               </div>
             ) : (
@@ -233,7 +218,7 @@ function PartQuickEntry({ className = "" }: { className?: string }) {
         e.preventDefault();
         const q = value.trim();
         if (!q) return;
-        navigate({ to: "/search", search: { q } });
+        navigate({ to: "/search", search: { q, hp: "", brand: "" } });
         setValue("");
       }}
     >
@@ -341,7 +326,12 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
       <div className="absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col overflow-y-auto bg-white p-6 shadow-2xl">
         <div className="flex items-center justify-between">
           <Logo compact />
-          <button type="button" onClick={onClose} aria-label="Close menu" className="text-slate-500">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="text-slate-500"
+          >
             <X className="h-6 w-6" />
           </button>
         </div>
@@ -431,7 +421,7 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
     const term = q.trim();
     if (!term) return;
     onClose();
-    navigate({ to: "/search", search: { q: term } });
+    navigate({ to: "/search", search: { q: term, hp: "", brand: "" } });
   };
 
   return (
@@ -515,7 +505,9 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
                           loading="lazy"
                         />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[13px] text-slate-700">{p.name}</span>
+                          <span className="block truncate text-[13px] text-slate-700">
+                            {p.name}
+                          </span>
                           <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate-400">
                             {p.sku}
                           </span>
