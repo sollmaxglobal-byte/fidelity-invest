@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ChevronDown,
@@ -7,14 +7,11 @@ import {
   Menu,
   MessageCircle,
   Phone,
-  Search,
   ShoppingCart,
   Truck,
   X,
 } from "lucide-react";
 import { categories, outboardBrands, storeInfo, warehouses } from "@/data/site";
-import { parts } from "@/data/parts";
-import { engines } from "@/data/engines";
 import { useCart } from "@/lib/store";
 import { useCurrency, type Currency } from "@/lib/currency";
 import { CategoryIcon, Logo, TechLabel } from "@/components/store/Brand";
@@ -33,7 +30,6 @@ const nav = [
 export function SiteHeader() {
   const [mega, setMega] = useState(false);
   const [mobile, setMobile] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const { count, openCart, pulse } = useCart();
   const [pulseKey, setPulseKey] = useState(0);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -43,17 +39,16 @@ export function SiteHeader() {
   }, [pulse]);
 
   useEffect(() => {
-    if (!mega && !mobile && !searchOpen) return;
+    if (!mega && !mobile) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setMega(false);
         setMobile(false);
-        setSearchOpen(false);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mega, mobile, searchOpen]);
+  }, [mega, mobile]);
 
   const openMega = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -76,25 +71,27 @@ export function SiteHeader() {
           </span>
           <div className="ml-auto flex flex-wrap items-center gap-x-3 gap-y-1">
             {warehouses.map((warehouse) => (
-              <span key={warehouse.id} className="flex items-center gap-1.5">
+              <span key={warehouse.id} className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 <span aria-hidden>{warehouse.flag}</span>
                 <a
                   href={warehouse.phoneHref}
-                  title={`Call the ${warehouse.country} warehouse`}
-                  className="font-mono tracking-[0.02em] transition hover:text-white"
+                  title={`Call the ${warehouse.country} warehouse at ${warehouse.phone}`}
+                  className="flex items-center gap-1 font-mono tracking-[0.02em] transition hover:text-white"
                 >
+                  <Phone className="h-3 w-3 shrink-0 text-white/60" />
+                  <span className="sr-only">Call </span>
                   {warehouse.phone}
                 </a>
                 <a
                   href={warehouse.whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`WhatsApp the ${warehouse.country} warehouse at ${warehouse.whatsapp}`}
-                  title={`WhatsApp ${warehouse.country}: ${warehouse.whatsapp}`}
-                  className="flex items-center gap-1 text-[#8ee6a9] transition hover:text-white"
+                  title={`WhatsApp ${warehouse.country} at ${warehouse.whatsapp}`}
+                  className="flex items-center gap-1 font-mono tracking-[0.02em] text-[#8ee6a9] transition hover:text-white"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" />
-                  <span className="hidden lg:inline">WhatsApp</span>
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                  <span className="sr-only">WhatsApp </span>
+                  {warehouse.whatsapp}
                 </a>
               </span>
             ))}
@@ -104,7 +101,6 @@ export function SiteHeader() {
             >
               <Mail className="h-3 w-3" /> Email
             </a>
-            <CurrencySwitch />
           </div>
         </div>
       </div>
@@ -115,17 +111,8 @@ export function SiteHeader() {
             <Logo />
           </Link>
 
-          <PartQuickEntry className="ml-2 hidden flex-1 md:flex" />
-
-          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-cyan/50 hover:text-cyan sm:h-10 sm:w-10 md:hidden"
-              aria-label="Search catalog"
-            >
-              <Search className="h-4 w-4" />
-            </button>
+          <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            <CurrencySwitch />
             <button
               type="button"
               onClick={openCart}
@@ -190,64 +177,33 @@ export function SiteHeader() {
       </div>
 
       <MobileMenu open={mobile} onClose={() => setMobile(false)} />
-      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   );
 }
 
-function CurrencySwitch() {
+function CurrencySwitch({ className = "" }: { className?: string }) {
   const { currency, setCurrency } = useCurrency();
   return (
-    <label className="relative flex h-7 items-center rounded border border-white/25 px-2">
+    <label
+      title="Display currency"
+      className={`relative flex h-9 shrink-0 items-center rounded-lg border border-slate-200 bg-white pl-1.5 pr-0.5 text-slate-600 transition hover:border-cyan/50 sm:h-10 sm:pl-2 sm:pr-1 ${className}`}
+    >
       <span className="sr-only">Currency</span>
       <select
         value={currency}
         onChange={(e) => setCurrency(e.target.value as Currency)}
         aria-label="Display currency"
-        className="appearance-none bg-transparent pr-4 text-[10px] font-semibold uppercase tracking-[0.06em] text-white/85 focus:outline-none"
+        className="appearance-none bg-transparent pr-3 text-[10px] font-semibold uppercase tracking-[0.04em] text-slate-600 focus:outline-none sm:pr-4 sm:text-[11px]"
       >
         <option value="USD" className="bg-white text-slate-900">
-          USD $
+          USD
         </option>
         <option value="AUD" className="bg-white text-slate-900">
-          AUD A$
+          AUD
         </option>
       </select>
-      <ChevronDown className="pointer-events-none absolute right-2 h-3 w-3 text-white/60" />
+      <ChevronDown className="pointer-events-none absolute right-1 h-3 w-3 text-slate-400" />
     </label>
-  );
-}
-
-function PartQuickEntry({ className = "" }: { className?: string }) {
-  const [value, setValue] = useState("");
-  const navigate = useNavigate();
-
-  return (
-    <form
-      className={`h-10 items-center overflow-hidden rounded-lg border border-slate-200 bg-white ${className}`}
-      onSubmit={(e) => {
-        e.preventDefault();
-        const q = value.trim();
-        if (!q) return;
-        navigate({ to: "/search", search: { q, hp: "", brand: "" } });
-        setValue("");
-      }}
-    >
-      <Search className="ml-3 h-4 w-4 shrink-0 text-slate-400" />
-      <input
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        placeholder="Search motors, parts, OEM number, brand…"
-        aria-label="Search motors, parts, OEM number or brand"
-        className="min-w-0 flex-1 bg-transparent px-2.5 text-[13px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
-      />
-      <button
-        type="submit"
-        className="h-full shrink-0 bg-primary px-4 text-[12px] font-semibold text-primary-foreground transition hover:bg-primary/90"
-      >
-        Search
-      </button>
-    </form>
   );
 }
 
@@ -335,7 +291,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
     <div className="fixed inset-0 z-[70] lg:hidden">
       <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={onClose} />
       <div className="absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col overflow-y-auto bg-white p-6 shadow-2xl">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <Logo compact />
           <button
             type="button"
@@ -374,7 +330,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             ))}
           </div>
         </div>
-        <div className="mt-8 space-y-2">
+        <div className="mt-6 space-y-2">
           {warehouses.map((warehouse) => (
             <div key={warehouse.id} className="flex gap-2">
               <a href={warehouse.phoneHref} className="btn-signal flex-1">
@@ -391,185 +347,6 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
               </a>
             </div>
           ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [q, setQ] = useState("");
-  const navigate = useNavigate();
-  const inputRef = useRef<HTMLInputElement>(null);
-  const { format: money } = useCurrency();
-
-  useEffect(() => {
-    if (open) {
-      setQ("");
-      setTimeout(() => inputRef.current?.focus(), 30);
-    }
-  }, [open]);
-
-  const results = useMemo(() => {
-    const term = q.trim().toLowerCase();
-    if (term.length < 2) return { parts: [], engines: [] };
-    return {
-      parts: parts
-        .filter(
-          (p) =>
-            p.name.toLowerCase().includes(term) ||
-            p.sku.toLowerCase().includes(term) ||
-            p.brand.toLowerCase().includes(term),
-        )
-        .slice(0, 6),
-      engines: engines.filter((e) => e.title.toLowerCase().includes(term)).slice(0, 3),
-    };
-  }, [q]);
-
-  if (!open) return null;
-
-  const submit = () => {
-    const term = q.trim();
-    if (!term) return;
-    onClose();
-    navigate({ to: "/search", search: { q: term, hp: "", brand: "" } });
-  };
-
-  return (
-    <div className="fixed inset-0 z-[70]">
-      <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative mx-auto mt-[10vh] w-[92%] max-w-3xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl">
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            submit();
-          }}
-          className="flex items-center gap-3 border-b border-slate-200 px-5 py-4"
-        >
-          <Search className="h-5 w-5 text-cyan" />
-          <input
-            ref={inputRef}
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search by part number, SKU, engine or brand…"
-            className="flex-1 bg-transparent text-[15px] text-slate-800 placeholder:text-slate-400 focus:outline-none"
-            aria-label="Search the catalog"
-          />
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close search"
-            className="text-slate-400 hover:text-slate-700"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </form>
-
-        <div className="max-h-[62vh] overflow-y-auto p-5">
-          {q.trim().length < 2 ? (
-            <div>
-              <TechLabel>Popular technical searches</TechLabel>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {[
-                  "Water pump kit",
-                  "Stator",
-                  "Propeller",
-                  "Gearcase",
-                  "Thermostat",
-                  "Fuel filter",
-                  "Oil pump",
-                ].map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setQ(t)}
-                    className="rounded-full border border-slate-200 px-3 py-1.5 text-[11px] font-medium text-slate-600 transition hover:border-cyan/50 hover:text-cyan"
-                  >
-                    {t}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-5">
-              {results.parts.length === 0 && results.engines.length === 0 && (
-                <p className="py-8 text-center text-sm text-slate-500">
-                  No catalog match. Try a part number, or request a used part.
-                </p>
-              )}
-              {results.parts.length > 0 && (
-                <div>
-                  <TechLabel>Parts</TechLabel>
-                  <div className="mt-2 divide-y divide-slate-100">
-                    {results.parts.map((p) => (
-                      <Link
-                        key={p.id}
-                        to="/product/$slug"
-                        params={{ slug: p.id }}
-                        onClick={onClose}
-                        className="flex items-center gap-3 py-2.5"
-                      >
-                        <img
-                          src={p.image}
-                          alt=""
-                          className="h-12 w-12 shrink-0 rounded object-cover"
-                          loading="lazy"
-                        />
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[13px] text-slate-700">
-                            {p.name}
-                          </span>
-                          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate-400">
-                            {p.sku}
-                          </span>
-                        </span>
-                        <span className="text-[12px] font-semibold text-slate-900">
-                          {money(p.price)}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {results.engines.length > 0 && (
-                <div>
-                  <TechLabel>Used engines</TechLabel>
-                  <div className="mt-2 divide-y divide-slate-100">
-                    {results.engines.map((e) => (
-                      <Link
-                        key={e.id}
-                        to="/product/$slug"
-                        params={{ slug: `engine-${e.slug}` }}
-                        onClick={onClose}
-                        className="flex items-center gap-3 py-2.5"
-                      >
-                        <img
-                          src={e.images[0]}
-                          alt=""
-                          className="h-12 w-12 shrink-0 rounded object-cover"
-                          loading="lazy"
-                        />
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[13px] text-slate-700">
-                            {e.title}
-                          </span>
-                          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate-400">
-                            {e.year} · {e.hp} HP
-                          </span>
-                        </span>
-                        <span className="text-[12px] font-semibold text-slate-900">
-                          {money(e.price)}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-              <button type="button" onClick={submit} className="btn-ghost w-full">
-                View all results for “{q.trim()}”
-              </button>
-            </div>
-          )}
         </div>
       </div>
     </div>

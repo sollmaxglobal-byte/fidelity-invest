@@ -75,7 +75,7 @@ export function SiteFooter() {
         <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
             <div className="[&_span.text-foreground]:text-white [&_.text-muted-foreground]:text-white/60">
-              <Logo />
+              <Logo onDark />
             </div>
             <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-white/65">
               A family business since {storeInfo.since}. New, used and remanufactured outboard
