@@ -210,10 +210,10 @@ function CurrencySwitch({ className = "" }: { className?: string }) {
         className="appearance-none bg-transparent pr-3.5 text-[10px] font-semibold uppercase tracking-[0.04em] text-slate-600 focus:outline-none sm:text-[11px]"
       >
         <option value="USD" className="bg-white text-slate-900">
-          USD $
+          USD
         </option>
         <option value="AUD" className="bg-white text-slate-900">
-          AUD A$
+          AUD
         </option>
       </select>
       <ChevronDown className="pointer-events-none absolute right-1 h-3 w-3 text-slate-400" />
@@ -338,22 +338,21 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
     <div className="fixed inset-0 z-[70] lg:hidden">
       <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={onClose} />
       <div className="absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col overflow-y-auto bg-white p-6 shadow-2xl">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <Logo compact />
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close menu"
-            className="text-slate-500"
-          >
-            <X className="h-6 w-6" />
-          </button>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <CurrencySwitch />
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close menu"
+              className="text-slate-500"
+            >
+              <X className="h-6 w-6" />
+            </button>
+          </div>
         </div>
-        <div className="mt-5 flex items-center justify-between border-b border-slate-100 pb-4">
-          <TechLabel>Currency</TechLabel>
-          <CurrencySwitch />
-        </div>
-        <div className="mt-5 space-y-1">
+        <div className="mt-8 space-y-1">
           {nav.map((item) => (
             <Link
               key={item.label}
