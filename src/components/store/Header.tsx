@@ -104,7 +104,6 @@ export function SiteHeader() {
             >
               <Mail className="h-3 w-3" /> Email
             </a>
-            <CurrencySwitch />
           </div>
         </div>
       </div>
@@ -118,6 +117,7 @@ export function SiteHeader() {
           <PartQuickEntry className="ml-2 hidden flex-1 md:flex" />
 
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+            <CurrencySwitch className="hidden md:flex" />
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -195,16 +195,19 @@ export function SiteHeader() {
   );
 }
 
-function CurrencySwitch() {
+function CurrencySwitch({ className = "" }: { className?: string }) {
   const { currency, setCurrency } = useCurrency();
   return (
-    <label className="relative flex h-7 items-center rounded border border-white/25 px-2">
+    <label
+      title="Display currency"
+      className={`relative flex h-9 shrink-0 items-center rounded-lg border border-slate-200 bg-white px-1.5 text-slate-600 transition hover:border-cyan/50 sm:h-10 sm:px-2 ${className}`}
+    >
       <span className="sr-only">Currency</span>
       <select
         value={currency}
         onChange={(e) => setCurrency(e.target.value as Currency)}
         aria-label="Display currency"
-        className="appearance-none bg-transparent pr-4 text-[10px] font-semibold uppercase tracking-[0.06em] text-white/85 focus:outline-none"
+        className="appearance-none bg-transparent pr-3.5 text-[10px] font-semibold uppercase tracking-[0.04em] text-slate-600 focus:outline-none sm:text-[11px]"
       >
         <option value="USD" className="bg-white text-slate-900">
           USD $
@@ -213,7 +216,7 @@ function CurrencySwitch() {
           AUD A$
         </option>
       </select>
-      <ChevronDown className="pointer-events-none absolute right-2 h-3 w-3 text-white/60" />
+      <ChevronDown className="pointer-events-none absolute right-1 h-3 w-3 text-slate-400" />
     </label>
   );
 }
@@ -346,7 +349,11 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             <X className="h-6 w-6" />
           </button>
         </div>
-        <div className="mt-8 space-y-1">
+        <div className="mt-5 flex items-center justify-between border-b border-slate-100 pb-4">
+          <TechLabel>Currency</TechLabel>
+          <CurrencySwitch />
+        </div>
+        <div className="mt-5 space-y-1">
           {nav.map((item) => (
             <Link
               key={item.label}
@@ -374,7 +381,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             ))}
           </div>
         </div>
-        <div className="mt-8 space-y-2">
+        <div className="mt-6 space-y-2">
           {warehouses.map((warehouse) => (
             <div key={warehouse.id} className="flex gap-2">
               <a href={warehouse.phoneHref} className="btn-signal flex-1">

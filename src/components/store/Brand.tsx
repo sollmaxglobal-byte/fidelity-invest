@@ -18,25 +18,26 @@ import {
   Zap,
 } from "lucide-react";
 
-export function Logo({ compact = false }: { compact?: boolean }) {
+const LOGO_MARK =
+  "https://media.base44.com/images/public/6b188342b7e7c272c144ebdd/ed04fc5ead2a7e307b5eec84e636ceb6_generated_1dcb1ee3.png";
+
+export function Logo({
+  compact = false,
+  onDark = false,
+}: {
+  compact?: boolean;
+  onDark?: boolean;
+}) {
   return (
-    <span className="flex items-center gap-2.5 sm:gap-3">
-      <span className="relative grid h-10 w-10 place-items-center rounded-lg bg-cyan/10 sm:h-11 sm:w-11">
-        <span className="absolute inset-[5px] rounded border border-cyan/25" />
-        <svg viewBox="0 0 32 32" className="h-6 w-6 text-cyan" aria-hidden="true">
-          <circle
-            cx="16"
-            cy="16"
-            r="9"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1"
-            opacity="0.55"
-          />
-          <circle cx="16" cy="16" r="3.2" fill="currentColor" />
-          <path d="M16 1v7M16 24v7M1 16h7M24 16h7" stroke="currentColor" strokeWidth="1" />
-        </svg>
-      </span>
+    <span className="flex items-center gap-2 sm:gap-2.5">
+      <img
+        src={LOGO_MARK}
+        alt=""
+        aria-hidden="true"
+        className={`h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10 ${
+          onDark ? "rounded-lg bg-white p-0.5" : ""
+        }`}
+      />
       <span className="flex flex-col leading-none">
         <span className="font-display text-[13.5px] font-bold leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[18px]">
           OUTBOARD <span className="text-cyan">MOTORS</span>
