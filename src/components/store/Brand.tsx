@@ -21,13 +21,7 @@ import {
 const LOGO_MARK =
   "https://media.base44.com/images/public/6b188342b7e7c272c144ebdd/ed04fc5ead2a7e307b5eec84e636ceb6_generated_1dcb1ee3.png";
 
-export function Logo({
-  compact = false,
-  onDark = false,
-}: {
-  compact?: boolean;
-  onDark?: boolean;
-}) {
+export function Logo({ compact = false, onDark = false }: { compact?: boolean; onDark?: boolean }) {
   return (
     <span className="flex items-center gap-2 sm:gap-2.5">
       <img
