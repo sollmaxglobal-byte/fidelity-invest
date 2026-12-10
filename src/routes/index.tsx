@@ -6,6 +6,7 @@ import { promos, warehouses } from "@/data/site";
 import { PartCard, EngineCard } from "@/components/store/ProductCard";
 import { CatalogSearchForm } from "@/components/store/SearchBar";
 import { SaleBanner } from "@/components/store/SaleBanner";
+import { BoatCategoryTileSlider } from "@/components/store/BoatCategoryTileSlider";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -155,14 +156,16 @@ function CategoryGrid() {
     {
       name: "Boats",
       href: "/boats",
-      image: "/boats/center-console-boats.svg",
+      image: "/boats/center-console-boats.jpg",
       note: "New & used complete boats",
       span: "lg:col-span-2",
+      slider: true,
     },
     {
       name: "Boat Parts",
       href: "/boat-parts",
-      image: "/boat-parts/deck-hull-hardware.svg",
+      image:
+        "https://images.pexels.com/photos/4253981/pexels-photo-4253981.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1000&fit=crop",
       note: "Deck, seating, electrical & trailers",
       span: "lg:col-span-2",
     },
@@ -204,34 +207,38 @@ function CategoryGrid() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {cards.map((card) => (
-          <Link
-            key={card.name}
-            to={card.href}
-            className={`group overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/5 ${card.span}`}
-          >
-            <div className="relative aspect-[16/11] overflow-hidden bg-slate-100">
-              <img
-                src={card.image}
-                alt={card.name}
-                className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-              />
-            </div>
-            <div className="flex items-center justify-between gap-3 bg-[#1d689e] p-4">
-              <div>
-                <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-white/70">
-                  {card.note}
-                </p>
-                <h3 className="mt-1 text-[16px] font-semibold leading-tight text-white">
-                  {card.name}
-                </h3>
+        {cards.map((card) =>
+          "slider" in card && card.slider ? (
+            <BoatCategoryTileSlider key={card.name} />
+          ) : (
+            <Link
+              key={card.name}
+              to={card.href}
+              className={`group overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/5 ${card.span}`}
+            >
+              <div className="relative aspect-[16/11] overflow-hidden bg-slate-100">
+                <img
+                  src={card.image}
+                  alt={card.name}
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                />
               </div>
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15 text-white transition group-hover:bg-primary group-hover:text-primary-foreground">
-                <ArrowRight className="h-4 w-4" />
-              </span>
-            </div>
-          </Link>
-        ))}
+              <div className="flex items-center justify-between gap-3 bg-[#1d689e] p-4">
+                <div>
+                  <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-white/70">
+                    {card.note}
+                  </p>
+                  <h3 className="mt-1 text-[16px] font-semibold leading-tight text-white">
+                    {card.name}
+                  </h3>
+                </div>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15 text-white transition group-hover:bg-primary group-hover:text-primary-foreground">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </div>
+            </Link>
+          ),
+        )}
       </div>
     </section>
   );
