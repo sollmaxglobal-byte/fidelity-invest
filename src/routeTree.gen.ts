@@ -32,6 +32,7 @@ import { Route as BoatsSlugRouteImport } from './routes/boats.$slug'
 import { Route as BrandsBrandRouteImport } from './routes/brands.$brand'
 import { Route as PartsCategoryRouteImport } from './routes/parts.$category'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
+import { Route as ApiNowpaymentsIpnRouteImport } from './routes/api/nowpayments/ipn'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -150,6 +151,11 @@ const ProductSlugRoute = ProductSlugRouteImport.update({
   path: '/product/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiNowpaymentsIpnRoute = ApiNowpaymentsIpnRouteImport.update({
+  id: '/api/nowpayments/ipn',
+  path: '/api/nowpayments/ipn',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -175,6 +181,7 @@ export interface FileRoutesByFullPath {
   '/product/$slug': typeof ProductSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/boats/': typeof BoatsIndexRoute
+  '/api/nowpayments/ipn': typeof ApiNowpaymentsIpnRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -200,6 +207,7 @@ export interface FileRoutesByTo {
   '/product/$slug': typeof ProductSlugRoute
   '/blog': typeof BlogIndexRoute
   '/boats': typeof BoatsIndexRoute
+  '/api/nowpayments/ipn': typeof ApiNowpaymentsIpnRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -226,6 +234,7 @@ export interface FileRoutesById {
   '/product/$slug': typeof ProductSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/boats/': typeof BoatsIndexRoute
+  '/api/nowpayments/ipn': typeof ApiNowpaymentsIpnRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -253,6 +262,7 @@ export interface FileRouteTypes {
     | '/product/$slug'
     | '/blog/'
     | '/boats/'
+    | '/api/nowpayments/ipn'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -278,6 +288,7 @@ export interface FileRouteTypes {
     | '/product/$slug'
     | '/blog'
     | '/boats'
+    | '/api/nowpayments/ipn'
   id:
     | '__root__'
     | '/'
@@ -303,6 +314,7 @@ export interface FileRouteTypes {
     | '/product/$slug'
     | '/blog/'
     | '/boats/'
+    | '/api/nowpayments/ipn'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -329,6 +341,7 @@ export interface RootRouteChildren {
   ProductSlugRoute: typeof ProductSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   BoatsIndexRoute: typeof BoatsIndexRoute
+  ApiNowpaymentsIpnRoute: typeof ApiNowpaymentsIpnRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -494,6 +507,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/nowpayments/ipn': {
+      id: '/api/nowpayments/ipn'
+      path: '/api/nowpayments/ipn'
+      fullPath: '/api/nowpayments/ipn'
+      preLoaderRoute: typeof ApiNowpaymentsIpnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -521,6 +541,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductSlugRoute: ProductSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   BoatsIndexRoute: BoatsIndexRoute,
+  ApiNowpaymentsIpnRoute: ApiNowpaymentsIpnRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
