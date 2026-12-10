@@ -79,7 +79,7 @@ export function SiteFooter() {
             </div>
             <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-white/65">
               A family business since {storeInfo.since}. New, used and remanufactured outboard
-              parts, used outboards and new Suzuki outboards — shipped worldwide from our Australia
+              parts, used outboards and new outboard motors — shipped worldwide from our Australia
               and United States warehouses.
             </p>
             <div className="mt-5 space-y-2 text-[12.5px] text-white/65">

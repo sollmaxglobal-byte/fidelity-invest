@@ -121,17 +121,6 @@ export function SiteHeader() {
           </Link>
 
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
-            <button
-              type="button"
-              onClick={() => setSearch(true)}
-              className="flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 text-slate-600 transition hover:border-cyan/50 hover:text-slate-900 sm:h-10 sm:px-3"
-              aria-label="Search every product on the site"
-            >
-              <Search className="h-4 w-4" />
-              <span className="hidden text-[11px] font-semibold uppercase tracking-[0.08em] sm:inline">
-                Search
-              </span>
-            </button>
             <CurrencySwitch />
             <button
               type="button"

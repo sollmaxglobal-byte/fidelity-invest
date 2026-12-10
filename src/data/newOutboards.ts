@@ -1,13 +1,10 @@
 /**
  * New outboard motors — the New Outboards department.
  *
- * Suzuki four-strokes are sold new by the warehouse (authorized Suzuki Marine
- * dealer). Every other current manufacturer is supplied and rigged to order, so
- * it carries no online models — it routes to a quoted repower instead.
- *
- * Motors are grouped into horsepower families. A brand view and a family view
- * only ever list motors that belong to that exact brand and family: nothing is
- * mixed across manufacturers or horsepower classes.
+ * Every current manufacturer's new four-stroke range is listed here, grouped
+ * into horsepower families and then into horsepower bands. A brand, family or
+ * band view only ever lists motors that belong to that exact selection:
+ * nothing is mixed across manufacturers or engine classes.
  */
 import { brandBySlug } from "@/data/site";
 
@@ -27,6 +24,23 @@ const SUZUKI_IMAGES = {
   df350: `${CDN}/original/image-manager/df350a-rc-black-diagonal-from2023my.jpg`,
 };
 
+/** Brand photography used for the manufacturers quoted to order. */
+const BRAND_PHOTOS: Record<string, string> = {
+  yamaha:
+    "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/products/9889/45646/IMG_6932__42891.1795544575.JPG?c=2",
+  "mercury-mariner":
+    "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/products/9872/45296/IMG_6923__18561.1793732848.JPG?c=2",
+  honda:
+    "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/products/9884/45550/IMG_7052__11009.1793985014.JPG?c=2",
+  "nissan-tohatsu":
+    "https://cdn11.bigcommerce.com/s-twxpu5v/product_images/uploaded_images/tohat.png",
+};
+
+export type NewOutboardSubcategory = {
+  slug: string;
+  label: string;
+};
+
 export type NewOutboardCategory = {
   slug: string;
   label: string;
@@ -35,6 +49,8 @@ export type NewOutboardCategory = {
   range: string;
   description: string;
   image: string;
+  /** Horsepower bands inside this family. */
+  subs: NewOutboardSubcategory[];
 };
 
 export type NewOutboardModel = {
@@ -44,6 +60,8 @@ export type NewOutboardModel = {
   hp: number;
   /** Category slug from newOutboardCategories. */
   category: string;
+  /** Subcategory slug from the category's subs. */
+  sub: string;
   tags: string[];
   image: string;
 };
@@ -52,9 +70,6 @@ export type NewOutboardBrand = {
   slug: string;
   name: string;
   image: string;
-  /** `stocked` sells new online; `quote` is supplied and rigged to order. */
-  status: "stocked" | "quote";
-  note: string;
 };
 
 export const newOutboardCategories: NewOutboardCategory[] = [
@@ -66,6 +81,11 @@ export const newOutboardCategories: NewOutboardCategory[] = [
     description:
       "Tiller and remote portables for tenders, inflatables, jon boats and small fishing boats.",
     image: SUZUKI_IMAGES.portable,
+    subs: [
+      { slug: "2-6", label: "2.5–6 HP" },
+      { slug: "8-20", label: "8–20 HP" },
+      { slug: "25-30", label: "25–30 HP" },
+    ],
   },
   {
     slug: "mid-size",
@@ -74,6 +94,10 @@ export const newOutboardCategories: NewOutboardCategory[] = [
     range: "40 – 90 HP",
     description: "Four-cylinder mid-range engines for pontoons, bay boats and aluminium hulls.",
     image: SUZUKI_IMAGES.df75,
+    subs: [
+      { slug: "40-60", label: "40–60 HP" },
+      { slug: "70-90", label: "70–90 HP" },
+    ],
   },
   {
     slug: "inline-four",
@@ -82,22 +106,34 @@ export const newOutboardCategories: NewOutboardCategory[] = [
     range: "115 – 200 HP",
     description: "Inline four power for bay boats, offshore hulls and complete repowers.",
     image: SUZUKI_IMAGES.df175,
+    subs: [
+      { slug: "115-150", label: "115–150 HP" },
+      { slug: "175-200", label: "175–200 HP" },
+    ],
   },
   {
     slug: "v6",
     label: "V6",
-    short: "200–300",
-    range: "200 – 300 HP",
+    short: "225–300",
+    range: "225 – 300 HP",
     description: "V6 blocks for larger offshore boats, twins and heavy repower projects.",
     image: SUZUKI_IMAGES.df250,
+    subs: [
+      { slug: "225-250", label: "225–250 HP" },
+      { slug: "300", label: "300 HP" },
+    ],
   },
   {
-    slug: "dual-prop",
-    label: "Dual prop",
-    short: "300–350",
-    range: "300 – 350 HP",
-    description: "Contra-rotating dual-prop engines for premium offshore repowers.",
+    slug: "high-output",
+    label: "High output",
+    short: "300–400",
+    range: "300 – 400 HP",
+    description: "High-horsepower V6 and V8 engines for premium offshore repowers.",
     image: SUZUKI_IMAGES.df350,
+    subs: [
+      { slug: "300-350", label: "300–350 HP" },
+      { slug: "350-plus", label: "350 HP +" },
+    ],
   },
 ];
 
@@ -107,61 +143,163 @@ const NEW_OUTBOARD_BRAND_SLUGS = ["suzuki", "yamaha", "mercury-mariner", "honda"
 export const newOutboardBrands: NewOutboardBrand[] = NEW_OUTBOARD_BRAND_SLUGS.flatMap((slug) => {
   const brand = brandBySlug(slug);
   if (!brand) return [];
-  return [
-    {
-      slug: brand.slug,
-      name: brand.name,
-      image: brand.image,
-      status: slug === "suzuki" ? "stocked" : "quote",
-      note:
-        slug === "suzuki"
-          ? "Authorized dealer · sold new online"
-          : "Current model · supplied & rigged to order",
-    },
-  ];
+  return [{ slug: brand.slug, name: brand.name, image: brand.image }];
 });
 
-const suzukiModel = (
-  model: string,
+const TAGS: Record<string, string[]> = {
+  portables: ["Tiller", "Portable"],
+  "mid-size": ["EFI", "Remote"],
+  "inline-four": ["EFI", "Inline 4"],
+  v6: ["EFI", "V6"],
+  "high-output": ["High output", "Remote"],
+};
+
+const model = (
+  brandSlug: string,
+  name: string,
   hp: number,
   category: string,
-  image: string,
-  tags: string[],
+  sub: string,
+  image?: string,
 ): NewOutboardModel => ({
-  id: `suzuki-${model.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-  brandSlug: "suzuki",
-  model,
+  id: `${brandSlug}-${name.toLowerCase().replace(/[^a-z0-9.]+/g, "-")}`,
+  brandSlug,
+  model: name,
   hp,
   category,
-  tags,
-  image,
+  sub,
+  tags: TAGS[category] ?? [],
+  image: image ?? BRAND_PHOTOS[brandSlug],
 });
 
+const suzukiModels: NewOutboardModel[] = [
+  model("suzuki", "DF2.5", 2.5, "portables", "2-6", SUZUKI_IMAGES.portable),
+  model("suzuki", "DF4", 4, "portables", "2-6", SUZUKI_IMAGES.portable),
+  model("suzuki", "DF5", 5, "portables", "2-6", SUZUKI_IMAGES.portable),
+  model("suzuki", "DF6", 6, "portables", "2-6", SUZUKI_IMAGES.portable),
+  model("suzuki", "DF9.9", 9.9, "portables", "8-20", SUZUKI_IMAGES.df99),
+  model("suzuki", "DF15", 15, "portables", "8-20", SUZUKI_IMAGES.df15),
+  model("suzuki", "DF20", 20, "portables", "8-20", SUZUKI_IMAGES.df20),
+  model("suzuki", "DF25", 25, "portables", "25-30", SUZUKI_IMAGES.df25),
+  model("suzuki", "DF30", 30, "portables", "25-30", SUZUKI_IMAGES.df30),
+  model("suzuki", "DF40A", 40, "mid-size", "40-60", SUZUKI_IMAGES.df75),
+  model("suzuki", "DF50A", 50, "mid-size", "40-60", SUZUKI_IMAGES.df75),
+  model("suzuki", "DF60A", 60, "mid-size", "40-60", SUZUKI_IMAGES.df75),
+  model("suzuki", "DF75A", 75, "mid-size", "70-90", SUZUKI_IMAGES.df75),
+  model("suzuki", "DF90A", 90, "mid-size", "70-90", SUZUKI_IMAGES.df75),
+  model("suzuki", "DF115", 115, "inline-four", "115-150", SUZUKI_IMAGES.df175),
+  model("suzuki", "DF140", 140, "inline-four", "115-150", SUZUKI_IMAGES.df175),
+  model("suzuki", "DF150", 150, "inline-four", "115-150", SUZUKI_IMAGES.df175),
+  model("suzuki", "DF175", 175, "inline-four", "175-200", SUZUKI_IMAGES.df175),
+  model("suzuki", "DF200", 200, "inline-four", "175-200", SUZUKI_IMAGES.df175),
+  model("suzuki", "DF225", 225, "v6", "225-250", SUZUKI_IMAGES.df250),
+  model("suzuki", "DF250", 250, "v6", "225-250", SUZUKI_IMAGES.df250),
+  model("suzuki", "DF300", 300, "v6", "300", SUZUKI_IMAGES.df250),
+  model("suzuki", "DF300AP", 300, "high-output", "300-350", SUZUKI_IMAGES.df350),
+  model("suzuki", "DF350A", 350, "high-output", "350-plus", SUZUKI_IMAGES.df350),
+];
+
+const yamahaModels: NewOutboardModel[] = [
+  model("yamaha", "F2.5", 2.5, "portables", "2-6"),
+  model("yamaha", "F4", 4, "portables", "2-6"),
+  model("yamaha", "F6", 6, "portables", "2-6"),
+  model("yamaha", "F9.9", 9.9, "portables", "8-20"),
+  model("yamaha", "F15", 15, "portables", "8-20"),
+  model("yamaha", "F20", 20, "portables", "8-20"),
+  model("yamaha", "F25", 25, "portables", "25-30"),
+  model("yamaha", "F30", 30, "portables", "25-30"),
+  model("yamaha", "F40", 40, "mid-size", "40-60"),
+  model("yamaha", "F50", 50, "mid-size", "40-60"),
+  model("yamaha", "F60", 60, "mid-size", "40-60"),
+  model("yamaha", "F70", 70, "mid-size", "70-90"),
+  model("yamaha", "F75", 75, "mid-size", "70-90"),
+  model("yamaha", "F90", 90, "mid-size", "70-90"),
+  model("yamaha", "F115", 115, "inline-four", "115-150"),
+  model("yamaha", "F150", 150, "inline-four", "115-150"),
+  model("yamaha", "F175", 175, "inline-four", "175-200"),
+  model("yamaha", "F200", 200, "inline-four", "175-200"),
+  model("yamaha", "F225", 225, "v6", "225-250"),
+  model("yamaha", "F250", 250, "v6", "225-250"),
+  model("yamaha", "F300", 300, "v6", "300"),
+  model("yamaha", "F350", 350, "high-output", "350-plus"),
+];
+
+const mercuryModels: NewOutboardModel[] = [
+  model("mercury-mariner", "2.5", 2.5, "portables", "2-6"),
+  model("mercury-mariner", "3.5", 3.5, "portables", "2-6"),
+  model("mercury-mariner", "5", 5, "portables", "2-6"),
+  model("mercury-mariner", "6", 6, "portables", "2-6"),
+  model("mercury-mariner", "9.9", 9.9, "portables", "8-20"),
+  model("mercury-mariner", "15", 15, "portables", "8-20"),
+  model("mercury-mariner", "20", 20, "portables", "8-20"),
+  model("mercury-mariner", "25", 25, "portables", "25-30"),
+  model("mercury-mariner", "30", 30, "portables", "25-30"),
+  model("mercury-mariner", "40", 40, "mid-size", "40-60"),
+  model("mercury-mariner", "50", 50, "mid-size", "40-60"),
+  model("mercury-mariner", "60", 60, "mid-size", "40-60"),
+  model("mercury-mariner", "75", 75, "mid-size", "70-90"),
+  model("mercury-mariner", "90", 90, "mid-size", "70-90"),
+  model("mercury-mariner", "115", 115, "inline-four", "115-150"),
+  model("mercury-mariner", "150", 150, "inline-four", "115-150"),
+  model("mercury-mariner", "200", 200, "inline-four", "175-200"),
+  model("mercury-mariner", "225", 225, "v6", "225-250"),
+  model("mercury-mariner", "250", 250, "v6", "225-250"),
+  model("mercury-mariner", "300", 300, "v6", "300"),
+  model("mercury-mariner", "350 Verado", 350, "high-output", "350-plus"),
+];
+
+const hondaModels: NewOutboardModel[] = [
+  model("honda", "BF2.3", 2.3, "portables", "2-6"),
+  model("honda", "BF5", 5, "portables", "2-6"),
+  model("honda", "BF6", 6, "portables", "2-6"),
+  model("honda", "BF8", 8, "portables", "8-20"),
+  model("honda", "BF10", 10, "portables", "8-20"),
+  model("honda", "BF15", 15, "portables", "8-20"),
+  model("honda", "BF20", 20, "portables", "8-20"),
+  model("honda", "BF25", 25, "portables", "25-30"),
+  model("honda", "BF30", 30, "portables", "25-30"),
+  model("honda", "BF40", 40, "mid-size", "40-60"),
+  model("honda", "BF50", 50, "mid-size", "40-60"),
+  model("honda", "BF60", 60, "mid-size", "40-60"),
+  model("honda", "BF75", 75, "mid-size", "70-90"),
+  model("honda", "BF90", 90, "mid-size", "70-90"),
+  model("honda", "BF115", 115, "inline-four", "115-150"),
+  model("honda", "BF150", 150, "inline-four", "115-150"),
+  model("honda", "BF200", 200, "inline-four", "175-200"),
+  model("honda", "BF225", 225, "v6", "225-250"),
+  model("honda", "BF250", 250, "v6", "225-250"),
+  model("honda", "BF350", 350, "high-output", "350-plus"),
+];
+
+const tohatsuModels: NewOutboardModel[] = [
+  model("nissan-tohatsu", "MFS2.5", 2.5, "portables", "2-6"),
+  model("nissan-tohatsu", "MFS3.5", 3.5, "portables", "2-6"),
+  model("nissan-tohatsu", "MFS5", 5, "portables", "2-6"),
+  model("nissan-tohatsu", "MFS6", 6, "portables", "2-6"),
+  model("nissan-tohatsu", "MFS8", 8, "portables", "8-20"),
+  model("nissan-tohatsu", "MFS9.8", 9.8, "portables", "8-20"),
+  model("nissan-tohatsu", "MFS15", 15, "portables", "8-20"),
+  model("nissan-tohatsu", "MFS20", 20, "portables", "8-20"),
+  model("nissan-tohatsu", "MFS25", 25, "portables", "25-30"),
+  model("nissan-tohatsu", "MFS30", 30, "portables", "25-30"),
+  model("nissan-tohatsu", "MFS40", 40, "mid-size", "40-60"),
+  model("nissan-tohatsu", "MFS50", 50, "mid-size", "40-60"),
+  model("nissan-tohatsu", "MFS60", 60, "mid-size", "40-60"),
+  model("nissan-tohatsu", "MFS75", 75, "mid-size", "70-90"),
+  model("nissan-tohatsu", "MFS90", 90, "mid-size", "70-90"),
+  model("nissan-tohatsu", "MFS115", 115, "inline-four", "115-150"),
+  model("nissan-tohatsu", "MFS150", 150, "inline-four", "115-150"),
+  model("nissan-tohatsu", "MFS200", 200, "inline-four", "175-200"),
+  model("nissan-tohatsu", "MFS250", 250, "v6", "225-250"),
+  model("nissan-tohatsu", "MFS300", 300, "high-output", "300-350"),
+];
+
 export const newOutboardModels: NewOutboardModel[] = [
-  suzukiModel("DF2.5", 2.5, "portables", SUZUKI_IMAGES.portable, ["Tiller", "Manual start"]),
-  suzukiModel("DF4", 4, "portables", SUZUKI_IMAGES.portable, ["Tiller", "Portable"]),
-  suzukiModel("DF5", 5, "portables", SUZUKI_IMAGES.portable, ["Tiller", "Portable"]),
-  suzukiModel("DF6", 6, "portables", SUZUKI_IMAGES.portable, ["Tiller", "Portable"]),
-  suzukiModel("DF9.9", 9.9, "portables", SUZUKI_IMAGES.df99, ["EFI", "Tiller or remote"]),
-  suzukiModel("DF15", 15, "portables", SUZUKI_IMAGES.df15, ["EFI", "Tiller or remote"]),
-  suzukiModel("DF20", 20, "portables", SUZUKI_IMAGES.df20, ["EFI", "Tiller or remote"]),
-  suzukiModel("DF25", 25, "portables", SUZUKI_IMAGES.df25, ["EFI", "Tiller or remote"]),
-  suzukiModel("DF30", 30, "portables", SUZUKI_IMAGES.df30, ["EFI", "Tiller or remote"]),
-  suzukiModel("DF40A", 40, "mid-size", SUZUKI_IMAGES.df75, ["EFI", "Remote"]),
-  suzukiModel("DF50A", 50, "mid-size", SUZUKI_IMAGES.df75, ["EFI", "Remote"]),
-  suzukiModel("DF60A", 60, "mid-size", SUZUKI_IMAGES.df75, ["EFI", "Remote"]),
-  suzukiModel("DF75A", 75, "mid-size", SUZUKI_IMAGES.df75, ["EFI", "Remote"]),
-  suzukiModel("DF90A", 90, "mid-size", SUZUKI_IMAGES.df75, ["EFI", "Remote"]),
-  suzukiModel("DF115", 115, "inline-four", SUZUKI_IMAGES.df175, ["EFI", "Inline 4"]),
-  suzukiModel("DF140", 140, "inline-four", SUZUKI_IMAGES.df175, ["EFI", "Inline 4"]),
-  suzukiModel("DF150", 150, "inline-four", SUZUKI_IMAGES.df175, ["EFI", "Inline 4"]),
-  suzukiModel("DF175", 175, "inline-four", SUZUKI_IMAGES.df175, ["EFI", "Inline 4"]),
-  suzukiModel("DF200", 200, "inline-four", SUZUKI_IMAGES.df175, ["EFI", "Inline 4"]),
-  suzukiModel("DF225", 225, "v6", SUZUKI_IMAGES.df250, ["EFI", "V6"]),
-  suzukiModel("DF250", 250, "v6", SUZUKI_IMAGES.df250, ["EFI", "V6"]),
-  suzukiModel("DF300", 300, "v6", SUZUKI_IMAGES.df250, ["EFI", "V6"]),
-  suzukiModel("DF300AP", 300, "dual-prop", SUZUKI_IMAGES.df350, ["Dual prop", "Remote"]),
-  suzukiModel("DF350A", 350, "dual-prop", SUZUKI_IMAGES.df350, ["Dual prop", "Remote"]),
+  ...suzukiModels,
+  ...yamahaModels,
+  ...mercuryModels,
+  ...hondaModels,
+  ...tohatsuModels,
 ];
 
 export const newOutboardBrandBySlug = (slug: string) =>
@@ -170,16 +308,25 @@ export const newOutboardBrandBySlug = (slug: string) =>
 export const newOutboardCategoryBySlug = (slug: string) =>
   newOutboardCategories.find((category) => category.slug === slug);
 
-/** Strict brand + family filtering — never mixes another brand or family in. */
-export const newOutboardModelsIn = (brandSlug?: string, categorySlug?: string) =>
+export const newOutboardSubBySlug = (categorySlug?: string, subSlug?: string) =>
+  categorySlug && subSlug
+    ? newOutboardCategoryBySlug(categorySlug)?.subs.find((sub) => sub.slug === subSlug)
+    : undefined;
+
+/** Strict brand + family + band filtering — never mixes another selection in. */
+export const newOutboardModelsIn = (brandSlug?: string, categorySlug?: string, subSlug?: string) =>
   newOutboardModels.filter(
     (motor) =>
       (!brandSlug || motor.brandSlug === brandSlug) &&
-      (!categorySlug || motor.category === categorySlug),
+      (!categorySlug || motor.category === categorySlug) &&
+      (!subSlug || motor.sub === subSlug),
   );
 
-export const newOutboardBrandCount = (brandSlug: string) =>
-  newOutboardModels.filter((motor) => motor.brandSlug === brandSlug).length;
+export const newOutboardBrandCount = (brandSlug: string, categorySlug?: string, subSlug?: string) =>
+  newOutboardModelsIn(brandSlug, categorySlug, subSlug).length;
 
 export const newOutboardCategoryCount = (categorySlug: string, brandSlug?: string) =>
   newOutboardModelsIn(brandSlug, categorySlug).length;
+
+export const newOutboardSubCount = (categorySlug: string, subSlug: string, brandSlug?: string) =>
+  newOutboardModelsIn(brandSlug, categorySlug, subSlug).length;
