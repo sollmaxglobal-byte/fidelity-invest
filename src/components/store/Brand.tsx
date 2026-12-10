@@ -18,30 +18,20 @@ import {
   Zap,
 } from "lucide-react";
 
-const LOGO_MARK =
-  "https://media.base44.com/images/public/6b188342b7e7c272c144ebdd/ed04fc5ead2a7e307b5eec84e636ceb6_generated_1dcb1ee3.png";
-
 export function Logo({ compact = false, onDark = false }: { compact?: boolean; onDark?: boolean }) {
   return (
-    <span className="flex items-center gap-2 sm:gap-2.5">
-      <img
-        src={LOGO_MARK}
-        alt=""
-        aria-hidden="true"
-        className={`h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10 ${
-          onDark ? "rounded-lg bg-white p-0.5" : ""
-        }`}
-      />
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[13.5px] font-bold leading-[1.1] tracking-[-0.02em] text-foreground sm:text-[18px]">
-          OUTBOARD <span className="text-cyan">MOTORS</span>
-        </span>
-        {!compact && (
-          <span className="mt-1 font-mono text-[8.5px] uppercase tracking-[0.24em] text-muted-foreground">
+    <span className={`flex flex-col leading-none ${onDark ? "text-white" : "text-foreground"}`}>
+      <span className="whitespace-nowrap font-display text-[15px] font-bold leading-none tracking-[-0.015em] sm:text-[19px]">
+        OUTBOARD <span className="text-cyan">MOTORS</span>
+      </span>
+      {!compact && (
+        <span className="mt-1 flex items-center gap-1.5">
+          <span aria-hidden="true" className="h-px w-4 shrink-0 bg-cyan/60" />
+          <span className="whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.26em] text-muted-foreground sm:text-[9px]">
             &amp; Boat Parts
           </span>
-        )}
-      </span>
+        </span>
+      )}
     </span>
   );
 }
