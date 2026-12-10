@@ -1,6 +1,8 @@
 // Server-only helpers for the crypto payment gateway (NowPayments + sandbox fallback).
 // Secrets are injected by the platform at runtime; they are never hardcoded here.
 
+import { createHmac, timingSafeEqual } from "node:crypto";
+
 export type CryptoCurrency = "btc" | "eth" | "sol" | "usdt";
 
 export type CryptoInvoice = {
@@ -177,6 +179,91 @@ export async function createInvoice(input: {
     // Fall back to a sandbox invoice so checkout still works without live keys.
     return sandboxInvoice(input, sandboxId(input.currency));
   }
+}
+
+/**
+ * NOWPayments signs IPNs with HMAC-SHA512 over the JSON body with its keys sorted
+ * alphabetically, using the IPN secret key from the dashboard.
+ */
+function sortedJson(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(sortedJson).join(",")}]`;
+  if (value && typeof value === "object") {
+    const entries = Object.keys(value as Record<string, unknown>)
+      .sort()
+      .map(
+        (key) => `${JSON.stringify(key)}:${sortedJson((value as Record<string, unknown>)[key])}`,
+      );
+    return `{${entries.join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
+export function verifyIpnSignature(
+  payload: unknown,
+  signature: string,
+  ipnSecret: string,
+): boolean {
+  if (!signature) return false;
+  const expected = createHmac("sha512", ipnSecret).update(sortedJson(payload)).digest("hex");
+  const a = Buffer.from(expected, "utf8");
+  const b = Buffer.from(signature.trim().toLowerCase(), "utf8");
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+/**
+ * Marks the matching order as confirmed. Needs a service-role key because the
+ * orders table only grants updates to authenticated admins.
+ */
+async function confirmOrder(orderNumber: string): Promise<boolean> {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return false;
+  try {
+    const response = await fetchWithTimeout(
+      `${url}/rest/v1/orders?order_number=eq.${encodeURIComponent(orderNumber)}`,
+      {
+        method: "PATCH",
+        headers: {
+          apikey: key,
+          authorization: `Bearer ${key}`,
+          "content-type": "application/json",
+          prefer: "return=minimal",
+        },
+        body: JSON.stringify({ status: "confirmed", updated_at: new Date().toISOString() }),
+      },
+    );
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Handles a NOWPayments IPN: verifies the signature, then confirms paid orders. */
+export async function handleIpn(request: Request): Promise<Response> {
+  const ipnSecret = process.env.NOWPAYMENTS_IPN_SECRET;
+  if (!ipnSecret) {
+    return Response.json({ ok: false, error: "IPN secret not configured" }, { status: 503 });
+  }
+
+  const raw = await request.text();
+  let payload: Record<string, unknown>;
+  try {
+    payload = JSON.parse(raw) as Record<string, unknown>;
+  } catch {
+    return Response.json({ ok: false, error: "Invalid JSON body" }, { status: 400 });
+  }
+
+  const signature = request.headers.get("x-nowpayments-sig") ?? "";
+  if (!verifyIpnSignature(payload, signature, ipnSecret)) {
+    return Response.json({ ok: false, error: "Invalid signature" }, { status: 401 });
+  }
+
+  const status = String(payload.payment_status ?? "").toLowerCase();
+  const orderId = payload.order_id ? String(payload.order_id) : "";
+  const paid = status === "finished" || status === "confirmed";
+  const orderUpdated = paid && orderId ? await confirmOrder(orderId) : false;
+
+  return Response.json({ ok: true, paymentStatus: status, orderId, paid, orderUpdated });
 }
 
 /** Reads the current status of an invoice, live or sandbox. */
