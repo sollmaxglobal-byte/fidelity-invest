@@ -7,29 +7,35 @@ import {
   Menu,
   MessageCircle,
   Phone,
+  Search,
   ShoppingCart,
   Truck,
   X,
 } from "lucide-react";
-import { categories, outboardBrands, storeInfo, warehouses } from "@/data/site";
+import { brands, categories, storeInfo, warehouses } from "@/data/site";
+import { catalog, categoryCount, subcategoriesFor } from "@/data/catalog";
 import { useCart } from "@/lib/store";
 import { useCurrency, type Currency } from "@/lib/currency";
 import { CategoryIcon, Logo, TechLabel } from "@/components/store/Brand";
+import { SearchOverlay } from "@/components/store/SearchOverlay";
 
 const nav = [
-  { label: "Shop Outboard Parts", href: "/new-outboard-parts", mega: true },
+  { label: "Shop Parts", href: "/new-outboard-parts", mega: true },
   { label: "Used Outboards", href: "/used-outboard-engines" },
   { label: "Sterndrive", href: "/sterndrive-inboard-engine-parts" },
-  { label: "New Suzuki", href: "/new-outboard-motors" },
   { label: "Parts Request", href: "/used-outboard-parts-request" },
   { label: "Product Request", href: "/product-request" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
+const brandCount = (names: string[]) =>
+  catalog.reduce((total, part) => total + (names.includes(part.brand) ? 1 : 0), 0);
+
 export function SiteHeader() {
   const [mega, setMega] = useState(false);
   const [mobile, setMobile] = useState(false);
+  const [search, setSearch] = useState(false);
   const { count, openCart, pulse } = useCart();
   const [pulseKey, setPulseKey] = useState(0);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -106,12 +112,23 @@ export function SiteHeader() {
       </div>
 
       <div className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-2 px-3 sm:px-4 lg:gap-6 lg:px-8">
+        <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-2 px-3 sm:px-4 lg:gap-4 lg:px-8">
           <Link to="/" className="shrink-0" aria-label="Outboard Motors & Boat Parts home">
             <Logo />
           </Link>
 
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setSearch(true)}
+              className="flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 text-slate-600 transition hover:border-cyan/50 hover:text-slate-900 sm:h-10 sm:px-3"
+              aria-label="Search every product on the site"
+            >
+              <Search className="h-4 w-4" />
+              <span className="hidden text-[11px] font-semibold uppercase tracking-[0.08em] sm:inline">
+                Search
+              </span>
+            </button>
             <CurrencySwitch />
             <button
               type="button"
@@ -176,7 +193,8 @@ export function SiteHeader() {
         />
       </div>
 
-      <MobileMenu open={mobile} onClose={() => setMobile(false)} />
+      <MobileMenu open={mobile} onClose={() => setMobile(false)} onSearch={() => setSearch(true)} />
+      <SearchOverlay open={search} onClose={() => setSearch(false)} />
     </header>
   );
 }
@@ -223,12 +241,12 @@ function MegaMenu({
     <div
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
-      className="absolute inset-x-0 top-full z-50 hidden border-b border-slate-200 bg-white shadow-xl lg:block"
+      className="absolute inset-x-0 top-full z-50 hidden border-b border-slate-200 bg-[#16324f] shadow-xl lg:block"
     >
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-8 py-8 lg:grid-cols-[1.9fr_1fr]">
+      <div className="mx-auto grid max-h-[74vh] max-w-[1440px] gap-8 overflow-y-auto px-8 py-6 lg:grid-cols-[2.3fr_1fr]">
         <div>
           <div className="mb-4 flex items-center justify-between">
-            <TechLabel>Component systems</TechLabel>
+            <TechLabel className="text-white/40">All categories · {categories.length}</TechLabel>
             <Link
               to="/new-outboard-parts"
               onClick={onNavigate}
@@ -237,45 +255,69 @@ function MegaMenu({
               View all parts →
             </Link>
           </div>
-          <div className="grid grid-cols-3 gap-x-6 gap-y-1">
-            {categories.map((cat) => (
-              <Link
-                key={cat.slug}
-                to="/parts/$category"
-                params={{ category: cat.slug }}
-                onClick={onNavigate}
-                className="group flex items-center gap-3 border-b border-slate-100 py-2.5"
-              >
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded bg-slate-50 text-slate-500 transition group-hover:bg-cyan/10 group-hover:text-cyan">
-                  <CategoryIcon name={cat.icon} className="h-3.5 w-3.5" />
-                </span>
-                <span className="text-[13px] text-slate-600 transition group-hover:text-cyan">
-                  {cat.name}
-                </span>
-              </Link>
-            ))}
+          <div className="grid grid-cols-2 gap-x-6 gap-y-4 xl:grid-cols-3">
+            {categories.map((cat) => {
+              const subs = subcategoriesFor(cat.slug).filter((sub) => sub.slug !== "other");
+              return (
+                <div key={cat.slug}>
+                  <Link
+                    to="/parts/$category"
+                    params={{ category: cat.slug }}
+                    onClick={onNavigate}
+                    className="group flex items-center gap-2 border-b border-white/10 pb-1.5"
+                  >
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded bg-white/5 text-white/50 transition group-hover:bg-cyan/15 group-hover:text-cyan">
+                      <CategoryIcon name={cat.icon} className="h-3 w-3" />
+                    </span>
+                    <span className="text-[12px] font-medium text-white/85 transition group-hover:text-white">
+                      {cat.name}
+                    </span>
+                    <span className="ml-auto font-mono text-[9px] text-white/35">
+                      {categoryCount(cat.slug)}
+                    </span>
+                  </Link>
+                  <div className="mt-1 space-y-0.5">
+                    {subs.map((sub) => (
+                      <Link
+                        key={sub.slug}
+                        to="/parts/$category"
+                        params={{ category: cat.slug }}
+                        search={{ sub: sub.slug }}
+                        onClick={onNavigate}
+                        className="block text-[10.5px] leading-tight text-white/50 transition hover:text-cyan"
+                      >
+                        {sub.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        <div className="border-l border-slate-200 pl-8">
-          <TechLabel>Shop by manufacturer</TechLabel>
-          <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2">
-            {outboardBrands.map((b) => (
+        <div className="border-l border-white/10 pl-8">
+          <TechLabel className="text-white/40">All brands</TechLabel>
+          <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5">
+            {brands.map((brand) => (
               <Link
-                key={b.slug}
+                key={brand.slug}
                 to="/brands/$brand"
-                params={{ brand: b.slug }}
+                params={{ brand: brand.slug }}
                 onClick={onNavigate}
-                className="py-1 text-[13px] text-slate-600 transition hover:text-cyan"
+                className="flex items-center justify-between gap-2 text-[12.5px] text-white/75 transition hover:text-cyan"
               >
-                {b.name}
+                <span className="truncate">{brand.name}</span>
+                <span className="font-mono text-[9px] text-white/35">
+                  {brandCount(brand.match)}
+                </span>
               </Link>
             ))}
           </div>
           <Link
             to="/new-outboard-parts"
             onClick={onNavigate}
-            className="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold text-cyan"
+            className="mt-5 inline-flex items-center gap-2 text-[12px] font-semibold text-cyan"
           >
             All manufacturers <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -285,12 +327,20 @@ function MegaMenu({
   );
 }
 
-function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+function MobileMenu({
+  open,
+  onClose,
+  onSearch,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onSearch: () => void;
+}) {
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[70] lg:hidden">
       <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={onClose} />
-      <div className="absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col overflow-y-auto bg-white p-6 shadow-2xl">
+      <div className="absolute inset-y-0 right-0 flex w-[88%] max-w-sm flex-col overflow-y-auto bg-white p-6 shadow-2xl">
         <div className="flex items-center justify-between gap-3">
           <Logo compact />
           <button
@@ -302,35 +352,86 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             <X className="h-6 w-6" />
           </button>
         </div>
-        <div className="mt-8 space-y-1">
-          {nav.map((item) => (
-            <Link
-              key={item.label}
-              to={item.href}
-              onClick={onClose}
-              className="block border-b border-slate-100 py-3 text-[14px] font-medium text-slate-700"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-        <div className="mt-8">
-          <TechLabel>Component systems</TechLabel>
-          <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1">
-            {categories.map((c) => (
+
+        <button
+          type="button"
+          onClick={() => {
+            onClose();
+            onSearch();
+          }}
+          className="mt-6 flex h-11 items-center gap-2 rounded-lg border border-slate-200 px-3 text-[13px] text-slate-500"
+        >
+          <Search className="h-4 w-4" /> Search every product…
+        </button>
+
+        <div className="mt-6 space-y-1">
+          {nav
+            .filter((item) => !item.mega)
+            .map((item) => (
               <Link
-                key={c.slug}
-                to="/parts/$category"
-                params={{ category: c.slug }}
+                key={item.label}
+                to={item.href}
                 onClick={onClose}
-                className="py-1.5 text-[13px] text-slate-600"
+                className="block border-b border-slate-100 py-2.5 text-[14px] font-medium text-slate-700"
               >
-                {c.short}
+                {item.label}
+              </Link>
+            ))}
+        </div>
+
+        <div className="mt-7">
+          <TechLabel>All categories</TechLabel>
+          <div className="mt-3 space-y-3">
+            {categories.map((category) => (
+              <div key={category.slug}>
+                <Link
+                  to="/parts/$category"
+                  params={{ category: category.slug }}
+                  onClick={onClose}
+                  className="block text-[13.5px] font-medium text-slate-800"
+                >
+                  {category.name}
+                </Link>
+                <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
+                  {subcategoriesFor(category.slug)
+                    .filter((sub) => sub.slug !== "other")
+                    .slice(0, 4)
+                    .map((sub) => (
+                      <Link
+                        key={sub.slug}
+                        to="/parts/$category"
+                        params={{ category: category.slug }}
+                        search={{ sub: sub.slug }}
+                        onClick={onClose}
+                        className="text-[11px] text-slate-500"
+                      >
+                        {sub.label}
+                      </Link>
+                    ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-7">
+          <TechLabel>All brands</TechLabel>
+          <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5">
+            {brands.map((brand) => (
+              <Link
+                key={brand.slug}
+                to="/brands/$brand"
+                params={{ brand: brand.slug }}
+                onClick={onClose}
+                className="text-[12.5px] text-slate-600"
+              >
+                {brand.name}
               </Link>
             ))}
           </div>
         </div>
-        <div className="mt-6 space-y-2">
+
+        <div className="mt-7 space-y-2">
           {warehouses.map((warehouse) => (
             <div key={warehouse.id} className="flex gap-2">
               <a href={warehouse.phoneHref} className="btn-signal flex-1">

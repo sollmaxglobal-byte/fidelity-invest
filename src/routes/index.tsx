@@ -14,7 +14,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Shop new, used and remanufactured outboard motor parts, used outboard engines and new Suzuki outboards. Family owned in Scottsville, Kentucky since 1970.",
+          "Shop new, used and remanufactured outboard motor parts and used outboard engines for every major brand. Family owned in Scottsville, Kentucky since 1970.",
       },
     ],
   }),
@@ -105,7 +105,7 @@ function TickerStrip() {
     "Family business since 1970",
     "OEM & aftermarket parts",
     "Used outboards inspected",
-    "Authorized Suzuki dealer",
+    "All major brands",
     "Worldwide freight",
     "10,000+ SKUs",
   ];
@@ -153,11 +153,11 @@ function CategoryGrid() {
       span: "",
     },
     {
-      name: "New Suzuki Outboards",
-      href: "/new-outboard-motors",
+      name: "Suzuki Parts",
+      href: "/brands/suzuki",
       image:
         "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/twin-suzuki-outboards-on-blue.png?t=1794500369",
-      note: "Authorized dealer",
+      note: "DF series · OEM & aftermarket",
       span: "lg:col-span-2",
     },
     {
@@ -184,7 +184,7 @@ function CategoryGrid() {
         </div>
         <p className="max-w-sm text-[13.5px] leading-relaxed text-slate-500">
           Four entry points into the warehouse: new components, inspected used engines, sterndrive
-          parts and new Suzuki power.
+          parts and every major outboard brand.
         </p>
       </div>
 
@@ -256,8 +256,8 @@ function StorySection() {
             including powerheads, lower units and engine repair components.
           </p>
           <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
-            We also offer used outboard motors, new Suzuki outboards and sterndrive parts to help
-            keep you on the water.
+            We also offer used outboard motors, new outboards from every major brand and sterndrive
+            parts to help keep you on the water.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link to="/faq" className="btn-ghost">

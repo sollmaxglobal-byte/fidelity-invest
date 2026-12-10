@@ -16,7 +16,6 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
-import { Route as NewOutboardMotorsRouteImport } from './routes/new-outboard-motors'
 import { Route as NewOutboardPartsRouteImport } from './routes/new-outboard-parts'
 import { Route as ProductRequestRouteImport } from './routes/product-request'
 import { Route as SearchRouteImport } from './routes/search'
@@ -63,11 +62,6 @@ const ContactRoute = ContactRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NewOutboardMotorsRoute = NewOutboardMotorsRouteImport.update({
-  id: '/new-outboard-motors',
-  path: '/new-outboard-motors',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewOutboardPartsRoute = NewOutboardPartsRouteImport.update({
@@ -141,7 +135,6 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
-  '/new-outboard-motors': typeof NewOutboardMotorsRoute
   '/new-outboard-parts': typeof NewOutboardPartsRoute
   '/product-request': typeof ProductRequestRoute
   '/search': typeof SearchRoute
@@ -163,7 +156,6 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
-  '/new-outboard-motors': typeof NewOutboardMotorsRoute
   '/new-outboard-parts': typeof NewOutboardPartsRoute
   '/product-request': typeof ProductRequestRoute
   '/search': typeof SearchRoute
@@ -186,7 +178,6 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
-  '/new-outboard-motors': typeof NewOutboardMotorsRoute
   '/new-outboard-parts': typeof NewOutboardPartsRoute
   '/product-request': typeof ProductRequestRoute
   '/search': typeof SearchRoute
@@ -210,7 +201,6 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/faq'
-    | '/new-outboard-motors'
     | '/new-outboard-parts'
     | '/product-request'
     | '/search'
@@ -232,7 +222,6 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/faq'
-    | '/new-outboard-motors'
     | '/new-outboard-parts'
     | '/product-request'
     | '/search'
@@ -254,7 +243,6 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/faq'
-    | '/new-outboard-motors'
     | '/new-outboard-parts'
     | '/product-request'
     | '/search'
@@ -277,7 +265,6 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
-  NewOutboardMotorsRoute: typeof NewOutboardMotorsRoute
   NewOutboardPartsRoute: typeof NewOutboardPartsRoute
   ProductRequestRoute: typeof ProductRequestRoute
   SearchRoute: typeof SearchRoute
@@ -341,13 +328,6 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/new-outboard-motors': {
-      id: '/new-outboard-motors'
-      path: '/new-outboard-motors'
-      fullPath: '/new-outboard-motors'
-      preLoaderRoute: typeof NewOutboardMotorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/new-outboard-parts': {
@@ -445,7 +425,6 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
-  NewOutboardMotorsRoute: NewOutboardMotorsRoute,
   NewOutboardPartsRoute: NewOutboardPartsRoute,
   ProductRequestRoute: ProductRequestRoute,
   SearchRoute: SearchRoute,

@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { Search as SearchIcon } from "lucide-react";
-import { parts } from "@/data/parts";
+import { catalog, totalProducts } from "@/data/catalog";
+import { categories } from "@/data/site";
 import { engines } from "@/data/engines";
 import { PartCard, EngineCard } from "@/components/store/ProductCard";
 import { Breadcrumbs } from "@/components/store/PageParts";
@@ -33,29 +34,36 @@ function SearchPage() {
   const hpValue = Number(hp) || 0;
   const brandTerm = brand.trim();
 
-  const partResults = useMemo(
-    () =>
-      term.length < 2 && !brandTerm
-        ? []
-        : parts.filter((p) => {
-            const haystack = `${p.name} ${p.sku} ${p.brand} ${p.category}`.toLowerCase();
-            return (term.length < 2 || haystack.includes(term)) && matchesBrand(p.brand, brandTerm);
-          }),
-    [term, brandTerm],
-  );
+  const partResults = useMemo(() => {
+    if (term.length < 2 && !brandTerm) return [];
+    return catalog.filter((part) => {
+      const haystack =
+        `${part.name} ${part.sku} ${part.brand} ${part.subcategoryLabel} ${part.category}`.toLowerCase();
+      return (term.length < 2 || haystack.includes(term)) && matchesBrand(part.brand, brandTerm);
+    });
+  }, [term, brandTerm]);
 
-  const engineResults = useMemo(
-    () =>
-      term.length < 2 && !brandTerm && !hpValue
-        ? []
-        : engines.filter((e) => {
-            const haystack = `${e.title} ${e.brand}`.toLowerCase();
-            const matchesTerm = term.length < 2 || haystack.includes(term);
-            const matchesHp = !hpValue || Math.round(Number(e.hp)) === Math.round(hpValue);
-            return matchesTerm && matchesHp && matchesBrand(e.brand, brandTerm);
-          }),
-    [term, brandTerm, hpValue],
-  );
+  const partGroups = useMemo(() => {
+    const buckets = new Map<string, typeof partResults>();
+    for (const part of partResults) {
+      const bucket = buckets.get(part.category) ?? [];
+      bucket.push(part);
+      buckets.set(part.category, bucket);
+    }
+    return categories
+      .filter((category) => buckets.has(category.slug))
+      .map((category) => ({ category, items: buckets.get(category.slug) ?? [] }));
+  }, [partResults]);
+
+  const engineResults = useMemo(() => {
+    if (term.length < 2 && !brandTerm && !hpValue) return [];
+    return engines.filter((engine) => {
+      const haystack = `${engine.title} ${engine.brand}`.toLowerCase();
+      const matchesTerm = term.length < 2 || haystack.includes(term);
+      const matchesHp = !hpValue || Math.round(Number(engine.hp)) === Math.round(hpValue);
+      return matchesTerm && matchesHp && matchesBrand(engine.brand, brandTerm);
+    });
+  }, [term, brandTerm, hpValue]);
 
   const total = partResults.length + engineResults.length;
   const hasQuery = term.length >= 2 || Boolean(brandTerm) || Boolean(hpValue);
@@ -72,7 +80,10 @@ function SearchPage() {
       <h1 className="mt-2 font-display text-[clamp(1.8rem,3.4vw,2.8rem)] leading-none">
         {hasQuery ? heading : "Search the catalog"}
       </h1>
-      <p className="mt-3 text-[13px] text-slate-500">Use the filters to narrow your results.</p>
+      <p className="mt-3 text-[13px] text-slate-500">
+        {totalProducts.toLocaleString("en-US")} products across {categories.length} systems — every
+        part, engine and brand is searchable.
+      </p>
 
       <CatalogSearchForm initialQ={q} initialHp={hp} initialBrand={brand} className="mt-5" />
 
@@ -121,23 +132,41 @@ function SearchPage() {
       )}
 
       {partResults.length > 0 && (
-        <section className="mt-10">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="tech-label">Parts</span>
-            <span className="h-px flex-1 bg-slate-200" />
-            <span className="font-mono text-[10px] text-slate-400">{partResults.length}</span>
-          </div>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-            {partResults.slice(0, 24).map((p) => (
-              <PartCard key={p.id} part={p} />
-            ))}
-          </div>
-          {partResults.length > 24 && (
-            <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
-              Showing first 24 of {partResults.length} matches
-            </p>
-          )}
-        </section>
+        <div className="mt-8 space-y-10">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+            {partResults.length} of {totalProducts.toLocaleString("en-US")} products match
+          </p>
+          {partGroups.map(({ category, items }) => (
+            <section key={category.slug}>
+              <div className="mb-4 flex items-center gap-3">
+                <Link
+                  to="/parts/$category"
+                  params={{ category: category.slug }}
+                  className="tech-label transition hover:text-cyan"
+                >
+                  {category.name}
+                </Link>
+                <span className="h-px flex-1 bg-slate-200" />
+                <span className="font-mono text-[10px] text-slate-400">{items.length}</span>
+              </div>
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+                {items.slice(0, 8).map((part) => (
+                  <PartCard key={part.id} part={part} />
+                ))}
+              </div>
+              {items.length > 8 && (
+                <Link
+                  to="/parts/$category"
+                  params={{ category: category.slug }}
+                  search={{ sub: undefined }}
+                  className="mt-3 inline-flex font-mono text-[10px] uppercase tracking-[0.12em] text-cyan"
+                >
+                  View all {items.length} in {category.short} →
+                </Link>
+              )}
+            </section>
+          ))}
+        </div>
       )}
 
       {engineResults.length > 0 && (
@@ -148,8 +177,8 @@ function SearchPage() {
             <span className="font-mono text-[10px] text-slate-400">{engineResults.length}</span>
           </div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-            {engineResults.map((e) => (
-              <EngineCard key={e.id} engine={e} />
+            {engineResults.map((engine) => (
+              <EngineCard key={engine.id} engine={engine} />
             ))}
           </div>
         </section>

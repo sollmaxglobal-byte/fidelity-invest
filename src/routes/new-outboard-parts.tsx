@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Mail, Phone } from "lucide-react";
-import { categories, outboardBrands, storeInfo } from "@/data/site";
-import { parts } from "@/data/parts";
+import { brands, categories, storeInfo } from "@/data/site";
+import { categoryCount, partsOfBrand, subcategoriesFor, totalProducts } from "@/data/catalog";
 import { CategoryIcon } from "@/components/store/Brand";
 import { PageHero, Prose } from "@/components/store/PageParts";
 
@@ -45,12 +45,12 @@ function NewPartsPage() {
             </h2>
           </div>
           <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400 sm:block">
-            7 brands · {parts.length} catalogued parts
+            {brands.length} brands · {totalProducts.toLocaleString("en-US")} catalogued parts
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-7">
-          {outboardBrands.map((brand) => (
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
+          {brands.map((brand) => (
             <Link
               key={brand.slug}
               to="/brands/$brand"
@@ -69,6 +69,9 @@ function NewPartsPage() {
                 <span className="text-[12.5px] font-medium leading-tight text-slate-800">
                   {brand.name}
                 </span>
+                <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
+                  {partsOfBrand(brand.slug).length} parts
+                </span>
                 <span className="mt-2 flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.14em] text-cyan">
                   Shop parts{" "}
                   <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" />
@@ -80,8 +83,8 @@ function NewPartsPage() {
 
         <div className="mt-8 flex flex-col gap-3 border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[13px] text-slate-600">
-            <span className="font-semibold text-slate-900">Need help finding the right part?</span> Our
-            team identifies parts by manufacturer, model and serial number.
+            <span className="font-semibold text-slate-900">Need help finding the right part?</span>{" "}
+            Our team identifies parts by manufacturer, model and serial number.
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <a
@@ -108,7 +111,7 @@ function NewPartsPage() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((c) => {
-              const count = parts.filter((p) => p.category === c.slug).length;
+              const count = categoryCount(c.slug);
               return (
                 <Link
                   key={c.slug}
@@ -122,7 +125,7 @@ function NewPartsPage() {
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13.5px] font-medium text-slate-800">{c.name}</span>
                     <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">
-                      {count} parts
+                      {count} parts · {subcategoriesFor(c.slug).length} sub-categories
                     </span>
                   </span>
                   <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-cyan" />
