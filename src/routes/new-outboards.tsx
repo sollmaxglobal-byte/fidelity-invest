@@ -12,19 +12,28 @@ import {
   newOutboardCategoryCount,
   newOutboardModels,
   newOutboardModelsIn,
+  newOutboardSubBySlug,
+  newOutboardSubCount,
 } from "@/data/newOutboards";
 
 export const Route = createFileRoute("/new-outboards")({
-  validateSearch: (search: Record<string, unknown>): { brand?: string; category?: string } => ({
-    brand:
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { brand?: string; category?: string; sub?: string } => {
+    const brand =
       typeof search.brand === "string" && newOutboardBrandBySlug(search.brand)
         ? search.brand
-        : undefined,
-    category:
+        : undefined;
+    const category =
       typeof search.category === "string" && newOutboardCategoryBySlug(search.category)
         ? search.category
-        : undefined,
-  }),
+        : undefined;
+    const sub =
+      category && typeof search.sub === "string" && newOutboardSubBySlug(category, search.sub)
+        ? search.sub
+        : undefined;
+    return { brand, category, sub };
+  },
   head: () => ({
     meta: [
       {
@@ -34,7 +43,7 @@ export const Route = createFileRoute("/new-outboards")({
       {
         name: "description",
         content:
-          "Shop new outboard motors by brand and horsepower family. New Suzuki four-stroke portables sold online, and quoted repower packages for Yamaha, Mercury, Honda and Tohatsu.",
+          "Shop every new outboard motor by brand, horsepower family and horsepower band. Browse Suzuki, Yamaha, Mercury, Honda and Tohatsu four-strokes and request a quoted repower package.",
       },
     ],
   }),
@@ -49,20 +58,24 @@ const repowerSteps = [
 ];
 
 function NewOutboardsPage() {
-  const { brand, category } = Route.useSearch();
+  const { brand, category, sub } = Route.useSearch();
   const activeBrand = brand ? newOutboardBrandBySlug(brand) : undefined;
   const activeCategory = category ? newOutboardCategoryBySlug(category) : undefined;
-  const list = newOutboardModelsIn(brand, category);
+  const activeSub = activeCategory ? newOutboardSubBySlug(category, sub) : undefined;
+  const list = newOutboardModelsIn(brand, category, sub);
 
   const quoteDetails = [
     activeBrand ? `${activeBrand.name} outboard` : "New outboard motor",
     activeCategory ? `${activeCategory.range} · ${activeCategory.label}` : "horsepower to confirm",
-  ].join(" · ");
+    activeSub ? `${activeSub.label} band` : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <div>
       <PageHero
-        kicker="Authorized Suzuki dealer · every brand quoted"
+        kicker="Every current manufacturer · every horsepower class"
         title={
           <>
             New outboard
@@ -70,17 +83,13 @@ function NewOutboardsPage() {
             motors
           </>
         }
-        copy="Buy new Suzuki four-stroke portables online, or choose any current manufacturer for a quoted repower package. Every brand and horsepower family below opens its own motor list — nothing is mixed across manufacturers or engine classes."
+        copy="Every new outboard motor we supply, organised by brand, horsepower family and horsepower band. Pick a manufacturer, narrow to a horsepower class, then choose the band you need — each view stays inside your selection."
         breadcrumbs={[{ label: "New Outboards" }]}
         image={newOutboardCategories[3].image}
       >
         <div className="flex flex-wrap items-center gap-3">
-          <Link
-            to="/new-outboards"
-            search={{ brand: "suzuki", category: undefined }}
-            className="btn-signal"
-          >
-            Shop Suzuki outboards <ArrowRight className="h-4 w-4" />
+          <Link to="/new-outboards" className="btn-signal">
+            Browse all motors <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to="/product-request"
@@ -92,7 +101,7 @@ function NewOutboardsPage() {
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           {[
-            `${newOutboardModels.length} Suzuki models online`,
+            `${newOutboardModels.length} new motors`,
             `${newOutboardBrands.length} brands`,
             `${newOutboardCategories.length} horsepower families`,
           ].map((chip) => (
@@ -115,33 +124,33 @@ function NewOutboardsPage() {
             </h2>
           </div>
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
-            Suzuki sold new · others quoted
+            {newOutboardBrands.length} brands · {newOutboardModels.length} motors
           </span>
         </div>
 
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <Link
             to="/new-outboards"
-            search={{ category }}
+            search={{ category, sub }}
             className={`border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] transition ${
               activeBrand === undefined
                 ? "border-cyan/50 bg-cyan/10 text-cyan"
                 : "border-slate-200 text-slate-500 hover:border-slate-300 hover:text-slate-800"
             }`}
           >
-            All brands · {newOutboardModels.length}
+            All brands · {newOutboardModelsIn(undefined, category, sub).length}
           </Link>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
           {newOutboardBrands.map((item) => {
-            const models = newOutboardBrandCount(item.slug);
+            const models = newOutboardBrandCount(item.slug, category, sub);
             const active = item.slug === activeBrand?.slug;
             return (
               <Link
                 key={item.slug}
                 to="/new-outboards"
-                search={{ brand: item.slug, category }}
+                search={{ brand: item.slug, category, sub }}
                 aria-current={active ? "true" : undefined}
                 className={`group flex flex-col overflow-hidden border bg-white transition ${
                   active
@@ -161,12 +170,8 @@ function NewOutboardsPage() {
                   <span className="text-[12.5px] font-medium leading-tight text-slate-800">
                     {item.name}
                   </span>
-                  <span
-                    className={`mt-1 font-mono text-[9px] uppercase tracking-[0.12em] ${
-                      models > 0 ? "text-cyan" : "text-slate-400"
-                    }`}
-                  >
-                    {models > 0 ? `${models} models` : "Quoted to order"}
+                  <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-cyan">
+                    {models} models
                   </span>
                 </div>
               </Link>
@@ -244,7 +249,7 @@ function NewOutboardsPage() {
               <Link
                 key={item.slug}
                 to="/new-outboards"
-                search={{ brand, category: item.slug }}
+                search={{ brand, category: item.slug, sub: undefined }}
                 aria-current={active ? "true" : undefined}
                 className={`group flex flex-col overflow-hidden border bg-white transition ${
                   active
@@ -257,6 +262,67 @@ function NewOutboardsPage() {
             );
           })}
         </div>
+
+        {activeCategory && (
+          <div className="mt-6 border-t border-slate-200 pt-5">
+            <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+              <span className="tech-label">
+                {activeCategory.label} bands · {activeCategory.range}
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
+                {activeBrand ? `${activeBrand.name} only` : "All manufacturers"}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                to="/new-outboards"
+                search={{ brand, category: activeCategory.slug, sub: undefined }}
+                className={`border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] transition ${
+                  activeSub === undefined
+                    ? "border-cyan/50 bg-cyan/10 text-cyan"
+                    : "border-slate-200 text-slate-500 hover:border-slate-300 hover:text-slate-800"
+                }`}
+              >
+                All bands · {newOutboardCategoryCount(activeCategory.slug, activeBrand?.slug)}
+              </Link>
+              {activeCategory.subs.map((band) => {
+                const models = newOutboardSubCount(
+                  activeCategory.slug,
+                  band.slug,
+                  activeBrand?.slug,
+                );
+                const active = band.slug === activeSub?.slug;
+                if (models === 0) {
+                  return (
+                    <span
+                      key={band.slug}
+                      aria-disabled="true"
+                      title={`No ${activeBrand?.name ?? ""} models in the ${band.label} band`}
+                      className="cursor-not-allowed border border-dashed border-slate-200 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-300"
+                    >
+                      {band.label} · 0
+                    </span>
+                  );
+                }
+                return (
+                  <Link
+                    key={band.slug}
+                    to="/new-outboards"
+                    search={{ brand, category: activeCategory.slug, sub: band.slug }}
+                    aria-current={active ? "true" : undefined}
+                    className={`border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] transition ${
+                      active
+                        ? "border-cyan/50 bg-cyan/10 text-cyan"
+                        : "border-slate-200 text-slate-500 hover:border-slate-300 hover:text-slate-800"
+                    }`}
+                  >
+                    {band.label} · {models}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </section>
 
       <section className="mt-10 border-y border-slate-200 bg-slate-50 lg:mt-14">
@@ -265,17 +331,20 @@ function NewOutboardsPage() {
             <div>
               <span className="tech-label">Motors · 03</span>
               <h2 className="mt-2 font-display text-[clamp(1.6rem,3vw,2.4rem)]">
-                {activeBrand ? `${activeBrand.name} new outboards` : "New outboards"}
+                {activeBrand ? `${activeBrand.name} new outboards` : "All new outboards"}
                 {activeCategory ? ` · ${activeCategory.label}` : ""}
+                {activeSub ? ` · ${activeSub.label}` : ""}
               </h2>
               <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-slate-600">
-                {activeBrand || activeCategory
+                {activeBrand || activeCategory || activeSub
                   ? `Showing ${activeBrand ? activeBrand.name : "every brand"}${
                       activeCategory
                         ? ` ${activeCategory.range} ${activeCategory.label.toLowerCase()}`
                         : ""
-                    } motors only — nothing from another brand or horsepower family is mixed in.`
-                  : "Pick a brand or a horsepower family above to narrow the list. Each view stays inside the brand and family you choose."}
+                    }${
+                      activeSub ? ` in the ${activeSub.label} band` : ""
+                    } only — nothing from another brand, family or band is mixed in.`
+                  : "Pick a brand, a horsepower family or a band above to narrow the list. Each view stays inside the selection you make."}
               </p>
             </div>
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
@@ -291,16 +360,13 @@ function NewOutboardsPage() {
             </div>
           ) : (
             <div className="border border-slate-200 bg-white p-6 sm:p-10">
-              <span className="tech-label">Quoted to order</span>
+              <span className="tech-label">No motors in this view</span>
               <h3 className="mt-2 font-display text-[clamp(1.35rem,2.4vw,1.9rem)]">
-                {activeBrand
-                  ? `New ${activeBrand.name} outboards are supplied to order`
-                  : "No motors match this selection"}
+                No motors match this selection
               </h3>
               <p className="mt-3 max-w-2xl text-[13.5px] leading-relaxed text-slate-600">
-                {activeBrand
-                  ? `${activeBrand.name} engines are not stocked online. Our team quotes the exact model, shaft length, controls and rigging for your boat, then ships or installs it — so no other brand appears in this view.`
-                  : "Choose another brand or horsepower family above, or ask us to source the engine you need."}
+                Choose another brand, horsepower family or band above, or ask us to source the exact
+                engine you need — we quote model, shaft length, controls and rigging for your boat.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <Link
