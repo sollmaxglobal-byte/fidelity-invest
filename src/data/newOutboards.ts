@@ -76,13 +76,13 @@ export const newOutboardCategories: NewOutboardCategory[] = [
   {
     slug: "portables",
     label: "Portables",
-    short: "2.5–30",
-    range: "2.5 – 30 HP",
+    short: "2.3–30",
+    range: "2.3 – 30 HP",
     description:
       "Tiller and remote portables for tenders, inflatables, jon boats and small fishing boats.",
     image: SUZUKI_IMAGES.portable,
     subs: [
-      { slug: "2-6", label: "2.5–6 HP" },
+      { slug: "2-6", label: "2.3–6 HP" },
       { slug: "8-20", label: "8–20 HP" },
       { slug: "25-30", label: "25–30 HP" },
     ],
@@ -120,7 +120,7 @@ export const newOutboardCategories: NewOutboardCategory[] = [
     image: SUZUKI_IMAGES.df250,
     subs: [
       { slug: "225-250", label: "225–250 HP" },
-      { slug: "300", label: "300 HP" },
+      { slug: "300-hp", label: "300 HP" },
     ],
   },
   {
@@ -194,7 +194,7 @@ const suzukiModels: NewOutboardModel[] = [
   model("suzuki", "DF200", 200, "inline-four", "175-200", SUZUKI_IMAGES.df175),
   model("suzuki", "DF225", 225, "v6", "225-250", SUZUKI_IMAGES.df250),
   model("suzuki", "DF250", 250, "v6", "225-250", SUZUKI_IMAGES.df250),
-  model("suzuki", "DF300", 300, "v6", "300", SUZUKI_IMAGES.df250),
+  model("suzuki", "DF300", 300, "v6", "300-hp", SUZUKI_IMAGES.df250),
   model("suzuki", "DF300AP", 300, "high-output", "300-350", SUZUKI_IMAGES.df350),
   model("suzuki", "DF350A", 350, "high-output", "350-plus", SUZUKI_IMAGES.df350),
 ];
@@ -220,7 +220,7 @@ const yamahaModels: NewOutboardModel[] = [
   model("yamaha", "F200", 200, "inline-four", "175-200"),
   model("yamaha", "F225", 225, "v6", "225-250"),
   model("yamaha", "F250", 250, "v6", "225-250"),
-  model("yamaha", "F300", 300, "v6", "300"),
+  model("yamaha", "F300", 300, "v6", "300-hp"),
   model("yamaha", "F350", 350, "high-output", "350-plus"),
 ];
 
@@ -244,7 +244,7 @@ const mercuryModels: NewOutboardModel[] = [
   model("mercury-mariner", "200", 200, "inline-four", "175-200"),
   model("mercury-mariner", "225", 225, "v6", "225-250"),
   model("mercury-mariner", "250", 250, "v6", "225-250"),
-  model("mercury-mariner", "300", 300, "v6", "300"),
+  model("mercury-mariner", "300", 300, "v6", "300-hp"),
   model("mercury-mariner", "350 Verado", 350, "high-output", "350-plus"),
 ];
 

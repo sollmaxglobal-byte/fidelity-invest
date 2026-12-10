@@ -80,14 +80,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "New, used and remanufactured outboard motor parts, used outboard engines and new Suzuki outboards. Family owned in Scottsville, Kentucky since 1970.",
+          "New, used and remanufactured outboard motor parts, used outboard engines and new outboards from every major brand. Family owned in Scottsville, Kentucky since 1970.",
       },
       { name: "theme-color", content: "#0A0E12" },
       { property: "og:title", content: "Outboard Motors & Boat Parts" },
       {
         property: "og:description",
         content:
-          "Outboard motor parts, used outboard engines and new Suzuki outboards. Since 1970.",
+          "Outboard motor parts, used outboard engines and new outboards from every major brand. Since 1970.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

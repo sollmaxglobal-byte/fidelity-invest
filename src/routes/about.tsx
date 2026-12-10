@@ -35,8 +35,8 @@ const timeline = [
   ],
   [
     "Today",
-    "Authorized Suzuki dealer",
-    "Portable Suzuki outboards sold online; larger repowers rigged and installed in Scottsville.",
+    "Every major brand",
+    "New outboards from Suzuki, Yamaha, Mercury, Honda and Tohatsu — portables sold online, larger repowers rigged and installed in Scottsville.",
   ],
 ];
 
@@ -71,9 +71,10 @@ function AboutPage() {
                 parts, including powerheads, lower units and engine repair components.
               </p>
               <p>
-                We also offer used outboard motors, new Suzuki outboards and sterndrive parts to
-                help keep you on the water. Every used engine is photographed and inspected, and
-                every new order is checked for fitment before it leaves the building.
+                We also offer used outboard motors, new outboards from every major brand and
+                sterndrive parts to help keep you on the water. Every used engine is photographed
+                and inspected, and every new order is checked for fitment before it leaves the
+                building.
               </p>
               <p>
                 We are not a service center. We sell parts and used outboard motors — and we are
