@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Cabin cruiser">
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#dce4ee" stroke-width="1"/></pattern></defs>
+<rect width="800" height="600" fill="#eef2f7"/><rect width="800" height="600" fill="url(#g)"/>
+<g fill="none" stroke="#1d3557" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M110 356h580l-70 66q-10 12-26 12H206q-16 0-26-12z"/>
+<path d="M270 356v-84h300l40 84"/>
+<rect x="304" y="296" width="52" height="34" rx="4"/><rect x="376" y="296" width="52" height="34" rx="4"/><rect x="448" y="296" width="52" height="34" rx="4"/>
+<path d="M180 356v-30h36v30"/><path d="M570 272v-40"/>
+</g>
+<g fill="none" stroke="#00a3c4" stroke-width="5" stroke-linecap="round">
+<path d="M110 486q55-14 110 0t110 0 110 0 110 0"/>
+</g>
+<text x="48" y="548" font-family="ui-monospace,Menlo,monospace" font-size="20" letter-spacing="5" fill="#64748b">CABIN · CRUISER</text>
+</svg>

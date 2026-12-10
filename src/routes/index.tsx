@@ -153,6 +153,20 @@ function CategoryGrid() {
       span: "",
     },
     {
+      name: "Boats",
+      href: "/boats",
+      image: "/boats/center-console-boats.svg",
+      note: "New & used complete boats",
+      span: "lg:col-span-2",
+    },
+    {
+      name: "Boat Parts",
+      href: "/boat-parts",
+      image: "/boat-parts/deck-hull-hardware.svg",
+      note: "Deck, seating, electrical & trailers",
+      span: "lg:col-span-2",
+    },
+    {
       name: "Suzuki Parts",
       href: "/brands/suzuki",
       image:
@@ -183,8 +197,9 @@ function CategoryGrid() {
           </h2>
         </div>
         <p className="max-w-sm text-[13.5px] leading-relaxed text-slate-500">
-          Four entry points into the warehouse: new components, inspected used engines, sterndrive
-          parts and every major outboard brand.
+          Seven entry points into the warehouse: new components, inspected used engines, complete
+          boats, boat parts, sterndrive parts, every major outboard brand and hard-to-find used
+          inventory.
         </p>
       </div>
 

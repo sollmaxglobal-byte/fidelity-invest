@@ -2,6 +2,12 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Check, Minus, Plus, ShieldCheck, Truck, Wrench } from "lucide-react";
 import { catalogById, partsInCategory, partsInSubcategory, type CatalogPart } from "@/data/catalog";
+import {
+  boatPartById,
+  boatPartCategoryBySlug,
+  boatPartsInCategory,
+  type BoatPart,
+} from "@/data/boatParts";
 import { engines } from "@/data/engines";
 import { categoryBySlug, storeInfo } from "@/data/site";
 import { useCart, useFitment } from "@/lib/store";
@@ -16,14 +22,19 @@ export const Route = createFileRoute("/product/$slug")({
       ? engines.find((e) => e.slug === slug.slice(7))
       : undefined;
     const part = !engine ? catalogById.get(slug) : undefined;
+    const boatPart = !engine && !part ? boatPartById.get(slug) : undefined;
     return {
       meta: [
-        { title: `${part?.name ?? engine?.title ?? "Product"} — Outboard Motors & Boat Parts` },
+        {
+          title: `${boatPart?.name ?? part?.name ?? engine?.title ?? "Product"} — Outboard Motors & Boat Parts`,
+        },
         {
           name: "description",
-          content: part
-            ? `${part.name}. ${part.brand} replacement part, SKU ${part.sku}. Ships from Marine Parts Warehouse.`
-            : (engine?.title ?? "Used outboard motor at Outboard Motors & Boat Parts."),
+          content: boatPart
+            ? `${boatPart.name}. SKU ${boatPart.sku}, part number ${boatPart.partNumber}. Ships from Marine Parts Warehouse.`
+            : part
+              ? `${part.name}. ${part.brand} replacement part, SKU ${part.sku}. Ships from Marine Parts Warehouse.`
+              : (engine?.title ?? "Used outboard motor at Outboard Motors & Boat Parts."),
         },
       ],
     };
@@ -37,9 +48,11 @@ function ProductPage() {
     ? engines.find((e) => e.slug === slug.slice(7))
     : undefined;
   const part = !engine ? catalogById.get(slug) : undefined;
+  const boatPart = !engine && !part ? boatPartById.get(slug) : undefined;
 
-  if (!part && !engine) throw notFound();
+  if (!part && !engine && !boatPart) throw notFound();
   if (engine) return <EngineDetail engine={engine} />;
+  if (boatPart) return <BoatPartDetail part={boatPart} />;
   return <PartDetail part={part!} />;
 }
 
@@ -700,6 +713,185 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
           ))}
         </div>
       </section>
+    </div>
+  );
+}
+
+function BoatPartDetail({ part }: { part: BoatPart }) {
+  const { addPart } = useCart();
+  const { format: money } = useCurrency();
+  const [qty, setQty] = useState(1);
+  const category = boatPartCategoryBySlug(part.category);
+  const related = useMemo(
+    () =>
+      boatPartsInCategory(part.category)
+        .filter((p) => p.id !== part.id)
+        .slice(0, 4),
+    [part],
+  );
+
+  return (
+    <div className="mx-auto max-w-[1440px] px-4 py-8 lg:px-8 lg:py-12">
+      <Breadcrumbs
+        items={[
+          { label: "Boat Parts", href: "/boat-parts" },
+          { label: category?.name ?? "Boat Parts", href: `/boat-parts#${part.category}` },
+          { label: part.sku },
+        ]}
+      />
+
+      <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <Gallery images={[part.image]} alt={part.name} />
+        </div>
+
+        <div className="lg:sticky lg:top-[150px] lg:self-start">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
+              {part.brand}
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+              {part.sku}
+            </span>
+          </div>
+          <h1 className="mt-3 text-[clamp(1.4rem,2.4vw,2rem)] font-semibold leading-tight tracking-normal normal-case">
+            {part.name}
+          </h1>
+
+          <div className="mt-5 flex flex-wrap items-end gap-4 border-y border-slate-200 py-4">
+            <span className="font-display text-4xl text-slate-900">{money(part.price)}</span>
+            <span className="flex items-center gap-1.5 pb-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-cyan">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan" /> In stock · {part.stock}{" "}
+              available
+            </span>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <QtyStepper qty={qty} setQty={setQty} />
+            <button type="button" onClick={() => addPart(part, qty)} className="btn-signal flex-1">
+              Add to cart · {money(part.price * qty)}
+            </button>
+          </div>
+
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <div className="border border-slate-200 p-3">
+              <p className="tech-label">Part number</p>
+              <p className="mt-1 font-mono text-[12px] text-slate-800">{part.partNumber}</p>
+            </div>
+            <div className="border border-slate-200 p-3">
+              <p className="tech-label">Weight</p>
+              <p className="mt-1 font-mono text-[12px] text-slate-800">{part.weight} lb</p>
+            </div>
+          </div>
+
+          <p className="mt-3 flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.14em] text-slate-500">
+            <Truck className="h-3.5 w-3.5 text-cyan/70" /> Ships same or next business day from our
+            distributor network
+          </p>
+
+          <Tabs
+            items={[
+              {
+                label: "Specifications",
+                content: (
+                  <table className="spec-table w-full">
+                    <tbody>
+                      {[
+                        ["Part number", part.partNumber],
+                        ["SKU", part.sku],
+                        ["Category", category?.name ?? "Boat Parts"],
+                        ...part.specs.map((spec) => [spec.label, spec.value] as [string, string]),
+                        ["Condition", "New"],
+                      ].map(([key, value]) => (
+                        <tr key={key}>
+                          <td>{key}</td>
+                          <td className="text-slate-800">{value}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ),
+              },
+              {
+                label: "Description",
+                content: (
+                  <div className="space-y-3">
+                    <p>
+                      {part.name} is a new boat component supplied by Marine Parts Warehouse for{" "}
+                      {category?.name.toLowerCase() ?? "boat"} applications.
+                    </p>
+                    <p>
+                      Check the measurements and mounting pattern above against your boat before
+                      ordering. Our team can confirm fitment from your boat's make, model and year.
+                    </p>
+                  </div>
+                ),
+              },
+              {
+                label: "Shipping",
+                content: (
+                  <div className="space-y-3">
+                    <p>
+                      Boat parts ship via UPS or FedEx, usually the same or next business day. Free
+                      ground freight on part orders over {money(storeInfo.freeShippingThreshold)}.
+                    </p>
+                    <p>
+                      Oversized items such as ladders, anchors and trailer kits may ship by freight
+                      carrier; we confirm any difference before charging.
+                    </p>
+                  </div>
+                ),
+              },
+              {
+                label: "Warranty & returns",
+                content: (
+                  <div className="space-y-3">
+                    <p>
+                      New boat parts must be in the same condition as shipped and cannot have been
+                      installed. Returns incur a 10% restocking fee.
+                    </p>
+                    <p>
+                      Electrical components with a cut or spliced harness, and trailer parts that
+                      have been mounted, are not returnable.
+                    </p>
+                  </div>
+                ),
+              },
+            ]}
+          />
+
+          <div className="mt-6 flex items-center gap-2 border border-slate-200 bg-white/[0.02] p-3 text-[11.5px] text-slate-500">
+            <Wrench className="h-4 w-4 shrink-0 text-gold" />
+            Not sure this fits? Call{" "}
+            <a href={storeInfo.phoneHref} className="text-cyan underline">
+              {storeInfo.phone}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {related.length > 0 && (
+        <section className="mt-14">
+          <div className="mb-4 flex items-end justify-between">
+            <div>
+              <span className="tech-label">More in this category</span>
+              <h2 className="mt-1 font-display text-2xl">{category?.name ?? "Boat Parts"}</h2>
+            </div>
+            <Link
+              to="/boat-parts"
+              hash={part.category}
+              className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan"
+            >
+              All {category?.short} →
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {related.map((entry) => (
+              <PartCard key={entry.id} part={entry} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

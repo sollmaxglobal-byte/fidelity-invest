@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Boat trailer parts">
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#dce4ee" stroke-width="1"/></pattern></defs>
+<rect width="800" height="600" fill="#eef2f7"/><rect width="800" height="600" fill="url(#g)"/>
+<g fill="none" stroke="#1d3557" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M140 320h360l120 96H180z"/>
+<path d="M140 320l-40 40h80"/>
+<circle cx="560" cy="430" r="52"/><circle cx="560" cy="430" r="18"/>
+<path d="M330 320v-70h70v70"/><path d="M330 268h70"/><path d="M365 250v-26"/>
+<rect x="212" y="404" width="52" height="26" rx="6"/>
+<path d="M500 416v-96h56v96"/>
+</g>
+<g fill="none" stroke="#00a3c4" stroke-width="5" stroke-linecap="round"><path d="M560 378v104"/><path d="M508 430h104"/><path d="M238 378h34"/></g>
+<text x="48" y="548" font-family="ui-monospace,Menlo,monospace" font-size="20" letter-spacing="4" fill="#64748b">BOAT TRAILER PARTS</text>
+</svg>

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as BoatPartsRouteImport } from './routes/boat-parts'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -25,6 +26,8 @@ import { Route as UsedOutboardPartsRequestRouteImport } from './routes/used-outb
 import { Route as YearGuideRouteImport } from './routes/year-guide'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as BoatsIndexRouteImport } from './routes/boats.index'
+import { Route as BoatsSlugRouteImport } from './routes/boats.$slug'
 import { Route as BrandsBrandRouteImport } from './routes/brands.$brand'
 import { Route as PartsCategoryRouteImport } from './routes/parts.$category'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
@@ -42,6 +45,11 @@ const AboutRoute = AboutRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BoatPartsRoute = BoatPartsRouteImport.update({
+  id: '/boat-parts',
+  path: '/boat-parts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CartRoute = CartRouteImport.update({
@@ -111,6 +119,16 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BoatsIndexRoute = BoatsIndexRouteImport.update({
+  id: '/boats/',
+  path: '/boats/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BoatsSlugRoute = BoatsSlugRouteImport.update({
+  id: '/boats/$slug',
+  path: '/boats/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BrandsBrandRoute = BrandsBrandRouteImport.update({
   id: '/brands/$brand',
   path: '/brands/$brand',
@@ -131,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/boat-parts': typeof BoatPartsRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -143,15 +162,18 @@ export interface FileRoutesByFullPath {
   '/used-outboard-parts-request': typeof UsedOutboardPartsRequestRoute
   '/year-guide': typeof YearGuideRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/boats/$slug': typeof BoatsSlugRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/parts/$category': typeof PartsCategoryRoute
   '/product/$slug': typeof ProductSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/boats/': typeof BoatsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/boat-parts': typeof BoatPartsRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -164,16 +186,19 @@ export interface FileRoutesByTo {
   '/used-outboard-parts-request': typeof UsedOutboardPartsRequestRoute
   '/year-guide': typeof YearGuideRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/boats/$slug': typeof BoatsSlugRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/parts/$category': typeof PartsCategoryRoute
   '/product/$slug': typeof ProductSlugRoute
   '/blog': typeof BlogIndexRoute
+  '/boats': typeof BoatsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/boat-parts': typeof BoatPartsRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -186,10 +211,12 @@ export interface FileRoutesById {
   '/used-outboard-parts-request': typeof UsedOutboardPartsRequestRoute
   '/year-guide': typeof YearGuideRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/boats/$slug': typeof BoatsSlugRoute
   '/brands/$brand': typeof BrandsBrandRoute
   '/parts/$category': typeof PartsCategoryRoute
   '/product/$slug': typeof ProductSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/boats/': typeof BoatsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -197,6 +224,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/boat-parts'
     | '/cart'
     | '/checkout'
     | '/contact'
@@ -209,15 +237,18 @@ export interface FileRouteTypes {
     | '/used-outboard-parts-request'
     | '/year-guide'
     | '/blog/$slug'
+    | '/boats/$slug'
     | '/brands/$brand'
     | '/parts/$category'
     | '/product/$slug'
     | '/blog/'
+    | '/boats/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/admin'
+    | '/boat-parts'
     | '/cart'
     | '/checkout'
     | '/contact'
@@ -230,15 +261,18 @@ export interface FileRouteTypes {
     | '/used-outboard-parts-request'
     | '/year-guide'
     | '/blog/$slug'
+    | '/boats/$slug'
     | '/brands/$brand'
     | '/parts/$category'
     | '/product/$slug'
     | '/blog'
+    | '/boats'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/admin'
+    | '/boat-parts'
     | '/cart'
     | '/checkout'
     | '/contact'
@@ -251,16 +285,19 @@ export interface FileRouteTypes {
     | '/used-outboard-parts-request'
     | '/year-guide'
     | '/blog/$slug'
+    | '/boats/$slug'
     | '/brands/$brand'
     | '/parts/$category'
     | '/product/$slug'
     | '/blog/'
+    | '/boats/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
+  BoatPartsRoute: typeof BoatPartsRoute
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
@@ -273,10 +310,12 @@ export interface RootRouteChildren {
   UsedOutboardPartsRequestRoute: typeof UsedOutboardPartsRequestRoute
   YearGuideRoute: typeof YearGuideRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  BoatsSlugRoute: typeof BoatsSlugRoute
   BrandsBrandRoute: typeof BrandsBrandRoute
   PartsCategoryRoute: typeof PartsCategoryRoute
   ProductSlugRoute: typeof ProductSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  BoatsIndexRoute: typeof BoatsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -300,6 +339,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boat-parts': {
+      id: '/boat-parts'
+      path: '/boat-parts'
+      fullPath: '/boat-parts'
+      preLoaderRoute: typeof BoatPartsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cart': {
@@ -393,6 +439,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/boats/': {
+      id: '/boats/'
+      path: '/boats'
+      fullPath: '/boats/'
+      preLoaderRoute: typeof BoatsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boats/$slug': {
+      id: '/boats/$slug'
+      path: '/boats/$slug'
+      fullPath: '/boats/$slug'
+      preLoaderRoute: typeof BoatsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/brands/$brand': {
       id: '/brands/$brand'
       path: '/brands/$brand'
@@ -421,6 +481,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
+  BoatPartsRoute: BoatPartsRoute,
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
@@ -433,10 +494,12 @@ const rootRouteChildren: RootRouteChildren = {
   UsedOutboardPartsRequestRoute: UsedOutboardPartsRequestRoute,
   YearGuideRoute: YearGuideRoute,
   BlogSlugRoute: BlogSlugRoute,
+  BoatsSlugRoute: BoatsSlugRoute,
   BrandsBrandRoute: BrandsBrandRoute,
   PartsCategoryRoute: PartsCategoryRoute,
   ProductSlugRoute: ProductSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
+  BoatsIndexRoute: BoatsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
