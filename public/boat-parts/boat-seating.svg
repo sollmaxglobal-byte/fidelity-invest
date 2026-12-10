@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Boat seating">
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#dce4ee" stroke-width="1"/></pattern></defs>
+<rect width="800" height="600" fill="#eef2f7"/><rect width="800" height="600" fill="url(#g)"/>
+<g fill="none" stroke="#1d3557" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<rect x="270" y="196" width="260" height="96" rx="16"/>
+<rect x="250" y="292" width="300" height="58" rx="14"/>
+<path d="M400 350v88"/><path d="M400 438l-58 26h116z"/>
+<path d="M300 464h200"/>
+<path d="M300 350l-14 58"/><path d="M500 350l14 58"/>
+</g>
+<g fill="none" stroke="#00a3c4" stroke-width="5" stroke-linecap="round"><path d="M300 268h200"/><path d="M356 410h88"/></g>
+<text x="48" y="548" font-family="ui-monospace,Menlo,monospace" font-size="20" letter-spacing="4" fill="#64748b">BOAT SEATING</text>
+</svg>

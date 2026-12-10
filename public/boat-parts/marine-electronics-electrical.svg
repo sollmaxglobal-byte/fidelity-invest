@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Marine electronics and boat electrical">
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#dce4ee" stroke-width="1"/></pattern></defs>
+<rect width="800" height="600" fill="#eef2f7"/><rect width="800" height="600" fill="url(#g)"/>
+<g fill="none" stroke="#1d3557" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<rect x="200" y="248" width="270" height="190" rx="16"/>
+<path d="M200 288h270"/><path d="M330 438v42"/><path d="M282 480h96"/>
+<path d="M556 268v190"/><path d="M516 268h80l-14-38h-52z"/>
+<path d="M556 208v-30"/>
+</g>
+<g fill="none" stroke="#00a3c4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M232 330l44 40 34-30 46 52 40-34 42 46"/>
+<circle cx="556" cy="196" r="14"/>
+<path d="M596 216l28 22"/>
+</g>
+<text x="48" y="548" font-family="ui-monospace,Menlo,monospace" font-size="20" letter-spacing="4" fill="#64748b">MARINE ELECTRONICS</text>
+</svg>

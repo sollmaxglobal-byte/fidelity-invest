@@ -7,6 +7,10 @@ import { dbUntyped } from "@/integrations/supabase/untyped";
 import { warehouses, whatsappHref, type Warehouse } from "@/data/site";
 
 export const Route = createFileRoute("/product-request")({
+  validateSearch: (search: Record<string, unknown>): { type?: string; details?: string } => ({
+    type: typeof search.type === "string" ? search.type : undefined,
+    details: typeof search.details === "string" ? search.details : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Request a Quote — Outboard Motors & Boat Parts" },
@@ -69,12 +73,15 @@ function Field({
 }
 
 function ProductRequestPage() {
+  const { type: typeParam, details: detailsParam } = Route.useSearch();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [country, setCountry] = useState("");
 
-  const [productType, setProductType] = useState("");
+  const [productType, setProductType] = useState(
+    typeParam && productTypes.includes(typeParam) ? typeParam : "",
+  );
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
   const [modelYear, setModelYear] = useState("");
@@ -86,7 +93,7 @@ function ProductRequestPage() {
   const [partNumber, setPartNumber] = useState("");
   const [quantity, setQuantity] = useState("1");
   const [budget, setBudget] = useState("");
-  const [details, setDetails] = useState("");
+  const [details, setDetails] = useState(detailsParam ?? "");
 
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState<SentRequest | null>(null);

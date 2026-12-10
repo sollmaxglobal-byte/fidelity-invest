@@ -21,6 +21,8 @@ import { SearchOverlay } from "@/components/store/SearchOverlay";
 
 const nav = [
   { label: "Shop Parts", href: "/new-outboard-parts", mega: true },
+  { label: "Boats", href: "/boats" },
+  { label: "Boat Parts", href: "/boat-parts" },
   { label: "Used Outboards", href: "/used-outboard-engines" },
   { label: "Sterndrive", href: "/sterndrive-inboard-engine-parts" },
   { label: "Parts Request", href: "/used-outboard-parts-request" },

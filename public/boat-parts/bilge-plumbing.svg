@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Bilge and plumbing">
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#dce4ee" stroke-width="1"/></pattern></defs>
+<rect width="800" height="600" fill="#eef2f7"/><rect width="800" height="600" fill="url(#g)"/>
+<g fill="none" stroke="#1d3557" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<rect x="238" y="300" width="150" height="150" rx="18"/>
+<path d="M238 350h150"/><path d="M313 300v-42h44"/>
+<path d="M357 258q64 0 64 62v46q0 40 40 40h56"/>
+<path d="M517 406h44v-40"/>
+<path d="M238 400h-42"/>
+<path d="M196 400v-30h-34"/>
+</g>
+<g fill="none" stroke="#00a3c4" stroke-width="5" stroke-linecap="round"><path d="M262 326h102"/><path d="M262 374h64"/><path d="M470 470q40-12 80 0"/></g>
+<text x="48" y="548" font-family="ui-monospace,Menlo,monospace" font-size="20" letter-spacing="4" fill="#64748b">BILGE &amp; PLUMBING</text>
+</svg>

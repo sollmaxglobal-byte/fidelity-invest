@@ -19,6 +19,42 @@ export const Route = createFileRoute("/used-outboard-engines")({
   component: UsedEnginesPage,
 });
 
+const shaftLabel = (value: string) => {
+  const inches = value.replace(" Inches", '"');
+  const name = value.startsWith("15") ? "Short" : value.startsWith("20") ? "Long" : "XL";
+  return `${inches} (${name})`;
+};
+
+function FilterSelect({
+  label,
+  value,
+  onChange,
+  options,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: { id: string; label: string }[];
+}) {
+  return (
+    <label className="relative w-full sm:w-auto">
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full border border-slate-300 bg-transparent py-2 pl-3 pr-8 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-700 focus:border-cyan focus:outline-none sm:w-auto"
+        aria-label={`Filter by ${label}`}
+      >
+        {options.map((option) => (
+          <option key={option.id} value={option.id}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+    </label>
+  );
+}
+
 const hpBands = [
   { id: "all", label: "All horsepower" },
   { id: "0-50", label: "Under 50 HP" },
@@ -27,12 +63,48 @@ const hpBands = [
   { id: "200-400", label: "200 HP & up" },
 ];
 
+const strokeOptions = [
+  { id: "all", label: "All strokes" },
+  { id: "2-Stroke", label: "2-stroke" },
+  { id: "4-Stroke", label: "4-stroke" },
+];
+
 function UsedEnginesPage() {
   const [brand, setBrand] = useState("all");
   const [band, setBand] = useState("all");
+  const [stroke, setStroke] = useState("all");
+  const [year, setYear] = useState("all");
+  const [shaft, setShaft] = useState("all");
   const [sort, setSort] = useState("featured");
 
-  const brands = useMemo(() => Array.from(new Set(engines.map((e) => e.brand))), []);
+  const brandOptions = useMemo(
+    () => [
+      { id: "all", label: "All brands" },
+      ...Array.from(new Set(engines.map((e) => e.brand))).map((b) => ({ id: b, label: b })),
+    ],
+    [],
+  );
+
+  const yearOptions = useMemo(() => {
+    const years = Array.from(new Set(engines.map((e) => e.year).filter((y) => y > 0))).sort(
+      (a, b) => b - a,
+    );
+    return [
+      { id: "all", label: "All years" },
+      { id: "new", label: "New (no year)" },
+      ...years.map((y) => ({ id: String(y), label: String(y) })),
+    ];
+  }, []);
+
+  const shaftOptions = useMemo(
+    () => [
+      { id: "all", label: "All lengths" },
+      ...Array.from(new Set(engines.map((e) => e.shaft)))
+        .sort((a, b) => parseInt(a, 10) - parseInt(b, 10))
+        .map((s) => ({ id: s, label: shaftLabel(s) })),
+    ],
+    [],
+  );
 
   const list = useMemo(() => {
     let out = engines.filter((e) => (brand === "all" ? true : e.brand === brand));
@@ -40,12 +112,16 @@ function UsedEnginesPage() {
       const [min, max] = band.split("-").map(Number);
       out = out.filter((e) => e.hp >= min && e.hp <= max);
     }
+    if (stroke !== "all") out = out.filter((e) => e.stroke === stroke);
+    if (shaft !== "all") out = out.filter((e) => e.shaft === shaft);
+    if (year !== "all")
+      out = out.filter((e) => (year === "new" ? e.year === 0 : e.year === Number(year)));
     if (sort === "price-asc") out = [...out].sort((a, b) => a.price - b.price);
     if (sort === "price-desc") out = [...out].sort((a, b) => b.price - a.price);
     if (sort === "hp-desc") out = [...out].sort((a, b) => b.hp - a.hp);
     if (sort === "year-desc") out = [...out].sort((a, b) => b.year - a.year);
     return out;
-  }, [brand, band, sort]);
+  }, [brand, band, stroke, shaft, year, sort]);
 
   return (
     <div>
@@ -73,38 +149,22 @@ function UsedEnginesPage() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-10 lg:px-8 lg:py-14">
         <div className="mb-6 flex flex-col gap-3 border-b border-slate-200 pb-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="relative">
-              <select
-                value={brand}
-                onChange={(e) => setBrand(e.target.value)}
-                className="border border-slate-300 bg-transparent py-2 pl-3 pr-8 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-700 focus:border-cyan focus:outline-none"
-                aria-label="Filter by brand"
-              >
-                <option value="all">All brands</option>
-                {brands.map((b) => (
-                  <option key={b} value={b}>
-                    {b}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
-            </label>
-            <label className="relative">
-              <select
-                value={band}
-                onChange={(e) => setBand(e.target.value)}
-                className="border border-slate-300 bg-transparent py-2 pl-3 pr-8 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-700 focus:border-cyan focus:outline-none"
-                aria-label="Filter by horsepower"
-              >
-                {hpBands.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.label}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
-            </label>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+            <FilterSelect label="brand" value={brand} onChange={setBrand} options={brandOptions} />
+            <FilterSelect label="horsepower" value={band} onChange={setBand} options={hpBands} />
+            <FilterSelect
+              label="stroke"
+              value={stroke}
+              onChange={setStroke}
+              options={strokeOptions}
+            />
+            <FilterSelect label="model year" value={year} onChange={setYear} options={yearOptions} />
+            <FilterSelect
+              label="shaft length"
+              value={shaft}
+              onChange={setShaft}
+              options={shaftOptions}
+            />
           </div>
 
           <div className="flex items-center gap-4">
