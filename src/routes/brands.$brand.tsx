@@ -1,7 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { brandBySlug, categories, partsOfBrand, storeInfo } from "@/data/site";
+import { brandBySlug, categories, storeInfo } from "@/data/site";
+import { partsOfBrand } from "@/data/catalog";
 import { CategoryIcon } from "@/components/store/Brand";
 import { PartCard } from "@/components/store/ProductCard";
 import { PageHero, Prose } from "@/components/store/PageParts";

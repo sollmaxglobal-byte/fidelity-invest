@@ -168,7 +168,7 @@ export function SiteFooter() {
                 ["Used parts request", "/used-outboard-parts-request"],
                 ["Product request", "/product-request"],
                 ["Sterndrive & inboard", "/sterndrive-inboard-engine-parts"],
-                ["New Suzuki outboards", "/new-outboard-motors"],
+                ["Suzuki parts", "/brands/suzuki"],
                 ["Determining your year", "/year-guide"],
                 ["FAQ & shipping", "/faq"],
                 ["The Outboard Blog", "/blog"],

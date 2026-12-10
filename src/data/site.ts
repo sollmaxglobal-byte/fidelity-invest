@@ -1,5 +1,3 @@
-import { parts } from "@/data/parts";
-
 export type Category = {
   slug: string;
   name: string;
@@ -218,13 +216,6 @@ export const brands: Brand[] = [
   },
 ];
 
-/** Parts that belong to a manufacturer, by its brand slug. */
-export const partsOfBrand = (slug: string) => {
-  const brand = brandBySlug(slug);
-  if (!brand) return [];
-  return parts.filter((p) => brand.match.includes(p.brand));
-};
-
 export const outboardBrands = brands.filter((b) => b.family === "outboard");
 export const sterndriveBrands = brands.filter((b) => b.family === "sterndrive");
 export const brandBySlug = (slug: string) => brands.find((b) => b.slug === slug);
@@ -252,11 +243,11 @@ export const heroCategories = [
     note: "MerCruiser · OMC · Volvo",
   },
   {
-    name: "New Suzuki Outboards",
-    href: "/new-outboard-motors",
+    name: "Suzuki Parts",
+    href: "/brands/suzuki",
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/twin-suzuki-outboards-on-blue.png?t=1794500369",
-    note: "Authorized dealer",
+    note: "DF series · OEM & aftermarket",
   },
   {
     name: "Used Outboard Parts Request",
@@ -278,11 +269,11 @@ export const promos = [
       "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/a/download%20%2813%29%20%281%29__40701.original.png",
   },
   {
-    tag: "Authorized Suzuki Marine",
-    title: "New Outboards",
-    copy: "Suzuki Marine is the industry leader, backed by a 7-year warranty. Repower with confidence.",
-    cta: "Shop now",
-    href: "/new-outboard-motors",
+    tag: "Shop by brand",
+    title: "Every Manufacturer",
+    copy: "Mercury, Yamaha, Suzuki, Honda, Johnson & Evinrude, MerCruiser, OMC and Volvo Penta — browse each brand's own catalogue.",
+    cta: "View brands",
+    href: "/new-outboard-parts",
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/df175-transparent.png?t=1789406886",
   },

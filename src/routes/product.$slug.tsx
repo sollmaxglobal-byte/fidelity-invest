@@ -1,9 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Check, Minus, Plus, ShieldCheck, Truck, Wrench } from "lucide-react";
-import { parts } from "@/data/parts";
+import { catalogById, partsInCategory, partsInSubcategory, type CatalogPart } from "@/data/catalog";
 import { engines } from "@/data/engines";
-import { categories, categoryBySlug, storeInfo } from "@/data/site";
+import { categoryBySlug, storeInfo } from "@/data/site";
 import { useCart, useFitment } from "@/lib/store";
 import { useCurrency } from "@/lib/currency";
 import { Breadcrumbs } from "@/components/store/PageParts";
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/product/$slug")({
     const engine = slug.startsWith("engine-")
       ? engines.find((e) => e.slug === slug.slice(7))
       : undefined;
-    const part = !engine ? parts.find((p) => p.id === slug) : undefined;
+    const part = !engine ? catalogById.get(slug) : undefined;
     return {
       meta: [
         { title: `${part?.name ?? engine?.title ?? "Product"} — Outboard Motors & Boat Parts` },
@@ -36,7 +36,7 @@ function ProductPage() {
   const engine = slug.startsWith("engine-")
     ? engines.find((e) => e.slug === slug.slice(7))
     : undefined;
-  const part = !engine ? parts.find((p) => p.id === slug) : undefined;
+  const part = !engine ? catalogById.get(slug) : undefined;
 
   if (!part && !engine) throw notFound();
   if (engine) return <EngineDetail engine={engine} />;
@@ -307,17 +307,23 @@ function Tabs({ items }: { items: { label: string; content: React.ReactNode }[] 
   );
 }
 
-function PartDetail({ part }: { part: (typeof parts)[number] }) {
+function PartDetail({ part }: { part: CatalogPart }) {
   const { addPart } = useCart();
   const { format: money } = useCurrency();
   const [qty, setQty] = useState(1);
   const category = categoryBySlug(part.category);
   const related = useMemo(
-    () => parts.filter((p) => p.category === part.category && p.id !== part.id).slice(0, 4),
+    () =>
+      partsInSubcategory(part.category, part.subcategory)
+        .filter((p) => p.id !== part.id)
+        .slice(0, 4),
     [part],
   );
   const addons = useMemo(
-    () => parts.filter((p) => p.category === "maintenance" && p.id !== part.id).slice(0, 3),
+    () =>
+      partsInCategory("maintenance")
+        .filter((p) => p.id !== part.id)
+        .slice(0, 3),
     [part],
   );
   const images = [part.image];
@@ -328,6 +334,10 @@ function PartDetail({ part }: { part: (typeof parts)[number] }) {
         items={[
           { label: "New Outboard Parts", href: "/new-outboard-parts" },
           { label: category?.name ?? "Parts", href: `/parts/${part.category}` },
+          {
+            label: part.subcategoryLabel,
+            href: `/parts/${part.category}?sub=${part.subcategory}`,
+          },
           { label: part.sku },
         ]}
       />

@@ -31,6 +31,7 @@ import {
   type OrderPaymentMethod,
 } from "@/lib/order-message";
 import { paymentMethods, paymentMethodLabel, type PaymentMethodId } from "@/data/paymentMethods";
+import { CryptoPayment } from "@/components/store/CryptoPayment";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({ meta: [{ title: "Checkout — Outboard Motors & Boat Parts" }] }),
@@ -289,11 +290,18 @@ function CheckoutPage() {
             <h1 className="mt-2 font-display text-[clamp(1.9rem,4vw,2.8rem)]">
               Order {placed.number}
             </h1>
-            <p className="mx-auto mt-3 max-w-md text-sm text-slate-600">
-              Your order is recorded. Send it to our {placed.warehouse.country} team on WhatsApp{" "}
-              {placed.warehouse.whatsapp} or by email — the payment details for{" "}
-              {paymentMethodLabel(placed.paymentMethod)} will be available upon request.
-            </p>
+            {placed.paymentMethod === "crypto" ? (
+              <p className="mx-auto mt-3 max-w-md text-sm text-slate-600">
+                Your order is recorded. Pay with BTC, ETH, SOL or USDT below — the invoice locks the
+                exchange rate for 30 minutes and the order is confirmed automatically.
+              </p>
+            ) : (
+              <p className="mx-auto mt-3 max-w-md text-sm text-slate-600">
+                Your order is recorded. Send it to our {placed.warehouse.country} team on WhatsApp{" "}
+                {placed.warehouse.whatsapp} or by email — the payment details for{" "}
+                {paymentMethodLabel(placed.paymentMethod)} will be available upon request.
+              </p>
+            )}
           </div>
 
           <div className="mx-auto mt-6 max-w-md space-y-2 border border-slate-200 p-4 text-left font-mono text-[11px] uppercase tracking-[0.1em] text-slate-600">
@@ -326,6 +334,12 @@ function CheckoutPage() {
               <span className="text-cyan">{money(placed.total)}</span>
             </div>
           </div>
+
+          {placed.paymentMethod === "crypto" && (
+            <div className="mx-auto mt-6 max-w-md">
+              <CryptoPayment orderNumber={placed.number} amountUsd={placed.total} />
+            </div>
+          )}
 
           <div className="mx-auto mt-6 max-w-md space-y-3">
             {whatsappBox}
