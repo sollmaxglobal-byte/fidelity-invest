@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { CartProvider, FitmentProvider } from "@/lib/store";
 import { CurrencyProvider } from "@/lib/currency";
+import { ProductOverridesProvider } from "@/lib/product-overrides";
 import { SiteHeader } from "@/components/store/Header";
 import { SiteFooter, Newsletter } from "@/components/store/Footer";
 import { CartDrawer } from "@/components/store/CartDrawer";
@@ -129,22 +130,24 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <CurrencyProvider>
-        <CartProvider>
-          <FitmentProvider>
-            <div className="flex min-h-dvh flex-col bg-background">
-              <SiteHeader />
-              <main className="flex-1">
-                <Outlet />
-              </main>
-              <Newsletter />
-              <SiteFooter />
-            </div>
-            <CartDrawer />
-            <PurchaseNotifications />
-            <TawkChat />
-            <Toaster richColors position="top-right" />
-          </FitmentProvider>
-        </CartProvider>
+        <ProductOverridesProvider>
+          <CartProvider>
+            <FitmentProvider>
+              <div className="flex min-h-dvh flex-col bg-background">
+                <SiteHeader />
+                <main className="flex-1">
+                  <Outlet />
+                </main>
+                <Newsletter />
+                <SiteFooter />
+              </div>
+              <CartDrawer />
+              <PurchaseNotifications />
+              <TawkChat />
+              <Toaster richColors position="top-right" />
+            </FitmentProvider>
+          </CartProvider>
+        </ProductOverridesProvider>
       </CurrencyProvider>
     </QueryClientProvider>
   );

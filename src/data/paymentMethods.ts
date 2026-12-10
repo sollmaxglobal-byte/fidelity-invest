@@ -41,5 +41,13 @@ export const paymentMethods: PaymentMethod[] = [
 export function paymentMethodLabel(id: string | null | undefined): string {
   if (id === "whatsapp") return "WhatsApp order";
   if (id === "email") return "Email order";
-  return paymentMethods.find((method) => method.id === id)?.label ?? "Card";
+  const known = paymentMethods.find((method) => method.id === id)?.label;
+  if (known) return known;
+  if (!id) return "Card";
+  // Gateways added from the admin panel are stored by their own slug.
+  return id
+    .split("-")
+    .filter(Boolean)
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join(" ");
 }
