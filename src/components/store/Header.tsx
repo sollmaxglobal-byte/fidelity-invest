@@ -19,16 +19,17 @@ import { useCurrency, type Currency } from "@/lib/currency";
 import { CategoryIcon, Logo, TechLabel } from "@/components/store/Brand";
 import { SearchOverlay } from "@/components/store/SearchOverlay";
 
-const nav = [
+const nav: { label: string; href: string; mega?: boolean; compact?: boolean }[] = [
   { label: "Shop Parts", href: "/new-outboard-parts", mega: true },
   { label: "Boats", href: "/boats" },
   { label: "Boat Parts", href: "/boat-parts" },
+  { label: "New Outboards", href: "/new-outboards" },
   { label: "Used Outboards", href: "/used-outboard-engines" },
   { label: "Sterndrive", href: "/sterndrive-inboard-engine-parts" },
   { label: "Parts Request", href: "/used-outboard-parts-request" },
   { label: "Product Request", href: "/product-request" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Blog", href: "/blog", compact: true },
+  { label: "Contact", href: "/contact", compact: true },
 ];
 
 const brandCount = (names: string[]) =>
@@ -172,8 +173,10 @@ export function SiteHeader() {
               <Link
                 key={item.label}
                 to={item.href}
-                className="px-3 py-3 text-[12.5px] font-medium text-white/85 transition hover:bg-white/10 hover:text-white"
-                activeProps={{ className: "bg-white/10 text-white" }}
+                className={`px-3 py-3 text-[12.5px] font-medium text-white/85 transition hover:bg-white/10 hover:text-white ${item.compact ? "hidden xl:block" : ""}`}
+                activeProps={{
+                  className: `bg-white/10 text-white ${item.compact ? "hidden xl:block" : ""}`,
+                }}
               >
                 {item.label}
               </Link>

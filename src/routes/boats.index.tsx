@@ -3,7 +3,8 @@ import { useMemo } from "react";
 import { ArrowRight, Ship, Truck } from "lucide-react";
 import { boats, boatCategories, boatCategoryBySlug, boatCategoryCount } from "@/data/boats";
 import { BoatCard } from "@/components/store/BoatCard";
-import { PageHero } from "@/components/store/PageParts";
+import { BoatShowcaseSlider } from "@/components/store/BoatShowcaseSlider";
+import { Breadcrumbs } from "@/components/store/PageParts";
 
 export const Route = createFileRoute("/boats/")({
   validateSearch: (
@@ -51,26 +52,41 @@ function BoatsPage() {
 
   return (
     <div>
-      <PageHero
-        kicker="New & used complete boats"
-        title="Boats for sale"
-        copy="Fishing boats, center consoles, pontoons, bowriders, jon boats, inflatables and cabin cruisers — each listing shows hull material, length, beam, passenger capacity, engine and trailer details, plus pickup or freight availability."
-        breadcrumbs={[{ label: "Boats" }]}
-        image="/boats/cabin-boats-cruisers.svg"
-      >
-        <div className="flex flex-wrap items-center gap-3">
-          <Link
-            to="/product-request"
-            search={{ type: "Complete Boat", details: requestDetails }}
-            className="btn-signal"
-          >
-            Request a Boat <ArrowRight className="h-4 w-4" />
-          </Link>
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
-            {boats.length} boats listed · pickup &amp; freight
-          </span>
+      <section className="relative overflow-hidden border-b border-slate-200 bg-slate-50">
+        <div className="blueprint-grid-fine absolute inset-0 opacity-60" />
+        <div className="relative mx-auto max-w-[1440px] px-4 py-8 lg:px-8 lg:py-12">
+          <Breadcrumbs items={[{ label: "Boats" }]} />
+          <div className="mt-5 grid gap-7 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:gap-10">
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-cyan/60" />
+                <span className="tech-label">New &amp; used complete boats</span>
+              </div>
+              <h1 className="mt-3 font-display text-[clamp(2rem,4.4vw,3.4rem)] leading-tight">
+                Boats for sale
+              </h1>
+              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-slate-600">
+                Fishing boats, center consoles, pontoons, bowriders, jon boats, inflatables and
+                cabin cruisers — each listing shows hull material, length, beam, passenger capacity,
+                engine and trailer details, plus pickup or freight availability.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  to="/product-request"
+                  search={{ type: "Complete Boat", details: requestDetails }}
+                  className="btn-signal"
+                >
+                  Request a Boat <ArrowRight className="h-4 w-4" />
+                </Link>
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
+                  {boats.length} boats listed · pickup &amp; freight
+                </span>
+              </div>
+            </div>
+            <BoatShowcaseSlider />
+          </div>
         </div>
-      </PageHero>
+      </section>
 
       <section className="mx-auto max-w-[1440px] px-4 py-10 lg:px-8 lg:py-14">
         <div className="mb-6 flex flex-col gap-4 border-b border-slate-200 pb-4">

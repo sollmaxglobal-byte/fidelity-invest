@@ -164,6 +164,7 @@ export function SiteFooter() {
             </p>
             <ul className="mt-4 space-y-1.5">
               {[
+                ["New outboard motors", "/new-outboards"],
                 ["Used outboard engines", "/used-outboard-engines"],
                 ["Used parts request", "/used-outboard-parts-request"],
                 ["Product request", "/product-request"],

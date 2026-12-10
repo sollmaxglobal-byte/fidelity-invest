@@ -18,6 +18,7 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as NewOutboardPartsRouteImport } from './routes/new-outboard-parts'
+import { Route as NewOutboardsRouteImport } from './routes/new-outboards'
 import { Route as ProductRequestRouteImport } from './routes/product-request'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SterndriveInboardEnginePartsRouteImport } from './routes/sterndrive-inboard-engine-parts'
@@ -75,6 +76,11 @@ const FaqRoute = FaqRouteImport.update({
 const NewOutboardPartsRoute = NewOutboardPartsRouteImport.update({
   id: '/new-outboard-parts',
   path: '/new-outboard-parts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewOutboardsRoute = NewOutboardsRouteImport.update({
+  id: '/new-outboards',
+  path: '/new-outboards',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductRequestRoute = ProductRequestRouteImport.update({
@@ -155,6 +161,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/new-outboard-parts': typeof NewOutboardPartsRoute
+  '/new-outboards': typeof NewOutboardsRoute
   '/product-request': typeof ProductRequestRoute
   '/search': typeof SearchRoute
   '/sterndrive-inboard-engine-parts': typeof SterndriveInboardEnginePartsRoute
@@ -179,6 +186,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/new-outboard-parts': typeof NewOutboardPartsRoute
+  '/new-outboards': typeof NewOutboardsRoute
   '/product-request': typeof ProductRequestRoute
   '/search': typeof SearchRoute
   '/sterndrive-inboard-engine-parts': typeof SterndriveInboardEnginePartsRoute
@@ -204,6 +212,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/new-outboard-parts': typeof NewOutboardPartsRoute
+  '/new-outboards': typeof NewOutboardsRoute
   '/product-request': typeof ProductRequestRoute
   '/search': typeof SearchRoute
   '/sterndrive-inboard-engine-parts': typeof SterndriveInboardEnginePartsRoute
@@ -230,6 +239,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/new-outboard-parts'
+    | '/new-outboards'
     | '/product-request'
     | '/search'
     | '/sterndrive-inboard-engine-parts'
@@ -254,6 +264,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/new-outboard-parts'
+    | '/new-outboards'
     | '/product-request'
     | '/search'
     | '/sterndrive-inboard-engine-parts'
@@ -278,6 +289,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/new-outboard-parts'
+    | '/new-outboards'
     | '/product-request'
     | '/search'
     | '/sterndrive-inboard-engine-parts'
@@ -303,6 +315,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   NewOutboardPartsRoute: typeof NewOutboardPartsRoute
+  NewOutboardsRoute: typeof NewOutboardsRoute
   ProductRequestRoute: typeof ProductRequestRoute
   SearchRoute: typeof SearchRoute
   SterndriveInboardEnginePartsRoute: typeof SterndriveInboardEnginePartsRoute
@@ -381,6 +394,13 @@ declare module '@tanstack/react-router' {
       path: '/new-outboard-parts'
       fullPath: '/new-outboard-parts'
       preLoaderRoute: typeof NewOutboardPartsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/new-outboards': {
+      id: '/new-outboards'
+      path: '/new-outboards'
+      fullPath: '/new-outboards'
+      preLoaderRoute: typeof NewOutboardsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/product-request': {
@@ -487,6 +507,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   NewOutboardPartsRoute: NewOutboardPartsRoute,
+  NewOutboardsRoute: NewOutboardsRoute,
   ProductRequestRoute: ProductRequestRoute,
   SearchRoute: SearchRoute,
   SterndriveInboardEnginePartsRoute: SterndriveInboardEnginePartsRoute,
