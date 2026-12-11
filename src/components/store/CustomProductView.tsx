@@ -3,6 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { Check, Minus, Plus, ShieldCheck, Truck } from "lucide-react";
 import { Breadcrumbs } from "@/components/store/PageParts";
 import { customProductAsPart } from "@/components/store/CustomProductsStrip";
+import { categoryBySlug } from "@/data/site";
+import { subcategoryLabelFor } from "@/data/catalog";
 import { useCart } from "@/lib/store";
 import { useCurrency } from "@/lib/currency";
 import type { CustomProduct } from "@/lib/admin-data";
@@ -13,10 +15,26 @@ export function CustomProductView({ product }: { product: CustomProduct }) {
   const { format: money } = useCurrency();
   const [qty, setQty] = useState(1);
   const inStock = product.stock > 0;
+  const category = categoryBySlug(product.category);
+  const subcategoryLabel = subcategoryLabelFor(product.category, product.subcategory);
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-8 lg:px-8 lg:py-12">
-      <Breadcrumbs items={[{ label: "Product", href: "/" }, { label: product.name }]} />
+      <Breadcrumbs
+        items={[
+          { label: "Product", href: "/" },
+          ...(category ? [{ label: category.name, href: `/parts/${category.slug}` }] : []),
+          ...(category && product.subcategory
+            ? [
+                {
+                  label: subcategoryLabel || product.subcategory,
+                  href: `/parts/${category.slug}?sub=${product.subcategory}`,
+                },
+              ]
+            : []),
+          { label: product.name },
+        ]}
+      />
 
       <div className="mt-6 grid gap-8 lg:grid-cols-2">
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
@@ -41,6 +59,11 @@ export function CustomProductView({ product }: { product: CustomProduct }) {
           {product.sku && (
             <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
               SKU {product.sku}
+            </p>
+          )}
+          {(category || subcategoryLabel) && (
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+              {[category?.name, subcategoryLabel].filter(Boolean).join(" · ")}
             </p>
           )}
 

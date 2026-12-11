@@ -187,6 +187,7 @@ export type CustomProduct = {
   name: string;
   brand: string | null;
   category: string;
+  subcategory: string | null;
   price: number;
   stock: number;
   sku: string | null;
