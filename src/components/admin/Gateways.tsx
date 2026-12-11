@@ -131,6 +131,7 @@ function GatewayFields({ draft, onChange }: { draft: Draft; onChange: (next: Dra
 export function Gateways() {
   const [gateways, setGateways] = useState<Gateway[]>([]);
   const [live, setLive] = useState(false);
+  const [keyCheck, setKeyCheck] = useState<{ ok: boolean; reason: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [setupMissing, setSetupMissing] = useState(false);
@@ -150,7 +151,10 @@ export function Gateways() {
       setLoading(false);
       try {
         const status = await getCryptoGatewayStatus();
-        if (active) setLive(status.live);
+        if (active) {
+          setLive(status.live);
+          setKeyCheck(status.keyCheck);
+        }
       } catch {
         if (active) setLive(false);
       }
@@ -332,6 +336,17 @@ export function Gateways() {
                 {!live &&
                   " A live API key must be added in Secrets to accept real crypto payments — right now only test invoices can be created."}
               </p>
+              {keyCheck && (
+                <p
+                  className={`mt-3 border-t pt-2 text-[12px] leading-relaxed ${
+                    keyCheck.ok ? "border-cyan/30 text-cyan" : "border-amber-300 text-amber-800"
+                  }`}
+                >
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em]">Key check</span>
+                  <br />
+                  {keyCheck.reason}
+                </p>
+              )}
             </div>
           )}
 
