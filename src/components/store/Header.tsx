@@ -115,7 +115,7 @@ export function SiteHeader() {
       </div>
 
       <div className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-2 px-3 sm:px-4 lg:gap-4 lg:px-8">
+        <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-1.5 px-2.5 sm:gap-2 sm:px-4 lg:gap-4 lg:px-8">
           <Link to="/" className="shrink-0" aria-label="Marine Parts Warehouse home">
             <Logo />
           </Link>

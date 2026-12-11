@@ -101,7 +101,7 @@ function PoliciesPage() {
       />
 
       <section className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-[240px_1fr]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[240px_minmax(0,1fr)]">
           <nav aria-label="Policies" className="lg:sticky lg:top-[150px] lg:self-start">
             <p className="tech-label">On this page</p>
             <ul className="mt-3 space-y-1 border-l border-slate-200">
@@ -125,7 +125,7 @@ function PoliciesPage() {
                 <article
                   key={policy.id}
                   id={policy.id}
-                  className="scroll-mt-[150px] border border-slate-200 bg-white p-6"
+                  className="scroll-mt-[150px] break-words border border-slate-200 bg-white p-6"
                 >
                   <div className="flex items-center gap-3">
                     <span className="grid h-9 w-9 shrink-0 place-items-center border border-cyan/40 text-cyan">
