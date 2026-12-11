@@ -131,7 +131,26 @@ function mapLiveStatus(status: string | undefined): CryptoInvoice["status"] {
   return "waiting";
 }
 
-/** Creates a live NowPayments invoice, or a clearly marked sandbox invoice when unconfigured. */
+/** Pulls the reason out of a NowPayments error body so the buyer sees why it failed. */
+async function readApiError(response: Response): Promise<string> {
+  let detail = `HTTP ${response.status}`;
+  try {
+    const body = (await response.json()) as { message?: string; error?: string };
+    const message = body?.message || body?.error;
+    if (message) detail = `${message} (HTTP ${response.status})`;
+  } catch {
+    // keep the status code
+  }
+  return detail;
+}
+
+/**
+ * Creates a live NowPayments invoice.
+ *
+ * A sandbox (test) invoice is returned ONLY when no API key is configured at all,
+ * which is a local-development convenience. Once a live key exists, a failed call
+ * throws: it must never hand a buyer a test address to send real money to.
+ */
 export async function createInvoice(input: {
   orderId: string;
   priceUsd: number;
@@ -143,8 +162,9 @@ export async function createInvoice(input: {
     return sandboxInvoice(input, sandboxId(input.currency));
   }
 
+  let response: Response;
   try {
-    const response = await fetchWithTimeout(`${NOWPAYMENTS_BASE}/payment`, {
+    response = await fetchWithTimeout(`${NOWPAYMENTS_BASE}/payment`, {
       method: "POST",
       headers: {
         "x-api-key": apiKey,
@@ -158,29 +178,39 @@ export async function createInvoice(input: {
         order_description: `Order ${input.orderId} payment`,
       }),
     });
-
-    if (!response.ok) throw new Error(`NowPayments error ${response.status}`);
-    const body = (await response.json()) as NowPaymentsCreateResponse;
-    if (!body.payment_id || !body.pay_address || !body.pay_amount) {
-      throw new Error("Incomplete NowPayments response");
-    }
-
-    return {
-      id: String(body.payment_id),
-      currency: body.pay_currency ?? input.currency,
-      priceUsd: input.priceUsd,
-      payAmount: String(body.pay_amount),
-      payAddress: body.pay_address,
-      status: mapLiveStatus(body.payment_status),
-      expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
-      sandbox: false,
-    };
   } catch (error) {
-    // Fall back to a sandbox invoice so checkout still works without live keys,
-    // but never silently: the server log must show why the live call failed.
-    console.error("[nowpayments] live invoice failed, using a test invoice:", error);
-    return sandboxInvoice(input, sandboxId(input.currency));
+    console.error("[nowpayments] could not reach the API:", error);
+    throw new Error(
+      "Could not reach NowPayments to create a live invoice. Please try again, or choose another payment method.",
+    );
   }
+
+  if (!response.ok) {
+    const detail = await readApiError(response);
+    console.error(`[nowpayments] invoice rejected: ${detail}`);
+    throw new Error(
+      `NowPayments could not create a live invoice: ${detail}. No payment address was generated — please choose another payment method or contact us.`,
+    );
+  }
+
+  const body = (await response.json()) as NowPaymentsCreateResponse;
+  if (!body.payment_id || !body.pay_address || !body.pay_amount) {
+    console.error("[nowpayments] incomplete response:", body);
+    throw new Error(
+      "NowPayments returned an incomplete invoice. No payment address was generated — please choose another payment method or contact us.",
+    );
+  }
+
+  return {
+    id: String(body.payment_id),
+    currency: body.pay_currency ?? input.currency,
+    priceUsd: input.priceUsd,
+    payAmount: String(body.pay_amount),
+    payAddress: body.pay_address,
+    status: mapLiveStatus(body.payment_status),
+    expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+    sandbox: false,
+  };
 }
 
 export type NowPaymentsKeyCheck = {

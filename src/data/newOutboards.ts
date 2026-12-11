@@ -313,6 +313,10 @@ export const newOutboardSubBySlug = (categorySlug?: string, subSlug?: string) =>
     ? newOutboardCategoryBySlug(categorySlug)?.subs.find((sub) => sub.slug === subSlug)
     : undefined;
 
+/** Band label (e.g. "225–250 HP") for a motor's category + subcategory slugs. */
+export const newOutboardSubLabel = (categorySlug: string, subSlug: string) =>
+  newOutboardSubBySlug(categorySlug, subSlug)?.label ?? "";
+
 /** Strict brand + family + band filtering — never mixes another selection in. */
 export const newOutboardModelsIn = (brandSlug?: string, categorySlug?: string, subSlug?: string) =>
   newOutboardModels.filter(

@@ -131,7 +131,11 @@ function GatewayFields({ draft, onChange }: { draft: Draft; onChange: (next: Dra
 export function Gateways() {
   const [gateways, setGateways] = useState<Gateway[]>([]);
   const [live, setLive] = useState(false);
-  const [keyCheck, setKeyCheck] = useState<{ ok: boolean; reason: string } | null>(null);
+  const [keyCheck, setKeyCheck] = useState<{
+    ok: boolean;
+    configured?: boolean;
+    reason: string;
+  } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [setupMissing, setSetupMissing] = useState(false);
@@ -334,7 +338,9 @@ export function Gateways() {
                 Invoices are created through NOWPayments and confirmed by IPN callbacks once the
                 payment is seen on-chain.
                 {!live &&
-                  " A live API key must be added in Secrets to accept real crypto payments — right now only test invoices can be created."}
+                  (keyCheck?.configured
+                    ? " The key on this server was rejected, so checkout refuses to create an invoice instead of showing a test address — fix the key, then reload this page."
+                    : " No API key is configured, so only test invoices can be created. Add NOWPAYMENTS_API_KEY in Secrets to accept real crypto payments.")}
               </p>
               {keyCheck && (
                 <p
@@ -342,7 +348,9 @@ export function Gateways() {
                     keyCheck.ok ? "border-cyan/30 text-cyan" : "border-amber-300 text-amber-800"
                   }`}
                 >
-                  <span className="font-mono text-[9px] uppercase tracking-[0.14em]">Key check</span>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em]">
+                    Key check
+                  </span>
                   <br />
                   {keyCheck.reason}
                 </p>
