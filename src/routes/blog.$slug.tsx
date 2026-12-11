@@ -8,10 +8,10 @@ export const Route = createFileRoute("/blog/$slug")({
     const post = blogPosts.find((p) => p.slug === params.slug);
     return {
       meta: [
-        { title: `${post?.title ?? "The Outboard Blog"} — Outboard Motors & Boat Parts` },
+        { title: `${post?.title ?? "The Outboard Blog"} — outboardmotorsandboatparts` },
         {
           name: "description",
-          content: post?.excerpt ?? "The Outboard Blog from Outboard Motors & Boat Parts.",
+          content: post?.excerpt ?? "The Outboard Blog from outboardmotorsandboatparts.",
         },
       ],
     };

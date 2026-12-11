@@ -8,7 +8,7 @@ import { PageHero } from "@/components/store/PageParts";
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
-      { title: "Q&A — Shipping, Returns & Warranty | Outboard Motors & Boat Parts" },
+      { title: "Q&A — Shipping, Returns & Warranty | outboardmotorsandboatparts" },
       {
         name: "description",
         content:

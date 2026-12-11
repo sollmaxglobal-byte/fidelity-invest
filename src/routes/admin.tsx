@@ -33,7 +33,7 @@ import { Emails } from "@/components/admin/Emails";
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Store admin — Outboard Motors & Boat Parts" },
+      { title: "Store admin — outboardmotorsandboatparts" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -177,7 +177,7 @@ function AdminLogin() {
         </form>
 
         <p className="mt-6 text-center font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">
-          Restricted access · Outboard Motors & Boat Parts
+          Restricted access · outboardmotorsandboatparts
         </p>
       </div>
     </div>

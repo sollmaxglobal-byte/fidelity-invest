@@ -1667,7 +1667,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-35c-40c-hp-2-stroke-outboard-water-pump-kit-oem-361873220m",
     name: "New OEM Nissan & Tohatsu 35C-40C HP 2-Stroke Outboard Water Pump Kit OEM # 361873220M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 41.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3961/images/29100/361-87322-0_1__38156__60135.1713544276.380.500.png?c=2",
@@ -25275,7 +25275,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-25-30-hp-2-stroke-outboard-gearcase-seal-kit-oem-346873217m",
     name: "New OEM Nissan & Tohatsu 25-30 HP 2-Stroke Outboard Gearcase Seal Kit OEM # 346873217M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 22.19,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3942/images/24536/346-87321-7__44921.1672945291.380.500.jpg?c=2",
@@ -34986,7 +34986,7 @@ export const parts: Part[] = [
   {
     id: "new-sei-johnson-evinrude-1992-2006-v6-150-250-hp-counter-rotation-gearcase",
     name: "New SEI / Johnson & Evinrude 1992-2006 V6 150-250 HP Counter-Rotation Gearcase",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 837,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/1305/images/3085/SE308__46837.1488490503.380.500.jpg?c=2",
@@ -40108,7 +40108,7 @@ export const parts: Part[] = [
   {
     id: "oem-nissan-tohatsu-25-30-hp-2-stroke-outboard-gearcase-split-pin-oem-9515030322m",
     name: "OEM Nissan & Tohatsu 25-30 HP 2-Stroke Outboard Gearcase Split Pin OEM # 9515030322M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 1.19,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3943/images/24538/download_2__53807.1672945665.380.500.jpg?c=2",
@@ -49572,7 +49572,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-25-30-hp-2-stroke-outboard-clutch-dog-oem-346642151m",
     name: "New OEM Nissan & Tohatsu 25-30 HP 2-Stroke Outboard Clutch Dog OEM # 346642151M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 38.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3927/images/24479/346-64215-1__75730.1672935187.380.500.jpg?c=2",
@@ -49585,7 +49585,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-25-30-hp-2-stroke-outboard-gearset",
     name: "New OEM Nissan & Tohatsu 25-30 HP 2-Stroke Outboard Gearset",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 215.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3928/images/24491/Blank_2000_x_2000__50572.1672935673.380.500.png?c=2",
@@ -49598,7 +49598,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-25-30hp-2-stroke-outboard-15-inch-driveshaft-oem-346643015m",
     name: "New OEM Nissan & Tohatsu 25-30HP 2-Stroke Outboard 15-Inch Driveshaft OEM # 346643015M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 197.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3931/images/24513/MTM4MTQ5NA-7f676639__59757.1672938298.380.500.png?c=2",
@@ -49611,7 +49611,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-25-30hp-2-stroke-outboard-20-inch-driveshaft-oem-346643025m",
     name: "New OEM Nissan & Tohatsu 25-30HP 2-Stroke Outboard 20-Inch Driveshaft OEM # 346643025M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 197.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3930/images/24512/MTM4MTQ5NA-7f676639__69181.1672937689.380.500.png?c=2",
@@ -49624,7 +49624,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-35c-40c-hp-2-stroke-outboard-15-inch-driveshaft-oem-3456433010m",
     name: "New OEM Nissan & Tohatsu 35C-40C HP 2-Stroke Outboard 15-Inch Driveshaft OEM # 3456433010M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 197.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3949/images/24549/MTM4MTQ5NA-7f676639__53239.1673543753.380.500.png?c=2",
@@ -49637,7 +49637,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-35c-40c-hp-2-stroke-outboard-20-inch-driveshaft-oem-345643020m",
     name: "New OEM Nissan & Tohatsu 35C-40C HP 2-Stroke Outboard 20-Inch Driveshaft OEM # 345643020M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 197.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3950/images/24550/MTM4MTQ5NA-7f676639__23005.1673544456.380.500.png?c=2",
@@ -49650,7 +49650,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-35c-40c-hp-2-stroke-outboard-clutch-dog-oem-348642150m",
     name: "New OEM Nissan & Tohatsu 35C-40C HP 2-Stroke Outboard Clutch Dog OEM # 348642150M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 65.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3948/images/24548/348-64215-0__34532.1738865633.380.500.jpg?c=2",
@@ -49663,7 +49663,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-35c-40c-hp-2-stroke-outboard-gear-bolt-oem-345640250m",
     name: "New OEM Nissan & Tohatsu 35C-40C HP 2-Stroke Outboard Gear Bolt OEM # 345640250M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 11.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3952/images/24554/345-64025-0__31241.1673547773.380.500.jpg?c=2",
@@ -49676,7 +49676,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-35c-40c-hp-2-stroke-outboard-gearset",
     name: "New OEM Nissan & Tohatsu 35C-40C HP 2-Stroke Outboard Gearset",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 239.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3947/images/24546/Facebook_Page_Cover_1__01527.1673541046.380.500.png?c=2",
@@ -49689,7 +49689,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-35c-40c-hp-2-stroke-outboard-impeller-oem-345650210m",
     name: "New OEM Nissan & Tohatsu 35C-40C HP 2-Stroke Outboard Impeller OEM # 345650210M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 22.79,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3955/images/24562/345-65021-0_1__65030.1673549336.380.500.jpg?c=2",
@@ -49702,7 +49702,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-35c-40c-hp-2-stroke-outboard-lower-unit-seal-kit-oem-361873210m-b7ta",
     name: "New OEM Nissan & Tohatsu 35C-40C HP 2-Stroke Outboard Lower Unit Seal Kit OEM # 361873210M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 29.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3960/images/24576/361-87321-0__46191.1673551350.380.500.jpg?c=2",
@@ -49715,7 +49715,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-9-9c-18d-hp-2-stroke-outboard-15-inch-driveshaft-oem-350643010m",
     name: "New OEM Nissan & Tohatsu 9.9C-18D HP 2-Stroke Outboard 15-Inch Driveshaft OEM # 350643010M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 161.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3919/images/24464/val-torsionnyy-tohatsu-m9-9d2-15d2-s_646176__13409.1672857481.380.500.jpg?c=2",
@@ -49728,7 +49728,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-9-9c-18d-hp-2-stroke-outboard-20-inch-driveshaft-oem-350643010m",
     name: "New OEM Nissan & Tohatsu 9.9C-18D HP 2-Stroke Outboard 20-Inch Driveshaft OEM # 350643010M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 161.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3923/images/24471/val-torsionnyy-tohatsu-m9-9d2-15d2-s_646176__79386.1672859109.380.500.jpg?c=2",
@@ -49741,7 +49741,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-9-9c-18d-hp-2-stroke-outboard-clutch-dog-oem-362642150m",
     name: "New OEM Nissan & Tohatsu 9.9C-18D HP 2-Stroke Outboard Clutch Dog OEM # 362642150M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 37.79,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3918/images/24462/362-64215-0__98089.1738865631.380.500.jpg?c=2",
@@ -49754,7 +49754,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-9-9c-18d-hp-2-stroke-outboard-gearset",
     name: "New OEM Nissan & Tohatsu 9.9C-18D HP 2-Stroke Outboard Gearset",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 221.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3917/images/24460/Blank_2000_x_2000__72494.1672856613.380.500.png?c=2",
@@ -51028,7 +51028,7 @@ export const parts: Part[] = [
   {
     id: "new-sei-mercruiser-alpha-i-1972-1990-lower-housing-seal-kit-replaces-oem-26-33144a2",
     name: "New SEI / Mercruiser Alpha I (1972–1990) Lower Housing Seal Kit – Replaces OEM #26-33144A2",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 39.61,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/819/images/1490/95_102_11k_593x560__10580.1762967406.380.500.jpg?c=2",
@@ -51041,7 +51041,7 @@ export const parts: Part[] = [
   {
     id: "new-sei-mercruiser-alpha-one-upper-seal-kit-1972-1990-replaces-oem-26-32511a1",
     name: "New SEI / MerCruiser Alpha One Upper Seal Kit (1972–1990) – Replaces OEM 26-32511A1",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 24.84,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/818/images/1488/94_106_09k_750x376__97425.1762536893.380.500.jpg?c=2",
@@ -51054,7 +51054,7 @@ export const parts: Part[] = [
   {
     id: "new-sei-mercury-75-125-hp-shift-shaft-conversion-kit-3-jaw-to-6-jaw-fits-70-125-hp-outboards-replaces-oem-79932a20",
     name: "New SEI / Mercury 75–125 HP Shift Shaft Conversion Kit (3-Jaw to 6-Jaw) – Fits 70–125 HP Outboards – Replaces OEM #79932A20",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/2321/images/8139/92-205-07k_750x364__86409.1763143991.380.500.jpg?c=2",
@@ -52055,7 +52055,7 @@ export const parts: Part[] = [
   {
     id: "oem-nissan-tohatsu-25-30-hp-4-stroke-outboard-reverse-gear-oem-3ac640300",
     name: "OEM Nissan & Tohatsu 25-30 HP 4-Stroke Outboard Reverse Gear OEM # 3AC640300",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 53.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3944/images/24540/s-l500_3__73306.1672945994.380.500.png?c=2",
@@ -52068,7 +52068,7 @@ export const parts: Part[] = [
   {
     id: "oem-nissan-tohatsu-25-30hp-2-stroke-outboard-pinion-nut-oem-346640271m",
     name: "OEM Nissan & Tohatsu 25-30HP 2-Stroke Outboard Pinion Nut OEM # 346640271M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 8.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3938/images/24527/346-64027-1_1__24215.1672943935.380.500.jpg?c=2",
@@ -52081,7 +52081,7 @@ export const parts: Part[] = [
   {
     id: "oem-nissan-tohatsu-35c-40c-hp-2-stroke-outboard-bearing-carrier-oem-345q601011",
     name: "OEM Nissan & Tohatsu 35C-40C HP 2-Stroke Outboard Bearing Carrier OEM # 345Q601011",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 71.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3946/images/24544/Etsy_Shop_Icon__36197.1673539524.380.500.png?c=2",
@@ -52094,7 +52094,7 @@ export const parts: Part[] = [
   {
     id: "oem-nissan-tohatsu-35c-40c-hp-2-stroke-outboard-thrust-washer-oem-3c8642310m",
     name: "OEM Nissan & Tohatsu 35C-40C HP 2-Stroke Outboard Thrust Washer OEM # 3C8642310M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 36.59,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3945/images/24542/3C8-64231-0__16301.1673537689.380.500.jpg?c=2",
@@ -54200,7 +54200,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-25-30hp-2-stroke-outboard-trim-tab-oem-3c8602171m",
     name: "New OEM Nissan & Tohatsu 25-30HP 2-Stroke Outboard Trim Tab OEM # 3C8602171M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 23.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3934/images/24519/3C8-60217-1__75933.1672939273.380.500.jpg?c=2",
@@ -54213,7 +54213,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-35c-40c-hp-2-stroke-outboard-trim-tab-gasket-oem-353602190m",
     name: "New OEM Nissan & Tohatsu 35C-40C HP 2-Stroke Outboard Trim Tab Gasket OEM # 353602190M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 2.39,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3958/images/24568/353-60219-0__07384.1673550730.380.500.jpg?c=2",
@@ -54226,7 +54226,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-35c-40c-hp-2-stroke-outboard-trim-tab-oem-348602170m",
     name: "New OEM Nissan & Tohatsu 35C-40C HP 2-Stroke Outboard Trim Tab OEM # 348602170M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 19.79,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3956/images/24564/348-60217-0__46263.1673549639.380.500.jpg?c=2",
@@ -86973,7 +86973,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-25-30hp-2-stroke-outboard-propeller-shaft-oem-346642116m",
     name: "New OEM Nissan & Tohatsu 25-30HP 2-Stroke Outboard Propeller Shaft OEM # 346642116M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 167.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3932/images/24515/346-64211-6__30350.1672938579.380.500.jpg?c=2",
@@ -86986,7 +86986,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-35c-40c-hp-2-stroke-outboard-prop-nut-oem-345641210m",
     name: "New OEM Nissan & Tohatsu 35C-40C HP 2-Stroke Outboard Prop Nut OEM # 345641210M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 8.39,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3953/images/24558/345-64121-0__15498.1673548581.380.500.png?c=2",
@@ -86999,7 +86999,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-35c-40c-hp-2-stroke-outboard-propeller-shaft-oem-348642110m",
     name: "New OEM Nissan & Tohatsu 35C-40C HP 2-Stroke Outboard Propeller Shaft OEM # 348642110M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 173.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3951/images/24552/Etsy_Shop_Icon__76283.1673546678.380.500.png?c=2",
@@ -87012,7 +87012,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-9-9c-18d-hp-2-stroke-outboard-propeller-nut-oem-346641215m",
     name: "New OEM Nissan & Tohatsu 9.9C-18D HP 2-Stroke Outboard Propeller Nut OEM # 346641215M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 9.59,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3925/images/24475/download_1__00215.1672859810.380.500.jpg?c=2",
@@ -87025,7 +87025,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-9-9c-18d-hp-2-stroke-outboard-propeller-shaft-oem-362642111m-3ba642110m",
     name: "New OEM Nissan & Tohatsu 9.9C-18D HP 2-Stroke Outboard Propeller Shaft OEM # 362642111M & 3BA642110M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 134.39,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3920/images/24466/51-eHCiiOJL._AC_UL600_SR600600__1__52138.1672858013.380.500.jpg?c=2",
@@ -87038,7 +87038,7 @@ export const parts: Part[] = [
   {
     id: "new-oem-nissan-tohatsu-9-9c-18d-hp-2-stroke-outboard-propeller-thrust-washer-oem-362642310m",
     name: "New OEM Nissan & Tohatsu 9.9C-18D HP 2-Stroke Outboard Propeller Thrust Washer OEM # 362642310M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 14.99,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3926/images/24477/362-64231-0_1__25835.1672860243.380.500.jpg?c=2",
@@ -87870,7 +87870,7 @@ export const parts: Part[] = [
   {
     id: "oem-nissan-tohatsu-25-30hp-2-stroke-outboard-propeller-nut-washer-oem-346641245m",
     name: "OEM Nissan & Tohatsu 25-30HP 2-Stroke Outboard Propeller Nut Washer OEM # 346641245M",
-    brand: "Outboard Motors & Boat Parts",
+    brand: "outboardmotorsandboatparts",
     price: 7.19,
     image:
       "https://cdn11.bigcommerce.com/s-twxpu5v/products/3940/images/24531/346-64124-5__90957.1672944712.380.500.jpg?c=2",
