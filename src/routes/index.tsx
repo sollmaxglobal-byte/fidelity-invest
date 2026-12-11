@@ -11,7 +11,7 @@ import { BoatCategoryTileSlider } from "@/components/store/BoatCategoryTileSlide
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Marine Parts Warehouse — Outboard Motors & Boat Parts Since 1970" },
+      { title: "Outboard Motors & Boat Parts Since 1970" },
       {
         name: "description",
         content:
@@ -294,7 +294,7 @@ function StorySection() {
             Outboard motor parts &amp; marine engines
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-slate-600">
-            Marine Parts Warehouse has served boat owners and marine repair shops since 1970. Our
+            Outboard Motors & Boat Parts has served boat owners and marine repair shops since 1970. Our
             family-operated business offers new, used and remanufactured outboard motor parts —
             including powerheads, lower units and engine repair components.
           </p>

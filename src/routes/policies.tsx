@@ -6,11 +6,11 @@ import { PageHero } from "@/components/store/PageParts";
 export const Route = createFileRoute("/policies")({
   head: () => ({
     meta: [
-      { title: "Policies — Shipping, Returns, Warranty & Privacy | Marine Parts Warehouse" },
+      { title: "Policies — Shipping, Returns, Warranty & Privacy | Outboard Motors & Boat Parts" },
       {
         name: "description",
         content:
-          "Shipping and delivery times, returns and refunds, warranty coverage, privacy and terms of sale for orders from Marine Parts Warehouse.",
+          "Shipping and delivery times, returns and refunds, warranty coverage, privacy and terms of sale for orders from Outboard Motors & Boat Parts.",
       },
     ],
   }),

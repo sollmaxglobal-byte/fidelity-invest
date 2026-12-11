@@ -8,7 +8,7 @@ import { PageHero, Prose } from "@/components/store/PageParts";
 export const Route = createFileRoute("/new-outboard-parts")({
   head: () => ({
     meta: [
-      { title: "New Outboard Motor Parts — OEM & Aftermarket | Marine Parts Warehouse" },
+      { title: "New Outboard Motor Parts — OEM & Aftermarket | Outboard Motors & Boat Parts" },
       {
         name: "description",
         content:
@@ -145,7 +145,7 @@ function NewPartsPage() {
             </h2>
             <Prose>
               <p>
-                Marine Parts Warehouse offers a wide selection of new outboard engine parts for
+                Outboard Motors & Boat Parts offers a wide selection of new outboard engine parts for
                 maintenance, repair and rebuilds. Browse the manufacturer categories above for
                 powerhead parts, gearcases, cooling-system components, fuel-system parts, ignition
                 components, oiling-system parts, tilt-and-trim components, propellers and hub kits.

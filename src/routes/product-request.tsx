@@ -32,7 +32,7 @@ export const Route = createFileRoute("/product-request")({
   },
   head: () => ({
     meta: [
-      { title: "Request a Quote — Marine Parts Warehouse" },
+      { title: "Request a Quote — Outboard Motors & Boat Parts" },
       {
         name: "description",
         content:

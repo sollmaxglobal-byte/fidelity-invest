@@ -7,11 +7,11 @@ import { PageHero } from "@/components/store/PageParts";
 export const Route = createFileRoute("/used-outboard-parts-request")({
   head: () => ({
     meta: [
-      { title: "Request a Used Outboard Part — Marine Parts Warehouse" },
+      { title: "Request a Used Outboard Part — Outboard Motors & Boat Parts" },
       {
         name: "description",
         content:
-          "Looking for a used outboard motor part? Marine Parts Warehouse has an extensive inventory of used parts not individually listed online.",
+          "Looking for a used outboard motor part? Outboard Motors & Boat Parts has an extensive inventory of used parts not individually listed online.",
       },
     ],
   }),
@@ -43,7 +43,7 @@ function PartsRequestPage() {
             outboard part
           </>
         }
-        copy="Looking for a used outboard motor part? Marine Parts Warehouse has an extensive inventory of used parts that aren't individually listed online. Tell us what you need and our team will check availability."
+        copy="Looking for a used outboard motor part? Outboard Motors & Boat Parts has an extensive inventory of used parts that aren't individually listed online. Tell us what you need and our team will check availability."
         breadcrumbs={[{ label: "Used Parts Request" }]}
         image="https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/marine-outboard-component-trio.png?t=1794590188"
       />
@@ -234,7 +234,7 @@ function PartsRequestPage() {
             <div className="border border-slate-200 bg-white p-5">
               <span className="tech-label">Find used outboard motor parts</span>
               <p className="mt-3 text-[13px] leading-relaxed text-slate-500">
-                Marine Parts Warehouse helps boat owners locate used outboard motor parts for
+                Outboard Motors & Boat Parts helps boat owners locate used outboard motor parts for
                 Mercury, Mariner, Yamaha, Johnson, Evinrude, Suzuki, Honda, Nissan, Tohatsu,
                 Chrysler and Force engines.
               </p>

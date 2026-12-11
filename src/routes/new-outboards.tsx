@@ -37,7 +37,7 @@ export const Route = createFileRoute("/new-outboards")({
   head: () => ({
     meta: [
       {
-        title: "New Outboard Motors — Every Brand & Horsepower Class | Marine Parts Warehouse",
+        title: "New Outboard Motors — Every Brand & Horsepower Class | Outboard Motors & Boat Parts",
       },
       {
         name: "description",
