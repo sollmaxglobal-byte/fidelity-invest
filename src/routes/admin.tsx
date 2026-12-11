@@ -8,11 +8,12 @@ import {
   LayoutDashboard,
   LogOut,
   Package,
+  ShieldCheck,
   ShoppingCart,
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { TechLabel } from "@/components/store/Brand";
+import { Logo } from "@/components/store/Brand";
 import { ProductRequests } from "@/components/admin/ProductRequests";
 import { Orders } from "@/components/admin/Orders";
 import { Overview } from "@/components/admin/Overview";
@@ -118,42 +119,57 @@ function AdminLogin() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-16 lg:py-24">
-      <span className="tech-label">Store admin</span>
-      <h1 className="mt-2 font-display text-4xl">Sign in</h1>
-      <p className="mt-2 text-sm text-slate-600">
-        Administrator access is required to manage products, orders and payment gateways.
-      </p>
+    <div className="blueprint-grid-fine flex min-h-dvh flex-col items-center justify-center bg-[#0d1b2a] px-4 py-12">
+      <div className="w-full max-w-[380px]">
+        <div className="flex flex-col items-center text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-cyan/40 bg-cyan/10">
+            <ShieldCheck className="h-5 w-5 text-cyan" />
+          </span>
+          <div className="mt-5">
+            <Logo onDark />
+          </div>
+        </div>
 
-      <form onSubmit={onSubmit} className="mt-7 border border-slate-200 bg-white p-5">
-        <label className="block">
-          <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
-            Email *
-          </span>
-          <input
-            required
-            name="email"
-            type="email"
-            className="field"
-            placeholder="you@example.com"
-          />
-        </label>
-        <label className="mt-4 block">
-          <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
-            Password *
-          </span>
-          <input
-            required
-            name="password"
-            type="password"
-            className="field"
-            placeholder="••••••••"
-          />
-        </label>
-        <button type="submit" disabled={busy} className="btn-signal mt-5 w-full">
-          {busy ? "Signing in…" : "Sign in"}
-        </button>
-      </form>
+        <form onSubmit={onSubmit} className="mt-8 rounded-xl bg-white p-6 shadow-2xl">
+          <span className="tech-label">Store admin</span>
+          <h1 className="mt-1.5 font-display text-2xl">Sign in</h1>
+          <p className="mt-1.5 text-xs text-slate-500">Authorized personnel only.</p>
+
+          <label className="mt-6 block">
+            <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
+              Email *
+            </span>
+            <input
+              required
+              name="email"
+              type="email"
+              autoComplete="username"
+              className="field"
+              placeholder="you@example.com"
+            />
+          </label>
+          <label className="mt-4 block">
+            <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
+              Password *
+            </span>
+            <input
+              required
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              className="field"
+              placeholder="••••••••"
+            />
+          </label>
+          <button type="submit" disabled={busy} className="btn-signal mt-5 w-full">
+            {busy ? "Signing in…" : "Sign in"}
+          </button>
+        </form>
+
+        <p className="mt-6 text-center font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">
+          Restricted access · Marine Parts Warehouse
+        </p>
+      </div>
     </div>
   );
 }

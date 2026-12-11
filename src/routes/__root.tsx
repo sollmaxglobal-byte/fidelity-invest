@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -125,6 +126,10 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  // The admin portal is a standalone surface: no storefront header, footer,
+  // newsletter, cart drawer or chat widget.
+  const standalone = pathname === "/admin" || pathname.startsWith("/admin/");
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -132,16 +137,26 @@ function RootComponent() {
         <ProductOverridesProvider>
           <CartProvider>
             <FitmentProvider>
-              <div className="flex min-h-dvh flex-col bg-background">
-                <SiteHeader />
-                <main className="flex-1">
-                  <Outlet />
-                </main>
-                <Newsletter />
-                <SiteFooter />
-              </div>
-              <CartDrawer />
-              <TawkChat />
+              {standalone ? (
+                <div className="flex min-h-dvh flex-col bg-background">
+                  <main className="flex-1">
+                    <Outlet />
+                  </main>
+                </div>
+              ) : (
+                <>
+                  <div className="flex min-h-dvh flex-col bg-background">
+                    <SiteHeader />
+                    <main className="flex-1">
+                      <Outlet />
+                    </main>
+                    <Newsletter />
+                    <SiteFooter />
+                  </div>
+                  <CartDrawer />
+                  <TawkChat />
+                </>
+              )}
               <Toaster richColors position="top-right" />
             </FitmentProvider>
           </CartProvider>
