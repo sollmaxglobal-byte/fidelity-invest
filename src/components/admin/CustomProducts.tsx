@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNod
 import { ImageOff, Pencil, Plus, Save, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { categories } from "@/data/site";
+import { subcategoryLabelFor, subcategoryOptions } from "@/data/catalog";
 import {
   deleteCustomProduct,
   loadCustomProducts,
@@ -9,10 +10,20 @@ import {
   slugifyProduct,
 } from "@/lib/admin-data";
 import type { CustomProduct, CustomProductInput } from "@/lib/admin-data";
+import { useSiteContent } from "@/lib/site-content";
 import { TechLabel } from "@/components/store/Brand";
 
 type TextKey =
-  "name" | "brand" | "category" | "price" | "stock" | "sku" | "slug" | "description" | "image";
+  | "name"
+  | "brand"
+  | "category"
+  | "subcategory"
+  | "price"
+  | "stock"
+  | "sku"
+  | "slug"
+  | "description"
+  | "image";
 
 type Draft = Record<TextKey, string> & { visible: boolean };
 
@@ -20,6 +31,7 @@ const emptyDraft: Draft = {
   name: "",
   brand: "",
   category: categories[0]?.slug ?? "",
+  subcategory: "",
   price: "",
   stock: "0",
   sku: "",
@@ -42,6 +54,7 @@ type FieldSpec = {
 const fields: FieldSpec[] = [
   { kind: "text", key: "name", label: "Name *", placeholder: "Mercury 75hp Powerhead", wide: true },
   { kind: "select", key: "category", label: "Category" },
+  { kind: "select", key: "subcategory", label: "Sub-category" },
   { kind: "text", key: "brand", label: "Brand", placeholder: "e.g. Mercury" },
   { kind: "text", key: "price", label: "Price (USD) *", type: "number", step: 0.01 },
   { kind: "text", key: "stock", label: "Stock", type: "number", step: 1 },
@@ -84,6 +97,7 @@ function draftFromProduct(product: CustomProduct): Draft {
     name: product.name,
     brand: product.brand ?? "",
     category: product.category,
+    subcategory: product.subcategory ?? "",
     price: String(product.price),
     stock: String(product.stock),
     sku: product.sku ?? "",
@@ -108,6 +122,7 @@ function Field(props: { label: string; wide?: boolean; children: ReactNode }) {
 const thumbBox = "h-14 w-14 shrink-0 border border-slate-200 bg-slate-50";
 
 export function CustomProducts() {
+  const { refresh: refreshStorefront } = useSiteContent();
   const [products, setProducts] = useState<CustomProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -161,11 +176,13 @@ export function CustomProducts() {
 
   function patchField(key: TextKey, value: string) {
     if (key === "slug") setSlugTouched(true);
-    setDraft((current) =>
-      key === "name" && editingId === null && !slugTouched
-        ? { ...current, name: value, slug: slugifyProduct(value) }
-        : { ...current, [key]: value },
-    );
+    setDraft((current) => {
+      // Sub-categories belong to a category, so a new category starts from none.
+      if (key === "category") return { ...current, category: value, subcategory: "" };
+      if (key === "name" && editingId === null && !slugTouched)
+        return { ...current, name: value, slug: slugifyProduct(value) };
+      return { ...current, [key]: value };
+    });
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -183,6 +200,7 @@ export function CustomProducts() {
       name,
       brand: draft.brand.trim() || null,
       category: draft.category,
+      subcategory: draft.subcategory || null,
       price: Math.round(price * 100) / 100,
       stock: Math.trunc(stock),
       sku: draft.sku.trim() || null,
@@ -196,6 +214,7 @@ export function CustomProducts() {
       toast.success(editingId ? "Product updated" : "Product added");
       closeForm();
       await load();
+      refreshStorefront();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not save the product.");
     } finally {
@@ -209,6 +228,7 @@ export function CustomProducts() {
       await deleteCustomProduct(product.id);
       setProducts((rows) => rows.filter((row) => row.id !== product.id));
       setConfirm(null);
+      refreshStorefront();
       toast.success(`${product.name} deleted`);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not delete the product.");
@@ -262,11 +282,24 @@ export function CustomProducts() {
                     value={draft[field.key]}
                     onChange={(event) => patchField(field.key, event.target.value)}
                   >
-                    {categories.map((category) => (
-                      <option key={category.slug} value={category.slug} className="bg-white">
-                        {category.name}
-                      </option>
-                    ))}
+                    {field.key === "subcategory" ? (
+                      <>
+                        <option value="" className="bg-white">
+                          No sub-category
+                        </option>
+                        {subcategoryOptions(draft.category).map((option) => (
+                          <option key={option.slug} value={option.slug} className="bg-white">
+                            {option.label}
+                          </option>
+                        ))}
+                      </>
+                    ) : (
+                      categories.map((category) => (
+                        <option key={category.slug} value={category.slug} className="bg-white">
+                          {category.name}
+                        </option>
+                      ))
+                    )}
                   </select>
                 ) : field.kind === "textarea" ? (
                   <textarea
@@ -357,8 +390,11 @@ export function CustomProducts() {
                 </p>
                 <p className={`mt-1.5 ${monoMeta}`}>
                   {product.sku ?? "No SKU"} · {product.brand ?? "Unbranded"} ·{" "}
-                  {categoryName(product.category)} · {formatUsd(product.price)} ·{" "}
-                  {product.stock.toLocaleString("en-US")} in stock
+                  {categoryName(product.category)}
+                  {product.subcategory
+                    ? ` · ${subcategoryLabelFor(product.category, product.subcategory) || product.subcategory}`
+                    : ""}{" "}
+                  · {formatUsd(product.price)} · {product.stock.toLocaleString("en-US")} in stock
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">

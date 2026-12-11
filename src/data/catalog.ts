@@ -464,6 +464,20 @@ export function partsInSubcategory(category: string, subcategory: string): Catal
   return catalog.filter((part) => part.category === category && part.subcategory === subcategory);
 }
 
+/** Every sub-category defined for a category, even ones the catalogue has no parts in yet. */
+export function subcategoryOptions(category: string): { slug: string; label: string }[] {
+  return SUBCATEGORIES[category] ?? [];
+}
+
+/** Display label for a stored sub-category slug ("" when none is set). */
+export function subcategoryLabelFor(
+  category: string,
+  subcategory: string | null | undefined,
+): string {
+  if (!subcategory) return "";
+  return SUBCATEGORIES[category]?.find((entry) => entry.slug === subcategory)?.label ?? "";
+}
+
 export function subcategoriesFor(category: string): Subcategory[] {
   const counts = new Map<string, number>();
   for (const part of catalog) {
