@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
   ArrowLeftRight,
@@ -31,10 +31,11 @@ import {
   type OrderPaymentMethod,
 } from "@/lib/order-message";
 import { paymentMethods, paymentMethodLabel, type PaymentMethodId } from "@/data/paymentMethods";
+import { loadGateways, type Gateway } from "@/lib/admin-store";
 import { CryptoPayment } from "@/components/store/CryptoPayment";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({ meta: [{ title: "Checkout — Outboard Motors & Boat Parts" }] }),
+  head: () => ({ meta: [{ title: "Checkout — Marine Parts Warehouse" }] }),
   component: CheckoutPage,
 });
 
@@ -77,9 +78,10 @@ const paymentIcons: Record<PaymentMethodId, typeof CreditCard> = {
 function CheckoutPage() {
   const { lines, subtotal, shipping, total, weight, count, clear } = useCart();
   const [method, setMethod] = useState("ground");
-  const [payMethod, setPayMethod] = useState<OrderPaymentMethod | "">("");
+  const [payMethod, setPayMethod] = useState("");
   const [placed, setPlaced] = useState<Placed | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [gateways, setGateways] = useState<Gateway[] | null>(null);
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -96,6 +98,35 @@ function CheckoutPage() {
   useEffect(() => {
     setCountryCode(detectCountryCode());
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    loadGateways().then(({ rows }) => {
+      if (active) setGateways(rows.filter((row) => row.enabled));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Gateways an administrator enabled, falling back to the store defaults.
+  const availableGateways = useMemo(
+    () =>
+      gateways && gateways.length > 0
+        ? gateways.map((row) => ({
+            id: row.id,
+            label: row.label,
+            region: row.region,
+            note: row.note ?? "",
+          }))
+        : paymentMethods.map((method) => ({
+            id: method.id,
+            label: method.label,
+            region: method.region,
+            note: method.note,
+          })),
+    [gateways],
+  );
 
   const warehouse = warehouseForCountry(countryCode);
 
@@ -117,11 +148,11 @@ function CheckoutPage() {
   const active = methods.find((m) => m.id === method) ?? methods[0];
   const orderTotal = subtotal + active.price;
 
-  const paymentOptions = paymentMethods.map((method) => ({
+  const paymentOptions = availableGateways.map((method) => ({
     ...method,
-    icon: paymentIcons[method.id],
+    icon: paymentIcons[method.id as PaymentMethodId] ?? CreditCard,
   }));
-  const selectedPayment = paymentMethods.find((method) => method.id === payMethod);
+  const selectedPayment = availableGateways.find((method) => method.id === payMethod);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -141,7 +172,7 @@ function CheckoutPage() {
       postal: postal.trim(),
     };
 
-    const paymentLabel = `${paymentMethodLabel(payMethod)} — payment details available upon request`;
+    const paymentLabel = `${selectedPayment?.label ?? paymentMethodLabel(payMethod)} — payment details available upon request`;
 
     const message = buildOrderMessage({
       orderNumber: number,
@@ -216,7 +247,7 @@ function CheckoutPage() {
       email: email.trim(),
       total: orderTotal,
       method: active.label,
-      paymentMethod: payMethod,
+      paymentMethod: payMethod as OrderPaymentMethod,
       warehouse,
       message,
       subject: `Pending order ${number} — ${customerName}`,

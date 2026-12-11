@@ -21,14 +21,14 @@ import {
 export function Logo({ compact = false, onDark = false }: { compact?: boolean; onDark?: boolean }) {
   return (
     <span className={`flex flex-col leading-none ${onDark ? "text-white" : "text-foreground"}`}>
-      <span className="whitespace-nowrap font-display text-[15px] font-bold leading-none tracking-[-0.015em] sm:text-[19px]">
-        OUTBOARD <span className="text-cyan">MOTORS</span>
+      <span className="whitespace-nowrap font-display text-[12px] font-bold leading-none tracking-[-0.015em] sm:text-[19px]">
+        MARINE PARTS <span className="text-cyan">WAREHOUSE</span>
       </span>
       {!compact && (
-        <span className="mt-1 flex items-center gap-1.5">
+        <span className="mt-1 hidden items-center gap-1.5 sm:flex">
           <span aria-hidden="true" className="h-px w-4 shrink-0 bg-cyan/60" />
           <span className="whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.26em] text-muted-foreground sm:text-[9px]">
-            &amp; Boat Parts
+            Outboard Motors &amp; Boat Parts
           </span>
         </span>
       )}

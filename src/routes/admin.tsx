@@ -1,17 +1,28 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { LogOut, MessageCircle } from "lucide-react";
+import {
+  CreditCard,
+  ExternalLink,
+  Inbox,
+  LayoutDashboard,
+  LogOut,
+  Package,
+  ShoppingCart,
+} from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { TechLabel } from "@/components/store/Brand";
 import { ProductRequests } from "@/components/admin/ProductRequests";
 import { Orders } from "@/components/admin/Orders";
+import { Overview } from "@/components/admin/Overview";
+import { Products } from "@/components/admin/Products";
+import { Gateways } from "@/components/admin/Gateways";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Store admin — Outboard Motors & Boat Parts" },
+      { title: "Store admin — Marine Parts Warehouse" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -88,7 +99,7 @@ function AdminPage() {
     );
   }
 
-  return <AdminSettings email={session.user.email ?? ""} />;
+  return <AdminWorkspace email={session.user.email ?? ""} />;
 }
 
 function AdminLogin() {
@@ -111,7 +122,7 @@ function AdminLogin() {
       <span className="tech-label">Store admin</span>
       <h1 className="mt-2 font-display text-4xl">Sign in</h1>
       <p className="mt-2 text-sm text-slate-600">
-        Administrator access is required to manage the live chat widget.
+        Administrator access is required to manage products, orders and payment gateways.
       </p>
 
       <form onSubmit={onSubmit} className="mt-7 border border-slate-200 bg-white p-5">
@@ -147,32 +158,71 @@ function AdminLogin() {
   );
 }
 
-function AdminSettings({ email }: { email: string }) {
+const TABS = [
+  { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "products", label: "Products", icon: Package },
+  { id: "orders", label: "Orders", icon: ShoppingCart },
+  { id: "gateways", label: "Payment gateways", icon: CreditCard },
+  { id: "requests", label: "Requests", icon: Inbox },
+] as const;
+
+type TabId = (typeof TABS)[number]["id"];
+
+function AdminWorkspace({ email }: { email: string }) {
+  const [tab, setTab] = useState<TabId>("overview");
+
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 lg:py-16">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 lg:px-8 lg:py-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="tech-label">Store admin</span>
-          <h1 className="mt-2 font-display text-[clamp(1.9rem,3.6vw,2.8rem)]">Settings</h1>
+          <h1 className="mt-2 font-display text-[clamp(1.9rem,3.6vw,2.8rem)]">Control room</h1>
           <p className="mt-2 text-sm text-slate-500">Signed in as {email}</p>
         </div>
-        <button type="button" onClick={() => supabase.auth.signOut()} className="btn-ghost">
-          <LogOut className="mr-2 h-3.5 w-3.5" /> Sign out
-        </button>
-      </div>
-
-      <div className="mt-8 border border-slate-200 bg-white p-6">
-        <div className="flex items-center gap-2">
-          <MessageCircle className="h-4 w-4 text-cyan" />
-          <TechLabel>Live chat — tawk.to</TechLabel>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link to="/" className="btn-ghost">
+            <ExternalLink className="h-3.5 w-3.5" /> View store
+          </Link>
+          <button type="button" onClick={() => supabase.auth.signOut()} className="btn-ghost">
+            <LogOut className="h-3.5 w-3.5" /> Sign out
+          </button>
         </div>
-        <p className="mt-3 text-[13px] leading-relaxed text-slate-600">
-          The chat widget is built into the storefront and loads on every page.
-        </p>
       </div>
 
-      <Orders />
-      <ProductRequests />
+      <div className="mt-8 grid gap-6 lg:grid-cols-[230px_1fr]">
+        <nav aria-label="Admin sections" className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+          <div className="flex min-w-0 gap-2 overflow-x-auto border-b border-slate-200 pb-2 lg:flex-col lg:gap-1 lg:overflow-visible lg:border-b-0 lg:pb-0">
+            {TABS.map((item) => {
+              const Icon = item.icon;
+              const active = tab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setTab(item.id)}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex shrink-0 items-center gap-2 whitespace-nowrap border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] transition lg:w-full ${
+                    active
+                      ? "border-cyan/40 bg-cyan/10 text-cyan"
+                      : "border-transparent text-slate-500 hover:border-slate-200 hover:text-slate-900"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+
+        <section className="min-w-0">
+          {tab === "overview" && <Overview onOpenTab={setTab} />}
+          {tab === "products" && <Products />}
+          {tab === "orders" && <Orders />}
+          {tab === "gateways" && <Gateways />}
+          {tab === "requests" && <ProductRequests />}
+        </section>
+      </div>
     </div>
   );
 }

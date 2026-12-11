@@ -12,7 +12,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Contact Outboard Motors & Boat Parts in Australia and the United States. Call +61 480 806 696 or +1 539 666 1448, message a warehouse on WhatsApp, or email customerservice@marinepartswarehouse.com.",
+          "Contact Marine Parts Warehouse in Australia and the United States. Call +61 480 806 696 or +1 539 666 1448, message a warehouse on WhatsApp, or email customerservice@marinepartswarehouse.com.",
       },
     ],
   }),

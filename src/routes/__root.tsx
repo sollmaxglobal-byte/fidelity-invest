@@ -9,10 +9,10 @@ import {
 } from "@tanstack/react-router";
 import { CartProvider, FitmentProvider } from "@/lib/store";
 import { CurrencyProvider } from "@/lib/currency";
+import { ProductOverridesProvider } from "@/lib/product-overrides";
 import { SiteHeader } from "@/components/store/Header";
 import { SiteFooter, Newsletter } from "@/components/store/Footer";
 import { CartDrawer } from "@/components/store/CartDrawer";
-import { PurchaseNotifications } from "@/components/store/PurchaseNotifications";
 import { TawkChat } from "@/components/store/TawkChat";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -40,7 +40,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
 
@@ -76,14 +76,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Outboard Motors & Boat Parts | Outboard Parts & Engines Since 1970" },
+      { title: "Marine Parts Warehouse | Outboard Motors & Boat Parts Since 1970" },
       {
         name: "description",
         content:
           "New, used and remanufactured outboard motor parts, used outboard engines and new outboards from every major brand. Family owned in Scottsville, Kentucky since 1970.",
       },
-      { name: "theme-color", content: "#0A0E12" },
-      { property: "og:title", content: "Outboard Motors & Boat Parts" },
+      { name: "theme-color", content: "#1d3557" },
+      { property: "og:title", content: "Marine Parts Warehouse" },
       {
         property: "og:description",
         content:
@@ -129,22 +129,23 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <CurrencyProvider>
-        <CartProvider>
-          <FitmentProvider>
-            <div className="flex min-h-dvh flex-col bg-background">
-              <SiteHeader />
-              <main className="flex-1">
-                <Outlet />
-              </main>
-              <Newsletter />
-              <SiteFooter />
-            </div>
-            <CartDrawer />
-            <PurchaseNotifications />
-            <TawkChat />
-            <Toaster richColors position="top-right" />
-          </FitmentProvider>
-        </CartProvider>
+        <ProductOverridesProvider>
+          <CartProvider>
+            <FitmentProvider>
+              <div className="flex min-h-dvh flex-col bg-background">
+                <SiteHeader />
+                <main className="flex-1">
+                  <Outlet />
+                </main>
+                <Newsletter />
+                <SiteFooter />
+              </div>
+              <CartDrawer />
+              <TawkChat />
+              <Toaster richColors position="top-right" />
+            </FitmentProvider>
+          </CartProvider>
+        </ProductOverridesProvider>
       </CurrencyProvider>
     </QueryClientProvider>
   );

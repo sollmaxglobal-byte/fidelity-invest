@@ -6,7 +6,7 @@ import { PageHero } from "@/components/store/PageParts";
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
-      { title: "The Outboard Blog — Maintenance Guides & Marine Knowledge | Outboard Motors & Boat Parts" },
+      { title: "The Outboard Blog — Maintenance Guides & Marine Knowledge | Marine Parts Warehouse" },
       {
         name: "description",
         content:

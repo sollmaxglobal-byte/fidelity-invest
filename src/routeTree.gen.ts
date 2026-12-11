@@ -19,8 +19,10 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as NewOutboardPartsRouteImport } from './routes/new-outboard-parts'
 import { Route as NewOutboardsRouteImport } from './routes/new-outboards'
+import { Route as PoliciesRouteImport } from './routes/policies'
 import { Route as ProductRequestRouteImport } from './routes/product-request'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as SitemapRouteImport } from './routes/sitemap'
 import { Route as SterndriveInboardEnginePartsRouteImport } from './routes/sterndrive-inboard-engine-parts'
 import { Route as UsedOutboardEnginesRouteImport } from './routes/used-outboard-engines'
 import { Route as UsedOutboardPartsRequestRouteImport } from './routes/used-outboard-parts-request'
@@ -84,6 +86,11 @@ const NewOutboardsRoute = NewOutboardsRouteImport.update({
   path: '/new-outboards',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PoliciesRoute = PoliciesRouteImport.update({
+  id: '/policies',
+  path: '/policies',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductRequestRoute = ProductRequestRouteImport.update({
   id: '/product-request',
   path: '/product-request',
@@ -92,6 +99,11 @@ const ProductRequestRoute = ProductRequestRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapRoute = SitemapRouteImport.update({
+  id: '/sitemap',
+  path: '/sitemap',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SterndriveInboardEnginePartsRoute =
@@ -168,8 +180,10 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/new-outboard-parts': typeof NewOutboardPartsRoute
   '/new-outboards': typeof NewOutboardsRoute
+  '/policies': typeof PoliciesRoute
   '/product-request': typeof ProductRequestRoute
   '/search': typeof SearchRoute
+  '/sitemap': typeof SitemapRoute
   '/sterndrive-inboard-engine-parts': typeof SterndriveInboardEnginePartsRoute
   '/used-outboard-engines': typeof UsedOutboardEnginesRoute
   '/used-outboard-parts-request': typeof UsedOutboardPartsRequestRoute
@@ -194,8 +208,10 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/new-outboard-parts': typeof NewOutboardPartsRoute
   '/new-outboards': typeof NewOutboardsRoute
+  '/policies': typeof PoliciesRoute
   '/product-request': typeof ProductRequestRoute
   '/search': typeof SearchRoute
+  '/sitemap': typeof SitemapRoute
   '/sterndrive-inboard-engine-parts': typeof SterndriveInboardEnginePartsRoute
   '/used-outboard-engines': typeof UsedOutboardEnginesRoute
   '/used-outboard-parts-request': typeof UsedOutboardPartsRequestRoute
@@ -221,8 +237,10 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/new-outboard-parts': typeof NewOutboardPartsRoute
   '/new-outboards': typeof NewOutboardsRoute
+  '/policies': typeof PoliciesRoute
   '/product-request': typeof ProductRequestRoute
   '/search': typeof SearchRoute
+  '/sitemap': typeof SitemapRoute
   '/sterndrive-inboard-engine-parts': typeof SterndriveInboardEnginePartsRoute
   '/used-outboard-engines': typeof UsedOutboardEnginesRoute
   '/used-outboard-parts-request': typeof UsedOutboardPartsRequestRoute
@@ -249,8 +267,10 @@ export interface FileRouteTypes {
     | '/faq'
     | '/new-outboard-parts'
     | '/new-outboards'
+    | '/policies'
     | '/product-request'
     | '/search'
+    | '/sitemap'
     | '/sterndrive-inboard-engine-parts'
     | '/used-outboard-engines'
     | '/used-outboard-parts-request'
@@ -275,8 +295,10 @@ export interface FileRouteTypes {
     | '/faq'
     | '/new-outboard-parts'
     | '/new-outboards'
+    | '/policies'
     | '/product-request'
     | '/search'
+    | '/sitemap'
     | '/sterndrive-inboard-engine-parts'
     | '/used-outboard-engines'
     | '/used-outboard-parts-request'
@@ -301,8 +323,10 @@ export interface FileRouteTypes {
     | '/faq'
     | '/new-outboard-parts'
     | '/new-outboards'
+    | '/policies'
     | '/product-request'
     | '/search'
+    | '/sitemap'
     | '/sterndrive-inboard-engine-parts'
     | '/used-outboard-engines'
     | '/used-outboard-parts-request'
@@ -328,8 +352,10 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   NewOutboardPartsRoute: typeof NewOutboardPartsRoute
   NewOutboardsRoute: typeof NewOutboardsRoute
+  PoliciesRoute: typeof PoliciesRoute
   ProductRequestRoute: typeof ProductRequestRoute
   SearchRoute: typeof SearchRoute
+  SitemapRoute: typeof SitemapRoute
   SterndriveInboardEnginePartsRoute: typeof SterndriveInboardEnginePartsRoute
   UsedOutboardEnginesRoute: typeof UsedOutboardEnginesRoute
   UsedOutboardPartsRequestRoute: typeof UsedOutboardPartsRequestRoute
@@ -416,6 +442,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewOutboardsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/policies': {
+      id: '/policies'
+      path: '/policies'
+      fullPath: '/policies'
+      preLoaderRoute: typeof PoliciesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product-request': {
       id: '/product-request'
       path: '/product-request'
@@ -428,6 +461,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap': {
+      id: '/sitemap'
+      path: '/sitemap'
+      fullPath: '/sitemap'
+      preLoaderRoute: typeof SitemapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sterndrive-inboard-engine-parts': {
@@ -528,8 +568,10 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   NewOutboardPartsRoute: NewOutboardPartsRoute,
   NewOutboardsRoute: NewOutboardsRoute,
+  PoliciesRoute: PoliciesRoute,
   ProductRequestRoute: ProductRequestRoute,
   SearchRoute: SearchRoute,
+  SitemapRoute: SitemapRoute,
   SterndriveInboardEnginePartsRoute: SterndriveInboardEnginePartsRoute,
   UsedOutboardEnginesRoute: UsedOutboardEnginesRoute,
   UsedOutboardPartsRequestRoute: UsedOutboardPartsRequestRoute,

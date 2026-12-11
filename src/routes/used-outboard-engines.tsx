@@ -8,7 +8,7 @@ import { PageHero } from "@/components/store/PageParts";
 export const Route = createFileRoute("/used-outboard-engines")({
   head: () => ({
     meta: [
-      { title: "Used Outboard Motors & Engines for Sale — Outboard Motors & Boat Parts" },
+      { title: "Used Outboard Motors & Engines for Sale — Marine Parts Warehouse" },
       {
         name: "description",
         content:
