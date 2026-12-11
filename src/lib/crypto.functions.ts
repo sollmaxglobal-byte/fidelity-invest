@@ -20,11 +20,23 @@ export const createCryptoInvoice = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     const { createInvoice } = await import("@/lib/crypto.server");
-    return createInvoice({
-      orderId: data.orderId,
-      priceUsd: data.priceUsd,
-      currency: data.currency,
-    });
+    try {
+      return {
+        invoice: await createInvoice({
+          orderId: data.orderId,
+          priceUsd: data.priceUsd,
+          currency: data.currency,
+        }),
+        error: null,
+      };
+    } catch (error) {
+      // Return the reason as data: a thrown server-fn error can be sanitised in
+      // production, and the buyer must know the live invoice was not created.
+      return {
+        invoice: null,
+        error: (error as Error)?.message || "Could not create the crypto invoice",
+      };
+    }
   });
 
 /** Polls the current status of a crypto invoice. */

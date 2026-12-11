@@ -37,8 +37,7 @@ export const Route = createFileRoute("/new-outboards")({
   head: () => ({
     meta: [
       {
-        title:
-          "New Outboard Motors — Every Brand & Horsepower Class | Marine Parts Warehouse",
+        title: "New Outboard Motors — Every Brand & Horsepower Class | Marine Parts Warehouse",
       },
       {
         name: "description",
@@ -146,18 +145,8 @@ function NewOutboardsPage() {
           {newOutboardBrands.map((item) => {
             const models = newOutboardBrandCount(item.slug, category, sub);
             const active = item.slug === activeBrand?.slug;
-            return (
-              <Link
-                key={item.slug}
-                to="/new-outboards"
-                search={{ brand: item.slug, category, sub }}
-                aria-current={active ? "true" : undefined}
-                className={`group flex flex-col overflow-hidden border bg-white transition ${
-                  active
-                    ? "border-cyan ring-1 ring-cyan/30"
-                    : "border-slate-200 hover:border-cyan/40"
-                }`}
-              >
+            const body = (
+              <>
                 <div className="aspect-[4/3] overflow-hidden bg-white">
                   <img
                     src={item.image}
@@ -174,6 +163,35 @@ function NewOutboardsPage() {
                     {models} models
                   </span>
                 </div>
+              </>
+            );
+
+            if (models === 0) {
+              return (
+                <div
+                  key={item.slug}
+                  aria-disabled="true"
+                  title={`No ${item.name} models in this selection`}
+                  className="flex flex-col overflow-hidden border border-dashed border-slate-200 bg-white opacity-55"
+                >
+                  {body}
+                </div>
+              );
+            }
+
+            return (
+              <Link
+                key={item.slug}
+                to="/new-outboards"
+                search={{ brand: item.slug, category, sub }}
+                aria-current={active ? "true" : undefined}
+                className={`group flex flex-col overflow-hidden border bg-white transition ${
+                  active
+                    ? "border-cyan ring-1 ring-cyan/30"
+                    : "border-slate-200 hover:border-cyan/40"
+                }`}
+              >
+                {body}
               </Link>
             );
           })}

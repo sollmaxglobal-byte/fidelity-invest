@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Check, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Breadcrumbs } from "@/components/store/PageParts";
@@ -7,10 +7,29 @@ import { dbUntyped } from "@/integrations/supabase/untyped";
 import { warehouses, whatsappHref, type Warehouse } from "@/data/site";
 
 export const Route = createFileRoute("/product-request")({
-  validateSearch: (search: Record<string, unknown>): { type?: string; details?: string } => ({
-    type: typeof search.type === "string" ? search.type : undefined,
-    details: typeof search.details === "string" ? search.details : undefined,
-  }),
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): {
+    type?: string;
+    details?: string;
+    brand?: string;
+    model?: string;
+    hp?: string;
+    category?: string;
+    sub?: string;
+  } => {
+    const text = (value: unknown, max: number) =>
+      typeof value === "string" && value.trim() ? value.trim().slice(0, max) : undefined;
+    return {
+      type: text(search.type, 60),
+      details: text(search.details, 600),
+      brand: text(search.brand, 80),
+      model: text(search.model, 80),
+      hp: text(search.hp, 12),
+      category: text(search.category, 60),
+      sub: text(search.sub, 60),
+    };
+  },
   head: () => ({
     meta: [
       { title: "Request a Quote — Marine Parts Warehouse" },
@@ -73,19 +92,38 @@ function Field({
 }
 
 function ProductRequestPage() {
-  const { type: typeParam, details: detailsParam } = Route.useSearch();
+  const {
+    type: typeParam,
+    details: detailsParam,
+    brand: brandParam,
+    model: modelParam,
+    hp: hpParam,
+    category: categoryParam,
+    sub: subParam,
+  } = Route.useSearch();
+
+  /** "V6 · 225–250 HP band" — the product's horsepower family and band, when known. */
+  const classification = [categoryParam, subParam ? `${subParam} band` : ""]
+    .filter(Boolean)
+    .join(" · ");
+
+  const prefillDetails = useMemo(
+    () =>
+      [detailsParam, classification && `Category: ${classification}`].filter(Boolean).join("\n"),
+    [detailsParam, classification],
+  );
+  const prefillType = typeParam && productTypes.includes(typeParam) ? typeParam : "";
+
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [country, setCountry] = useState("");
 
-  const [productType, setProductType] = useState(
-    typeParam && productTypes.includes(typeParam) ? typeParam : "",
-  );
-  const [brand, setBrand] = useState("");
-  const [model, setModel] = useState("");
+  const [productType, setProductType] = useState(prefillType);
+  const [brand, setBrand] = useState(brandParam ?? "");
+  const [model, setModel] = useState(modelParam ?? "");
   const [modelYear, setModelYear] = useState("");
-  const [horsepower, setHorsepower] = useState("");
+  const [horsepower, setHorsepower] = useState(hpParam ? `${hpParam} HP` : "");
   const [engineType, setEngineType] = useState("");
   const [shaftType, setShaftType] = useState("");
   const [condition, setCondition] = useState("");
@@ -93,7 +131,17 @@ function ProductRequestPage() {
   const [partNumber, setPartNumber] = useState("");
   const [quantity, setQuantity] = useState("1");
   const [budget, setBudget] = useState("");
-  const [details, setDetails] = useState(detailsParam ?? "");
+  const [details, setDetails] = useState(prefillDetails);
+
+  // Opening the quote form for another motor (same route, new search params) must
+  // replace the product fields — otherwise the form keeps the previous motor.
+  useEffect(() => {
+    setProductType(prefillType);
+    setBrand(brandParam ?? "");
+    setModel(modelParam ?? "");
+    setHorsepower(hpParam ? `${hpParam} HP` : "");
+    setDetails(prefillDetails);
+  }, [prefillType, brandParam, modelParam, hpParam, prefillDetails]);
 
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState<SentRequest | null>(null);
@@ -197,6 +245,23 @@ function ProductRequestPage() {
           Australia and worldwide.
         </p>
       </div>
+
+      {!sent && (brandParam || modelParam) && (
+        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 border border-cyan/40 bg-cyan/5 px-4 py-3">
+          <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-cyan">
+            Quoting
+          </span>
+          <p className="text-[13px] font-semibold text-slate-900">
+            {[brandParam, modelParam].filter(Boolean).join(" ")}
+            {hpParam ? ` · ${hpParam} HP` : ""}
+          </p>
+          {classification && (
+            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-500">
+              {classification}
+            </span>
+          )}
+        </div>
+      )}
 
       {sent ? (
         <div className="mt-6 rounded-xl border border-slate-200 bg-white px-5 py-10 text-center sm:px-8">

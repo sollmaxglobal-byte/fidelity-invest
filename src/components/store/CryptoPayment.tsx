@@ -123,10 +123,14 @@ export function CryptoPayment({
   async function generateInvoice() {
     setCreating(true);
     try {
-      const created = await createCryptoInvoice({
+      const result = await createCryptoInvoice({
         data: { orderId: orderNumber, priceUsd: amountUsd, currency },
       });
-      setInvoice(created);
+      if (result.error || !result.invoice) {
+        toast.error(result.error || "Could not generate the invoice");
+        return;
+      }
+      setInvoice(result.invoice);
       setStep(2);
     } catch (err) {
       toast.error((err as Error)?.message || "Could not generate the invoice");
