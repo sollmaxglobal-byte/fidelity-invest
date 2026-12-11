@@ -15,7 +15,7 @@ export const Route = createFileRoute("/search")({
     brand: search.brand == null ? "" : String(search.brand),
   }),
   head: () => ({
-    meta: [{ title: "Search the catalog — Marine Parts Warehouse" }],
+    meta: [{ title: "Search the catalog — Outboard Motors & Boat Parts" }],
   }),
   component: SearchPage,
 });

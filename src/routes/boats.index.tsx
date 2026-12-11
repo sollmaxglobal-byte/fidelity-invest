@@ -17,7 +17,7 @@ export const Route = createFileRoute("/boats/")({
   }),
   head: () => ({
     meta: [
-      { title: "Boats for Sale — New & Used Complete Boats | Marine Parts Warehouse" },
+      { title: "Boats for Sale — New & Used Complete Boats | Outboard Motors & Boat Parts" },
       {
         name: "description",
         content:

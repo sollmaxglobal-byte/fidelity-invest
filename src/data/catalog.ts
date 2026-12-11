@@ -144,7 +144,7 @@ function normaliseBrand(part: Part): string {
   const fromRaw = BRAND_ALIASES.find((alias) => alias.test.test(part.brand));
   if (fromRaw) return fromRaw.name;
   const fromName = BRAND_ALIASES.find((alias) => alias.test.test(part.name));
-  return fromName?.name ?? "Marine Parts Warehouse";
+  return fromName?.name ?? "Outboard Motors & Boat Parts";
 }
 
 type Rule = { category: string; subcategory: string; test: RegExp };

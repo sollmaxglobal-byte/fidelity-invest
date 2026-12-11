@@ -6,7 +6,7 @@ import { PageHero, Prose } from "@/components/store/PageParts";
 export const Route = createFileRoute("/sterndrive-inboard-engine-parts")({
   head: () => ({
     meta: [
-      { title: "Sterndrive & Inboard Engine Parts — MerCruiser, OMC, Volvo Penta | Marine Parts Warehouse" },
+      { title: "Sterndrive & Inboard Engine Parts — MerCruiser, OMC, Volvo Penta | Outboard Motors & Boat Parts" },
       {
         name: "description",
         content:
@@ -153,7 +153,7 @@ function SterndrivePage() {
         <div className="mt-4">
           <Prose>
             <p>
-              Marine Parts Warehouse offers new OEM, aftermarket and remanufactured replacement
+              Outboard Motors & Boat Parts offers new OEM, aftermarket and remanufactured replacement
               parts for sterndrive and inboard marine engines. Browse MerCruiser Alpha and Bravo,
               OMC Cobra and Stringer, and Volvo Penta parts for maintenance, repair and rebuild
               projects.

@@ -77,14 +77,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Marine Parts Warehouse | Outboard Motors & Boat Parts Since 1970" },
+      { title: "Outboard Motors & Boat Parts | New, Used & Reconditioned Since 1970" },
       {
         name: "description",
         content:
           "New, used and remanufactured outboard motor parts, used outboard engines and new outboards from every major brand. Family owned in Scottsville, Kentucky since 1970.",
       },
       { name: "theme-color", content: "#1d3557" },
-      { property: "og:title", content: "Marine Parts Warehouse" },
+      { property: "og:title", content: "Outboard Motors & Boat Parts" },
       {
         property: "og:description",
         content:

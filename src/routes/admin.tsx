@@ -23,7 +23,7 @@ import { Gateways } from "@/components/admin/Gateways";
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Store admin — Marine Parts Warehouse" },
+      { title: "Store admin — Outboard Motors & Boat Parts" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -167,7 +167,7 @@ function AdminLogin() {
         </form>
 
         <p className="mt-6 text-center font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">
-          Restricted access · Marine Parts Warehouse
+          Restricted access · Outboard Motors & Boat Parts
         </p>
       </div>
     </div>

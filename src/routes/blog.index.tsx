@@ -6,11 +6,11 @@ import { PageHero } from "@/components/store/PageParts";
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
-      { title: "The Outboard Blog — Maintenance Guides & Marine Knowledge | Marine Parts Warehouse" },
+      { title: "The Outboard Blog — Maintenance Guides & Marine Knowledge | Outboard Motors & Boat Parts" },
       {
         name: "description",
         content:
-          "Outboard maintenance guides, winterization checklists, gearcase rebuild advice and marine parts knowledge from Marine Parts Warehouse.",
+          "Outboard maintenance guides, winterization checklists, gearcase rebuild advice and marine parts knowledge from Outboard Motors & Boat Parts.",
       },
     ],
   }),

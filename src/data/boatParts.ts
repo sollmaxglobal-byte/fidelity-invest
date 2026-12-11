@@ -87,7 +87,7 @@ export const boatPartCategories: BoatPartCategory[] = [
 export const boatPartCategoryBySlug = (slug: string) =>
   boatPartCategories.find((category) => category.slug === slug);
 
-const BRAND = "Marine Parts Warehouse";
+const BRAND = "Outboard Motors & Boat Parts";
 
 export const boatParts: BoatPart[] = [
   // Deck & hull hardware

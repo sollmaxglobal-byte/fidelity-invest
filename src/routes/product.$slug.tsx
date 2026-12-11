@@ -27,15 +27,15 @@ export const Route = createFileRoute("/product/$slug")({
     return {
       meta: [
         {
-          title: `${boatPart?.name ?? part?.name ?? engine?.title ?? "Product"} — Marine Parts Warehouse`,
+          title: `${boatPart?.name ?? part?.name ?? engine?.title ?? "Product"} — Outboard Motors & Boat Parts`,
         },
         {
           name: "description",
           content: boatPart
-            ? `${boatPart.name}. SKU ${boatPart.sku}, part number ${boatPart.partNumber}. Ships from Marine Parts Warehouse.`
+            ? `${boatPart.name}. SKU ${boatPart.sku}, part number ${boatPart.partNumber}. Ships from Outboard Motors & Boat Parts.`
             : part
-              ? `${part.name}. ${part.brand} replacement part, SKU ${part.sku}. Ships from Marine Parts Warehouse.`
-              : (engine?.title ?? "Used outboard motor at Marine Parts Warehouse."),
+              ? `${part.name}. ${part.brand} replacement part, SKU ${part.sku}. Ships from Outboard Motors & Boat Parts.`
+              : (engine?.title ?? "Used outboard motor at Outboard Motors & Boat Parts."),
         },
       ],
     };
@@ -426,7 +426,7 @@ function PartDetail({ part }: { part: CatalogPart }) {
                   <div className="space-y-3">
                     <p>
                       {part.name} is a {part.oem ? "genuine OEM" : "premium aftermarket"} component
-                      for {part.brand} marine engines, supplied by Marine Parts Warehouse. Every
+                      for {part.brand} marine engines, supplied by Outboard Motors & Boat Parts. Every
                       unit is checked against the manufacturer's part number before dispatch.
                     </p>
                     <p>
@@ -680,7 +680,7 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
                 content: (
                   <div className="space-y-3">
                     <p>
-                      Freight shipping is available from Marine Parts Warehouse in Scottsville,
+                      Freight shipping is available from Outboard Motors & Boat Parts in Scottsville,
                       Kentucky. Use the freight calculator for an estimate, or contact us for a firm
                       quote.
                     </p>
@@ -826,7 +826,7 @@ function BoatPartDetail({ part }: { part: BoatPart }) {
                 content: (
                   <div className="space-y-3">
                     <p>
-                      {part.name} is a new boat component supplied by Marine Parts Warehouse for{" "}
+                      {part.name} is a new boat component supplied by Outboard Motors & Boat Parts for{" "}
                       {category?.name.toLowerCase() ?? "boat"} applications.
                     </p>
                     <p>

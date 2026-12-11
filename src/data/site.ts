@@ -440,7 +440,7 @@ export const blogPosts: BlogPost[] = [
 
 export const faqs = [
   {
-    q: "How do I purchase a product from Marine Parts Warehouse?",
+    q: "How do I purchase a product from Outboard Motors & Boat Parts?",
     a: "You are always welcome to call and speak with us directly, but for the most efficient, fastest service please place the order online.",
   },
   {
@@ -504,7 +504,7 @@ export const saleBanner = {
 };
 
 export const whatsappMessage =
-  "Hello Marine Parts Warehouse, I'd like some help with a parts enquiry.";
+  "Hello Outboard Motors & Boat Parts, I'd like some help with a parts enquiry.";
 
 export const whatsappHref = (number: string, message: string = whatsappMessage) =>
   `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
@@ -539,8 +539,8 @@ export const warehouses: Warehouse[] = [
 ];
 
 export const storeInfo = {
-  name: "Marine Parts Warehouse",
-  site: "Marine Parts Warehouse",
+  name: "Outboard Motors & Boat Parts",
+  site: "Outboard Motors & Boat Parts",
   phone: "+1 539 666 1448",
   phoneHref: "tel:+15396661448",
   email: "customerservice@marinepartswarehouse.com",
