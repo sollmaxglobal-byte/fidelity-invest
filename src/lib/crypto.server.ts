@@ -175,9 +175,60 @@ export async function createInvoice(input: {
       expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
       sandbox: false,
     };
-  } catch {
-    // Fall back to a sandbox invoice so checkout still works without live keys.
+  } catch (error) {
+    // Fall back to a sandbox invoice so checkout still works without live keys,
+    // but never silently: the server log must show why the live call failed.
+    console.error("[nowpayments] live invoice failed, using a test invoice:", error);
     return sandboxInvoice(input, sandboxId(input.currency));
+  }
+}
+
+export type NowPaymentsKeyCheck = {
+  configured: boolean;
+  ok: boolean;
+  reason: string;
+};
+
+/**
+ * Asks NowPayments whether the API key this server holds is actually accepted.
+ * A missing or rejected key is why checkout keeps showing a test invoice.
+ */
+export async function checkNowPaymentsKey(): Promise<NowPaymentsKeyCheck> {
+  const apiKey = process.env.NOWPAYMENTS_API_KEY;
+  if (!apiKey) {
+    return {
+      configured: false,
+      ok: false,
+      reason: "NOWPAYMENTS_API_KEY is not set on this server",
+    };
+  }
+
+  try {
+    const response = await fetchWithTimeout(`${NOWPAYMENTS_BASE}/merchant/coins`, {
+      headers: { "x-api-key": apiKey },
+    });
+    if (response.ok) {
+      return { configured: true, ok: true, reason: "NowPayments accepted this API key" };
+    }
+
+    let detail = `HTTP ${response.status}`;
+    try {
+      const body = (await response.json()) as { message?: string };
+      if (body?.message) detail = `${body.message} (HTTP ${response.status})`;
+    } catch {
+      // keep the status code
+    }
+    return {
+      configured: true,
+      ok: false,
+      reason: `NowPayments rejected this API key: ${detail}. Check the key, and that this server's IP is allowed for it in NowPayments.`,
+    };
+  } catch {
+    return {
+      configured: true,
+      ok: false,
+      reason: "Could not reach NowPayments from this server",
+    };
   }
 }
 
