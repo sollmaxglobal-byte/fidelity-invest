@@ -8,6 +8,7 @@ import {
   MessageCircle,
   Phone,
   Search,
+  ShieldCheck,
   ShoppingCart,
   Truck,
   X,
@@ -446,6 +447,14 @@ function MobileMenu({
             </div>
           ))}
         </div>
+
+        <Link
+          to="/admin"
+          onClick={onClose}
+          className="mt-6 inline-flex items-center gap-2 border border-slate-200 px-3 py-2.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-slate-500"
+        >
+          <ShieldCheck className="h-3.5 w-3.5" /> Staff sign-in
+        </Link>
       </div>
     </div>
   );
