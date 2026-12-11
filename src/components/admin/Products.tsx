@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { Download, RotateCcw, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Download, RotateCcw, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { catalog, type CatalogPart } from "@/data/catalog";
 import { engines, type Engine } from "@/data/engines";
@@ -9,7 +9,7 @@ import {
   saveProductOverride,
   type ProductOverride,
 } from "@/lib/admin-store";
-import { csvFilename, downloadCsv, toCsv, type CsvColumn } from "@/lib/csv";
+import { csvFilename, downloadCsv, parseCsv, toCsv, type CsvColumn } from "@/lib/csv";
 import { TechLabel } from "@/components/store/Brand";
 
 const PAGE_SIZE = 50;
@@ -79,6 +79,14 @@ function buildEngineCsvColumns(overrides: Map<string, ProductOverride>): CsvColu
   ];
 }
 
+/** Reads a price/stock cell, tolerating currency symbols and thousands separators. */
+function parseNumber(value: string): number | null {
+  const cleaned = value.replace(/[^0-9.]/g, "");
+  if (cleaned === "") return null;
+  const parsed = Number(cleaned);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+}
+
 const smallActionClass =
   "inline-flex items-center gap-1.5 border px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] transition focus:outline-none";
 
@@ -98,6 +106,8 @@ export function Products() {
   const [stockDraft, setStockDraft] = useState("");
   const [savingId, setSavingId] = useState<string | null>(null);
   const [resettingId, setResettingId] = useState<string | null>(null);
+  const [importing, setImporting] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -223,6 +233,98 @@ export function Products() {
     toast.success(`Exported ${engines.length} engines`);
   }
 
+  /**
+   * Applies a CSV back onto the catalogue: rows are matched by `id` (or `sku`)
+   * and any `price` / `stock` cells become the product's live override.
+   */
+  async function importCsvFile(file: File) {
+    const rows = parseCsv(await file.text());
+    if (rows.length < 2) {
+      toast.error("That file has no product rows.");
+      return;
+    }
+    const header = rows[0].map((cell) => cell.trim().toLowerCase());
+    const idIndex = header.indexOf("id");
+    const skuIndex = header.indexOf("sku");
+    const priceIndex = header.indexOf("price");
+    const stockIndex = header.indexOf("stock");
+    if (idIndex === -1 && skuIndex === -1) {
+      toast.error("Add an id or sku column so rows can be matched to products.");
+      return;
+    }
+    if (priceIndex === -1 && stockIndex === -1) {
+      toast.error("Add a price or stock column to import.");
+      return;
+    }
+
+    const partsById = new Map(catalog.map((part) => [part.id, part]));
+    const partsBySku = new Map(catalog.map((part) => [part.sku, part]));
+    const enginesById = new Map(engines.map((engine) => [engine.id, engine]));
+    const next = new Map(overrides);
+    let updated = 0;
+    let unchanged = 0;
+    let skipped = 0;
+
+    setImporting(true);
+    for (const cells of rows.slice(1)) {
+      const id = idIndex >= 0 ? (cells[idIndex] ?? "").trim() : "";
+      const sku = skuIndex >= 0 ? (cells[skuIndex] ?? "").trim() : "";
+      const part = (id ? partsById.get(id) : undefined) ?? (sku ? partsBySku.get(sku) : undefined);
+      const engine = !part && id ? enginesById.get(id) : undefined;
+      if (!part && !engine) {
+        skipped += 1;
+        continue;
+      }
+      const productId = part ? part.id : engine!.id;
+      const existing = next.get(productId);
+      const price = priceIndex >= 0 ? parseNumber(cells[priceIndex] ?? "") : null;
+      const stock = stockIndex >= 0 ? parseNumber(cells[stockIndex] ?? "") : null;
+      const nextPrice = price ?? existing?.price ?? null;
+      const nextStock = stock === null ? (existing?.stock ?? null) : Math.trunc(stock);
+      const currentPrice = part ? effectivePrice(part, next) : (existing?.price ?? engine!.price);
+      const currentStock = part ? effectiveStock(part, next) : (existing?.stock ?? engine!.stock);
+      if (nextPrice === currentPrice && nextStock === currentStock) {
+        unchanged += 1;
+        continue;
+      }
+      const result = await saveProductOverride({
+        product_id: productId,
+        kind: part ? "part" : "engine",
+        price: nextPrice,
+        stock: nextStock,
+        hidden: existing?.hidden ?? false,
+      });
+      if (result.setupMissing) {
+        setImporting(false);
+        toast.error("Run the store admin SQL in Supabase to import changes.");
+        return;
+      }
+      if (result.error) {
+        skipped += 1;
+        continue;
+      }
+      next.set(productId, {
+        product_id: productId,
+        kind: part ? "part" : "engine",
+        price: nextPrice,
+        stock: nextStock,
+        hidden: existing?.hidden ?? false,
+        updated_at: new Date().toISOString(),
+      });
+      updated += 1;
+    }
+    setImporting(false);
+    setOverrides(next);
+    if (updated === 0) {
+      toast.info(`Nothing to import — ${unchanged} unchanged, ${skipped} unmatched.`);
+      return;
+    }
+    toast.success(
+      `Imported ${updated} product${updated === 1 ? "" : "s"}` +
+        (skipped ? ` · ${skipped} skipped` : ""),
+    );
+  }
+
   return (
     <div className="mt-6 border border-slate-200 bg-white p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -230,7 +332,8 @@ export function Products() {
           <TechLabel>Products</TechLabel>
           <p className="mt-2 text-sm text-slate-500">
             Every catalogue part with its live price and stock. Edits are saved as overrides on top
-            of the catalogue data.
+            of the catalogue data. Export the CSV, change prices or stock in a spreadsheet, then
+            import the file back.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -239,6 +342,27 @@ export function Products() {
               {overrides.size} edited
             </span>
           )}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".csv,text/csv"
+            className="sr-only"
+            aria-label="Choose a product CSV file to import"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              event.target.value = "";
+              if (file) void importCsvFile(file);
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={editLocked || importing}
+            className="btn-ghost inline-flex items-center gap-2 disabled:cursor-not-allowed disabled:opacity-50"
+            aria-label="Import prices and stock from a CSV file"
+          >
+            <Upload className="h-3.5 w-3.5" /> {importing ? "Importing…" : "Import CSV"}
+          </button>
           <button
             type="button"
             onClick={() => exportRows(filtered, "products")}

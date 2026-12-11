@@ -1,5 +1,5 @@
 import { MessageCircle, Phone } from "lucide-react";
-import { warehouses } from "@/data/site";
+import { useWarehouses } from "@/lib/site-content";
 
 export function PhoneChannels({
   className = "",
@@ -8,6 +8,7 @@ export function PhoneChannels({
   className?: string;
   textClassName?: string;
 }) {
+  const warehouses = useWarehouses();
   return (
     <div className={`space-y-1.5 ${className}`}>
       {warehouses.map((warehouse) => (

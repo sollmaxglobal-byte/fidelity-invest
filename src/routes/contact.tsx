@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Check, Clock, Mail, MessageCircle, Phone } from "lucide-react";
 import { toast } from "sonner";
-import { storeInfo, warehouses } from "@/data/site";
+import { storeInfo } from "@/data/site";
 import { submitContactMessage } from "@/lib/admin-data";
-import { useSiteSettings } from "@/lib/site-content";
+import { useSiteSettings, useWarehouses } from "@/lib/site-content";
 import { PageHero } from "@/components/store/PageParts";
 import { WarehouseCards } from "@/components/store/WarehouseCards";
 
@@ -24,6 +24,7 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   const settings = useSiteSettings();
+  const warehouses = useWarehouses();
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const email = settings.contact_email || storeInfo.email;

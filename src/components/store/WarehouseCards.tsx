@@ -1,5 +1,6 @@
 import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
-import { warehouses, type Warehouse } from "@/data/site";
+import type { Warehouse } from "@/data/site";
+import { useWarehouses } from "@/lib/site-content";
 import { TechLabel } from "@/components/store/Brand";
 
 export function WarehouseCard({ warehouse }: { warehouse: Warehouse }) {
@@ -60,6 +61,7 @@ export function WarehouseCard({ warehouse }: { warehouse: Warehouse }) {
 }
 
 export function WarehouseCards() {
+  const warehouses = useWarehouses();
   return (
     <div className="grid gap-3 md:grid-cols-2">
       {warehouses.map((warehouse) => (

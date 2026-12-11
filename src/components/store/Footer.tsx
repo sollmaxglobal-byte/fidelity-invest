@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Mail, MapPin, MessageCircle, ShieldCheck, Truck } from "lucide-react";
 import { useState } from "react";
-import { categories, outboardBrands, storeInfo, warehouses } from "@/data/site";
+import { categories, outboardBrands, storeInfo } from "@/data/site";
 import { PhoneChannels } from "@/components/store/PhoneChannels";
-import { useSiteSettings } from "@/lib/site-content";
+import { useSiteSettings, useWarehouses } from "@/lib/site-content";
 import { Logo, TechLabel } from "@/components/store/Brand";
 
 export function Newsletter() {
@@ -71,6 +71,7 @@ export function Newsletter() {
 
 export function SiteFooter() {
   const settings = useSiteSettings();
+  const warehouses = useWarehouses();
   const email = settings.contact_email || storeInfo.email;
   const hours = settings.hours || storeInfo.hours;
   const storeName = settings.store_name || storeInfo.name;

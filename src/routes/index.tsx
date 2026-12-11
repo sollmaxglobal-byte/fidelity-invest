@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import { parts } from "@/data/parts";
 import { engines } from "@/data/engines";
-import { promos, warehouses } from "@/data/site";
+import { promos } from "@/data/site";
+import { useWarehouses } from "@/lib/site-content";
 import { PartCard, EngineCard } from "@/components/store/ProductCard";
 import { CatalogSearchForm } from "@/components/store/SearchBar";
 import { SaleBanner } from "@/components/store/SaleBanner";
@@ -438,6 +439,7 @@ function UsedEngineStrip() {
 }
 
 function WarehouseSection() {
+  const warehouses = useWarehouses();
   return (
     <section className="border-t border-slate-200 bg-slate-50">
       <div className="mx-auto max-w-[1440px] px-4 py-14 lg:px-8 lg:py-20">

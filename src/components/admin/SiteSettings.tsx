@@ -1,8 +1,19 @@
 import { useEffect, useState, type ChangeEvent, type ComponentType, type ReactNode } from "react";
-import { Loader2, Mail, Megaphone, MessageCircle, RotateCcw, Save, Store } from "lucide-react";
+import {
+  Loader2,
+  Mail,
+  MapPin,
+  Megaphone,
+  MessageCircle,
+  Phone,
+  RotateCcw,
+  Save,
+  Store,
+} from "lucide-react";
 import { toast } from "sonner";
 import { TechLabel } from "@/components/store/Brand";
 import { defaultSettings, loadSettings, saveSettings, type StoreSettings } from "@/lib/admin-data";
+import { useSiteContent } from "@/lib/site-content";
 
 type TextKey = Exclude<keyof StoreSettings, "announcement_enabled" | "live_chat_enabled">;
 
@@ -17,14 +28,34 @@ type FieldSpec = {
 
 const identityFields: FieldSpec[] = [
   { key: "store_name", label: "Store name", placeholder: "Outboard Motors & Boat Parts" },
-  { key: "phone", label: "Phone", type: "tel", placeholder: "+1 555 0100" },
-  { key: "address", label: "Address", placeholder: "Street, city, region, postcode", full: true },
-  { key: "hours", label: "Hours", placeholder: "Mon–Fri 9:00–17:00", full: true },
+  { key: "hours", label: "Opening hours", placeholder: "Mon–Fri · 9:00–4:00 CT" },
 ];
 
 const emailFields: FieldSpec[] = [
   { key: "contact_email", label: "Contact email", type: "email", placeholder: "support@…" },
   { key: "sales_email", label: "Sales email", type: "email", placeholder: "sales@…" },
+];
+
+const auFields: FieldSpec[] = [
+  {
+    key: "address_au",
+    label: "Warehouse address",
+    placeholder: "1 Barcoo Rd, West Beach SA 5024, Australia",
+    full: true,
+  },
+  { key: "phone_au", label: "Call number", type: "tel", placeholder: "+61 480 806 696" },
+  { key: "whatsapp_au", label: "WhatsApp number", type: "tel", placeholder: "+61 480 806 696" },
+];
+
+const usFields: FieldSpec[] = [
+  {
+    key: "address_us",
+    label: "Warehouse address",
+    placeholder: "33494 OK-51, Wagoner, OK 74467, United States",
+    full: true,
+  },
+  { key: "phone_us", label: "Call number", type: "tel", placeholder: "+1 539 666 1448" },
+  { key: "whatsapp_us", label: "WhatsApp number", type: "tel", placeholder: "+1 918 442 1870" },
 ];
 
 const announcementFields: FieldSpec[] = [
@@ -140,6 +171,7 @@ function Toggle({
 }
 
 export function SiteSettings() {
+  const { refresh } = useSiteContent();
   const [settings, setSettings] = useState<StoreSettings | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -184,6 +216,12 @@ export function SiteSettings() {
       phone: trimOrNull(settings.phone),
       address: trimOrNull(settings.address),
       hours: trimOrNull(settings.hours),
+      address_au: trimOrNull(settings.address_au),
+      phone_au: trimOrNull(settings.phone_au),
+      whatsapp_au: trimOrNull(settings.whatsapp_au),
+      address_us: trimOrNull(settings.address_us),
+      phone_us: trimOrNull(settings.phone_us),
+      whatsapp_us: trimOrNull(settings.whatsapp_us),
       announcement: trimOrNull(settings.announcement),
       announcement_enabled: settings.announcement_enabled,
       tawk_property_id: trimOrNull(settings.tawk_property_id),
@@ -195,6 +233,7 @@ export function SiteSettings() {
       await saveSettings(payload);
       setSettings(payload);
       setError(null);
+      refresh();
       toast.success("Settings saved");
     } catch (saveError) {
       toast.error(saveError instanceof Error ? saveError.message : "Could not save settings.");
@@ -233,7 +272,7 @@ export function SiteSettings() {
       <div>
         <TechLabel>Site settings</TechLabel>
         <h2 className="mt-2 font-display text-[clamp(1.35rem,2.4vw,1.8rem)] leading-tight">
-          Store identity &amp; contact
+          Store identity, contact &amp; warehouses
         </h2>
         <p className="mt-2 max-w-xl text-sm text-slate-500">
           What customers see across the storefront, in emails and in the footer. Changes apply the
@@ -247,17 +286,37 @@ export function SiteSettings() {
         </p>
       )}
 
-      <Card
-        icon={Store}
-        title="Store identity"
-        hint="Shown in the header, footer and contact pages."
-      >
-        {renderFields(identityFields)}
-      </Card>
+      <div className="grid gap-4 xl:grid-cols-2">
+        <Card
+          icon={Store}
+          title="Store identity"
+          hint="Shown in the header, footer and contact pages."
+        >
+          {renderFields(identityFields)}
+        </Card>
 
-      <Card icon={Mail} title="Emails" hint="Where order and enquiry notifications are sent.">
-        {renderFields(emailFields)}
-      </Card>
+        <Card icon={Mail} title="Emails" hint="Where order and enquiry notifications are sent.">
+          {renderFields(emailFields)}
+        </Card>
+      </div>
+
+      <div className="grid gap-4 xl:grid-cols-2">
+        <Card
+          icon={MapPin}
+          title="Australia warehouse"
+          hint="Address, call and WhatsApp numbers used in the header, footer, contact and about pages. Links are built from the numbers you enter."
+        >
+          {renderFields(auFields)}
+        </Card>
+
+        <Card
+          icon={MapPin}
+          title="United States warehouse"
+          hint="Address, call and WhatsApp numbers used in the header, footer, contact and about pages. Links are built from the numbers you enter."
+        >
+          {renderFields(usFields)}
+        </Card>
+      </div>
 
       <Card
         icon={Megaphone}
@@ -292,8 +351,8 @@ export function SiteSettings() {
       <div className="flex flex-wrap items-center justify-between gap-3 border border-slate-200 bg-white p-4 sm:p-6">
         <div>
           <TechLabel>Save changes</TechLabel>
-          <p className="mt-1.5 text-[12px] text-slate-500">
-            Saved settings go live on the storefront immediately.
+          <p className="mt-1.5 flex items-center gap-1.5 text-[12px] text-slate-500">
+            <Phone className="h-3 w-3" /> Phone and WhatsApp links update with the numbers.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

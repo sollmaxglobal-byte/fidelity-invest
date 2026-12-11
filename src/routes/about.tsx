@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { storeInfo, warehouses } from "@/data/site";
+import { storeInfo } from "@/data/site";
+import { useWarehouses } from "@/lib/site-content";
 import { PageHero } from "@/components/store/PageParts";
 
 export const Route = createFileRoute("/about")({
@@ -41,6 +42,7 @@ const timeline = [
 ];
 
 function AboutPage() {
+  const warehouses = useWarehouses();
   return (
     <div>
       <PageHero

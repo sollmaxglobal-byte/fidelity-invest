@@ -1,5 +1,5 @@
 import { dbUntyped } from "@/integrations/supabase/untyped";
-import { storeInfo } from "@/data/site";
+import { storeInfo, warehouses } from "@/data/site";
 
 /* ------------------------------------------------------------------ */
 /* Site settings                                                       */
@@ -12,12 +12,21 @@ export type StoreSettings = {
   phone: string | null;
   address: string | null;
   hours: string | null;
+  address_au: string | null;
+  phone_au: string | null;
+  whatsapp_au: string | null;
+  address_us: string | null;
+  phone_us: string | null;
+  whatsapp_us: string | null;
   announcement: string | null;
   announcement_enabled: boolean;
   tawk_property_id: string | null;
   tawk_widget_id: string | null;
   live_chat_enabled: boolean;
 };
+
+const auWarehouse = warehouses.find((warehouse) => warehouse.id === "au");
+const usWarehouse = warehouses.find((warehouse) => warehouse.id === "us");
 
 export const defaultSettings: StoreSettings = {
   store_name: storeInfo.name,
@@ -26,6 +35,12 @@ export const defaultSettings: StoreSettings = {
   phone: storeInfo.phone,
   address: storeInfo.address,
   hours: storeInfo.hours,
+  address_au: auWarehouse?.address ?? null,
+  phone_au: auWarehouse?.phone ?? null,
+  whatsapp_au: auWarehouse?.whatsapp ?? null,
+  address_us: usWarehouse?.address ?? null,
+  phone_us: usWarehouse?.phone ?? null,
+  whatsapp_us: usWarehouse?.whatsapp ?? null,
   announcement: "",
   announcement_enabled: false,
   tawk_property_id: "6b15b793809e483cac5b2b1e",

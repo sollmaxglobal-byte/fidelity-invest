@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { warehouses, whatsappHref, type Warehouse } from "@/data/site";
 import {
   defaultSettings,
   discountIsLive,
@@ -81,4 +82,47 @@ export function useHomeDiscount(): Discount | null {
 export function useCustomProducts(): CustomProduct[] {
   const { products } = useContext(SiteContentContext);
   return useMemo(() => products.filter((product) => product.visible), [products]);
+}
+
+function onlyDigits(value: string): string {
+  return value.replace(/[^\d]/g, "");
+}
+
+/**
+ * Warehouse details with the admin panel's Australia / United States edits
+ * applied. Phone, WhatsApp and map links are rebuilt from the edited values.
+ */
+export function useWarehouses(): Warehouse[] {
+  const settings = useSiteSettings();
+  const { address_au, phone_au, whatsapp_au, address_us, phone_us, whatsapp_us } = settings;
+  return useMemo(() => {
+    const overrides: Record<
+      string,
+      { address: string | null; phone: string | null; whatsapp: string | null }
+    > = {
+      au: { address: address_au, phone: phone_au, whatsapp: whatsapp_au },
+      us: { address: address_us, phone: phone_us, whatsapp: whatsapp_us },
+    };
+    return warehouses.map((warehouse) => {
+      const override = overrides[warehouse.id];
+      if (!override) return warehouse;
+      const address = override.address?.trim() || warehouse.address;
+      const phone = override.phone?.trim() || warehouse.phone;
+      const whatsapp = override.whatsapp?.trim() || warehouse.whatsapp;
+      const phoneDigits = onlyDigits(phone);
+      const whatsappDigits = onlyDigits(whatsapp);
+      return {
+        ...warehouse,
+        address,
+        phone,
+        phoneHref: phoneDigits ? `tel:+${phoneDigits}` : warehouse.phoneHref,
+        whatsapp,
+        whatsappHref: whatsappDigits ? whatsappHref(whatsappDigits) : warehouse.whatsappHref,
+        mapUrl:
+          address !== warehouse.address
+            ? `https://maps.google.com/?q=${encodeURIComponent(address)}`
+            : warehouse.mapUrl,
+      };
+    });
+  }, [address_au, phone_au, whatsapp_au, address_us, phone_us, whatsapp_us]);
 }
