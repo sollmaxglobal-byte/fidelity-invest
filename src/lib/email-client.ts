@@ -10,19 +10,29 @@ function currentLang(): "en" | "fr" {
   }
 }
 
-/** Fire-and-forget email send. Logs failures silently to console. */
+/**
+ * Sends an email through the `send-email` edge function. Either name a stored
+ * template (`template_key` + `variables`) or pass rendered `subject` + `html`.
+ * Failures are returned so the caller can show them.
+ */
 export async function sendEmail(opts: {
   to: string;
-  template_key: string;
+  template_key?: string;
   variables?: Vars;
   lang?: "en" | "fr";
-}) {
+  subject?: string;
+  html?: string;
+}): Promise<{ ok: boolean; error?: string }> {
   try {
-    const { error } = await supabase.functions.invoke("send-email", {
+    const { data, error } = await supabase.functions.invoke("send-email", {
       body: { ...opts, lang: opts.lang ?? currentLang() },
     });
-    if (error) console.warn("[email] send failed:", error.message);
+    if (error) return { ok: false, error: error.message || "Could not send the email." };
+    if (data && typeof data === "object" && "error" in data) {
+      return { ok: false, error: String((data as { error: unknown }).error) };
+    }
+    return { ok: true };
   } catch (e) {
-    console.warn("[email] send threw:", e);
+    return { ok: false, error: e instanceof Error ? e.message : "Could not send the email." };
   }
 }
