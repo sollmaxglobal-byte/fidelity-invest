@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Check, Clock, Mail, MessageCircle, Phone } from "lucide-react";
+import { toast } from "sonner";
 import { storeInfo, warehouses } from "@/data/site";
+import { submitContactMessage } from "@/lib/admin-data";
+import { useSiteSettings } from "@/lib/site-content";
 import { PageHero } from "@/components/store/PageParts";
 import { WarehouseCards } from "@/components/store/WarehouseCards";
 
@@ -20,7 +23,33 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
+  const settings = useSiteSettings();
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const email = settings.contact_email || storeInfo.email;
+  const phone = settings.phone || storeInfo.phone;
+
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setBusy(true);
+    try {
+      await submitContactMessage({
+        name: String(data.get("name") ?? "").trim(),
+        email: String(data.get("email") ?? "").trim(),
+        phone: String(data.get("phone") ?? "").trim(),
+        subject: String(data.get("subject") ?? "").trim(),
+        message: String(data.get("message") ?? "").trim(),
+      });
+      form.reset();
+      setSent(true);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not send your message.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
     <div>
@@ -74,15 +103,13 @@ function ContactPage() {
               </div>
             </div>
             <a
-              href={`mailto:${storeInfo.email}`}
+              href={`mailto:${email}`}
               className="flex items-start gap-4 border border-slate-200 bg-white p-5 transition hover:border-cyan/40"
             >
               <Mail className="mt-0.5 h-5 w-5 text-cyan" />
               <span className="min-w-0">
                 <span className="tech-label block">Email</span>
-                <span className="mt-1 block break-all text-[13px] text-slate-800">
-                  {storeInfo.email}
-                </span>
+                <span className="mt-1 block break-all text-[13px] text-slate-800">{email}</span>
               </span>
             </a>
             <div className="flex items-start gap-4 border border-slate-200 bg-white p-5">
@@ -90,7 +117,7 @@ function ContactPage() {
               <span>
                 <span className="tech-label block">Hours</span>
                 <span className="mt-1 block font-mono text-[12px] uppercase tracking-[0.1em] text-slate-800">
-                  {storeInfo.hours}
+                  {settings.hours || storeInfo.hours}
                 </span>
                 <span className="mt-1 block text-[12px] text-slate-500">
                   Central Time · closed weekends
@@ -108,19 +135,14 @@ function ContactPage() {
                 <h2 className="mt-5 font-display text-3xl">Message received</h2>
                 <p className="mx-auto mt-3 max-w-sm text-sm text-slate-600">
                   Our team will reply within one business day. For urgent parts questions, call{" "}
-                  {storeInfo.phone}.
+                  {phone}.
                 </p>
                 <button type="button" onClick={() => setSent(false)} className="btn-ghost mt-6">
                   Send another message
                 </button>
               </div>
             ) : (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSent(true);
-                }}
-              >
+              <form onSubmit={onSubmit}>
                 <span className="tech-label">Send a message</span>
                 <h2 className="mt-2 font-display text-2xl">How can we help?</h2>
 
@@ -129,25 +151,31 @@ function ContactPage() {
                     <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Name *
                     </span>
-                    <input required className="field" placeholder="Your name" />
+                    <input required name="name" className="field" placeholder="Your name" />
                   </label>
                   <label className="block">
                     <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Phone
                     </span>
-                    <input type="tel" className="field" placeholder="(000) 000-0000" />
+                    <input type="tel" name="phone" className="field" placeholder="(000) 000-0000" />
                   </label>
                   <label className="block sm:col-span-2">
                     <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Email *
                     </span>
-                    <input required type="email" className="field" placeholder="you@example.com" />
+                    <input
+                      required
+                      name="email"
+                      type="email"
+                      className="field"
+                      placeholder="you@example.com"
+                    />
                   </label>
                   <label className="block sm:col-span-2">
                     <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Subject *
                     </span>
-                    <select required className="field" defaultValue="">
+                    <select required name="subject" className="field" defaultValue="">
                       <option value="" disabled>
                         Select a topic
                       </option>
@@ -166,6 +194,7 @@ function ContactPage() {
                     </span>
                     <textarea
                       required
+                      name="message"
                       rows={6}
                       className="field resize-y"
                       placeholder="Include your engine model, serial number and part numbers if you have them."
@@ -173,8 +202,8 @@ function ContactPage() {
                   </label>
                 </div>
 
-                <button type="submit" className="btn-signal mt-5 w-full">
-                  Send message
+                <button type="submit" disabled={busy} className="btn-signal mt-5 w-full">
+                  {busy ? "Sending…" : "Send message"}
                 </button>
                 <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
                   We never sell your personal information.

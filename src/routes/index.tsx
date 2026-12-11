@@ -7,6 +7,7 @@ import { PartCard, EngineCard } from "@/components/store/ProductCard";
 import { CatalogSearchForm } from "@/components/store/SearchBar";
 import { SaleBanner } from "@/components/store/SaleBanner";
 import { BoatCategoryTileSlider } from "@/components/store/BoatCategoryTileSlider";
+import { CustomProductsStrip } from "@/components/store/CustomProductsStrip";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,6 +34,7 @@ function HomePage() {
       <CategoryGrid />
       <StorySection />
       <TopSellers />
+      <CustomProductsStrip />
       <PromoGrid />
       <UsedEngineStrip />
       <WarehouseSection />
@@ -294,8 +296,8 @@ function StorySection() {
             Outboard motor parts &amp; marine engines
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-slate-600">
-            Outboard Motors & Boat Parts has served boat owners and marine repair shops since 1970. Our
-            family-operated business offers new, used and remanufactured outboard motor parts —
+            Outboard Motors & Boat Parts has served boat owners and marine repair shops since 1970.
+            Our family-operated business offers new, used and remanufactured outboard motor parts —
             including powerheads, lower units and engine repair components.
           </p>
           <p className="mt-4 text-[15px] leading-relaxed text-slate-600">

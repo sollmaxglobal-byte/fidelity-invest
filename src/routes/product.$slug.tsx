@@ -13,6 +13,8 @@ import { categoryBySlug, storeInfo } from "@/data/site";
 import { useCart, useFitment } from "@/lib/store";
 import { useCurrency } from "@/lib/currency";
 import { useProductOverride } from "@/lib/product-overrides";
+import { useCustomProducts } from "@/lib/site-content";
+import { CustomProductView } from "@/components/store/CustomProductView";
 import { Breadcrumbs } from "@/components/store/PageParts";
 import { PartCard, EngineCard, PartRow } from "@/components/store/ProductCard";
 
@@ -50,8 +52,10 @@ function ProductPage() {
     : undefined;
   const part = !engine ? catalogById.get(slug) : undefined;
   const boatPart = !engine && !part ? boatPartById.get(slug) : undefined;
+  const custom = useCustomProducts().find((entry) => entry.slug === slug);
 
-  if (!part && !engine && !boatPart) throw notFound();
+  if (!part && !engine && !boatPart && !custom) throw notFound();
+  if (!part && !engine && !boatPart && custom) return <CustomProductView product={custom} />;
   if (engine) return <EngineDetail engine={engine} />;
   if (boatPart) return <BoatPartDetail part={boatPart} />;
   return <PartDetail part={part!} />;
@@ -426,8 +430,8 @@ function PartDetail({ part }: { part: CatalogPart }) {
                   <div className="space-y-3">
                     <p>
                       {part.name} is a {part.oem ? "genuine OEM" : "premium aftermarket"} component
-                      for {part.brand} marine engines, supplied by Outboard Motors & Boat Parts. Every
-                      unit is checked against the manufacturer's part number before dispatch.
+                      for {part.brand} marine engines, supplied by Outboard Motors & Boat Parts.
+                      Every unit is checked against the manufacturer's part number before dispatch.
                     </p>
                     <p>
                       Confirm your engine's model and serial number before ordering. Our team can
@@ -680,9 +684,9 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
                 content: (
                   <div className="space-y-3">
                     <p>
-                      Freight shipping is available from Outboard Motors & Boat Parts in Scottsville,
-                      Kentucky. Use the freight calculator for an estimate, or contact us for a firm
-                      quote.
+                      Freight shipping is available from Outboard Motors & Boat Parts in
+                      Scottsville, Kentucky. Use the freight calculator for an estimate, or contact
+                      us for a firm quote.
                     </p>
                   </div>
                 ),
@@ -826,8 +830,8 @@ function BoatPartDetail({ part }: { part: BoatPart }) {
                 content: (
                   <div className="space-y-3">
                     <p>
-                      {part.name} is a new boat component supplied by Outboard Motors & Boat Parts for{" "}
-                      {category?.name.toLowerCase() ?? "boat"} applications.
+                      {part.name} is a new boat component supplied by Outboard Motors & Boat Parts
+                      for {category?.name.toLowerCase() ?? "boat"} applications.
                     </p>
                     <p>
                       Check the measurements and mounting pattern above against your boat before

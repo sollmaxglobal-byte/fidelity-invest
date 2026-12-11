@@ -3,6 +3,7 @@ import { ArrowRight, Check, Mail, MapPin, MessageCircle, ShieldCheck, Truck } fr
 import { useState } from "react";
 import { categories, outboardBrands, storeInfo, warehouses } from "@/data/site";
 import { PhoneChannels } from "@/components/store/PhoneChannels";
+import { useSiteSettings } from "@/lib/site-content";
 import { Logo, TechLabel } from "@/components/store/Brand";
 
 export function Newsletter() {
@@ -69,6 +70,11 @@ export function Newsletter() {
 }
 
 export function SiteFooter() {
+  const settings = useSiteSettings();
+  const email = settings.contact_email || storeInfo.email;
+  const hours = settings.hours || storeInfo.hours;
+  const storeName = settings.store_name || storeInfo.name;
+
   return (
     <footer className="relative bg-[#1d3557] text-white/70">
       <div className="mx-auto max-w-[1440px] px-4 py-14 lg:px-8">
@@ -85,10 +91,10 @@ export function SiteFooter() {
             <div className="mt-5 space-y-2 text-[12.5px] text-white/65">
               <PhoneChannels textClassName="text-white/70" />
               <a
-                href={`mailto:${storeInfo.email}`}
+                href={`mailto:${email}`}
                 className="flex items-center gap-2 break-all hover:text-white"
               >
-                <Mail className="h-3.5 w-3.5 shrink-0 text-white/50" /> {storeInfo.email}
+                <Mail className="h-3.5 w-3.5 shrink-0 text-white/50" /> {email}
               </a>
               {warehouses.map((warehouse) => (
                 <div key={warehouse.id} className="flex items-start gap-2">
@@ -109,9 +115,7 @@ export function SiteFooter() {
                   </span>
                 </div>
               ))}
-              <p className="text-[11px] uppercase tracking-[0.06em] text-white/45">
-                {storeInfo.hours}
-              </p>
+              <p className="text-[11px] uppercase tracking-[0.06em] text-white/45">{hours}</p>
             </div>
           </div>
 
@@ -226,7 +230,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-8 flex flex-col gap-4 border-t border-white/15 pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="text-[11px] text-white/50">© 2026 {storeInfo.name} · All rights reserved</p>
+          <p className="text-[11px] text-white/50">© 2026 {storeName} · All rights reserved</p>
           <div className="flex flex-wrap items-center gap-4 text-[10px] uppercase tracking-[0.06em] text-white/50">
             <span className="flex items-center gap-1.5">
               <Truck className="h-3.5 w-3.5" /> UPS · FedEx · USPS
