@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Tag } from "lucide-react";
-import { saleBanner } from "@/data/site";
+import { useHomeDiscount } from "@/lib/site-content";
 
 function formatRemaining(ms: number) {
   const total = Math.max(0, Math.floor(ms / 1000));
@@ -12,8 +12,12 @@ function formatRemaining(ms: number) {
   return `${days}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
 }
 
-/** Time-based promotion card, styled after the reference store's scheduled sale. */
+/**
+ * Promotion card for the discount the administrator flagged to show on the
+ * homepage. Renders nothing when no promotion is running.
+ */
 export function SaleBanner({ className = "" }: { className?: string }) {
+  const discount = useHomeDiscount();
   // Starts empty so the server and client markup match, then ticks every second.
   const [now, setNow] = useState<number | null>(null);
 
@@ -23,8 +27,16 @@ export function SaleBanner({ className = "" }: { className?: string }) {
     return () => clearInterval(id);
   }, []);
 
-  const remaining = now === null ? null : saleBanner.endsAt - now;
-  if (remaining !== null && remaining <= 0) return null;
+  if (!discount) return null;
+
+  const endsAt = discount.ends_at ? new Date(discount.ends_at).getTime() : null;
+  const remaining = endsAt === null ? null : endsAt - (now ?? endsAt);
+  if (endsAt !== null && remaining !== null && remaining <= 0) return null;
+
+  const value =
+    discount.kind === "percent"
+      ? `${Number(discount.value)}% off`
+      : `$${Number(discount.value).toFixed(2)} off`;
 
   return (
     <div
@@ -37,17 +49,22 @@ export function SaleBanner({ className = "" }: { className?: string }) {
           </span>
           <div>
             <h3 className="text-[17px] font-bold leading-snug text-white sm:text-[20px]">
-              {saleBanner.title}
+              {discount.label}
             </h3>
-            <p className="mt-0.5 text-[12px] leading-snug text-white/90">{saleBanner.copy}</p>
+            <p className="mt-0.5 text-[12px] leading-snug text-white/90">
+              {value} — use code <span className="font-mono font-bold">{discount.code}</span> at
+              checkout.
+            </p>
           </div>
         </div>
-        <div className="shrink-0 sm:text-right">
-          <p className="text-[10px] uppercase tracking-[0.14em] text-white/85">Ends in</p>
-          <p className="text-[22px] font-extrabold tabular-nums tracking-[0.04em] sm:text-[24px]">
-            {remaining === null ? "—" : formatRemaining(remaining)}
-          </p>
-        </div>
+        {endsAt !== null && (
+          <div className="shrink-0 sm:text-right">
+            <p className="text-[10px] uppercase tracking-[0.14em] text-white/85">Ends in</p>
+            <p className="text-[22px] font-extrabold tabular-nums tracking-[0.04em] sm:text-[24px]">
+              {remaining === null ? "—" : formatRemaining(remaining)}
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

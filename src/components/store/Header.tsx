@@ -12,7 +12,8 @@ import {
   Truck,
   X,
 } from "lucide-react";
-import { brands, categories, storeInfo, warehouses } from "@/data/site";
+import { brands, categories, storeInfo } from "@/data/site";
+import { useWarehouses } from "@/lib/site-content";
 import { catalog, categoryCount, subcategoriesFor } from "@/data/catalog";
 import { useCart } from "@/lib/store";
 import { useCurrency, type Currency } from "@/lib/currency";
@@ -36,6 +37,7 @@ const brandCount = (names: string[]) =>
   catalog.reduce((total, part) => total + (names.includes(part.brand) ? 1 : 0), 0);
 
 export function SiteHeader() {
+  const warehouses = useWarehouses();
   const [mega, setMega] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [search, setSearch] = useState(false);
@@ -330,6 +332,7 @@ function MobileMenu({
   onClose: () => void;
   onSearch: () => void;
 }) {
+  const warehouses = useWarehouses();
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[70] lg:hidden">

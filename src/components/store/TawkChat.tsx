@@ -1,15 +1,15 @@
 import { useEffect } from "react";
+import { useSiteSettings } from "@/lib/site-content";
 
 /**
- * tawk.to live chat widget.
- * Direct link: https://embed.tawk.to/6b15b793809e483cac5b2b1e/1k96da6an
+ * tawk.to live chat widget, configured from /admin → Site settings.
+ * Transcripts and agent seats stay in the tawk.to dashboard.
  */
-const TAWK_PROPERTY_ID = "6b15b793809e483cac5b2b1e";
-const TAWK_WIDGET_ID = "1k96da6an";
-
-/** Loads the tawk.to live chat widget site-wide. */
 export function TawkChat() {
+  const { live_chat_enabled, tawk_property_id, tawk_widget_id } = useSiteSettings();
+
   useEffect(() => {
+    if (!live_chat_enabled || !tawk_property_id || !tawk_widget_id) return;
     if (document.getElementById("tawk-livechat-script")) return;
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -20,14 +20,14 @@ export function TawkChat() {
     const script = document.createElement("script");
     script.id = "tawk-livechat-script";
     script.async = true;
-    script.src = `https://embed.tawk.to/${TAWK_PROPERTY_ID}/${TAWK_WIDGET_ID}`;
+    script.src = `https://embed.tawk.to/${tawk_property_id}/${tawk_widget_id}`;
     script.charset = "UTF-8";
     script.setAttribute("crossorigin", "*");
     script.onerror = () => {
       /* chat widget unavailable — fail silently */
     };
     document.body.appendChild(script);
-  }, []);
+  }, [live_chat_enabled, tawk_property_id, tawk_widget_id]);
 
   return null;
 }

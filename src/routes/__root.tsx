@@ -11,6 +11,8 @@ import {
 import { CartProvider, FitmentProvider } from "@/lib/store";
 import { CurrencyProvider } from "@/lib/currency";
 import { ProductOverridesProvider } from "@/lib/product-overrides";
+import { SiteContentProvider } from "@/lib/site-content";
+import { AnnouncementBar } from "@/components/store/AnnouncementBar";
 import { SiteHeader } from "@/components/store/Header";
 import { SiteFooter, Newsletter } from "@/components/store/Footer";
 import { CartDrawer } from "@/components/store/CartDrawer";
@@ -133,35 +135,38 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <CurrencyProvider>
-        <ProductOverridesProvider>
-          <CartProvider>
-            <FitmentProvider>
-              {standalone ? (
-                <div className="flex min-h-dvh flex-col bg-background">
-                  <main className="flex-1">
-                    <Outlet />
-                  </main>
-                </div>
-              ) : (
-                <>
+      <SiteContentProvider>
+        <CurrencyProvider>
+          <ProductOverridesProvider>
+            <CartProvider>
+              <FitmentProvider>
+                {standalone ? (
                   <div className="flex min-h-dvh flex-col bg-background">
-                    <SiteHeader />
                     <main className="flex-1">
                       <Outlet />
                     </main>
-                    <Newsletter />
-                    <SiteFooter />
                   </div>
-                  <CartDrawer />
-                  <TawkChat />
-                </>
-              )}
-              <Toaster richColors position="top-right" />
-            </FitmentProvider>
-          </CartProvider>
-        </ProductOverridesProvider>
-      </CurrencyProvider>
+                ) : (
+                  <>
+                    <div className="flex min-h-dvh flex-col bg-background">
+                      <AnnouncementBar />
+                      <SiteHeader />
+                      <main className="flex-1">
+                        <Outlet />
+                      </main>
+                      <Newsletter />
+                      <SiteFooter />
+                    </div>
+                    <CartDrawer />
+                    <TawkChat />
+                  </>
+                )}
+                <Toaster richColors position="top-right" />
+              </FitmentProvider>
+            </CartProvider>
+          </ProductOverridesProvider>
+        </CurrencyProvider>
+      </SiteContentProvider>
     </QueryClientProvider>
   );
 }

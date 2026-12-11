@@ -7,7 +7,11 @@ import {
   Inbox,
   LayoutDashboard,
   LogOut,
+  MessageSquare,
   Package,
+  PackagePlus,
+  Percent,
+  Settings2,
   ShieldCheck,
   ShoppingCart,
 } from "lucide-react";
@@ -19,6 +23,10 @@ import { Orders } from "@/components/admin/Orders";
 import { Overview } from "@/components/admin/Overview";
 import { Products } from "@/components/admin/Products";
 import { Gateways } from "@/components/admin/Gateways";
+import { SiteSettings } from "@/components/admin/SiteSettings";
+import { Messages } from "@/components/admin/Messages";
+import { Discounts } from "@/components/admin/Discounts";
+import { CustomProducts } from "@/components/admin/CustomProducts";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -176,8 +184,12 @@ function AdminLogin() {
 
 const TABS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
-  { id: "products", label: "Products", icon: Package },
   { id: "orders", label: "Orders", icon: ShoppingCart },
+  { id: "products", label: "Catalogue", icon: Package },
+  { id: "custom", label: "New products", icon: PackagePlus },
+  { id: "discounts", label: "Discounts", icon: Percent },
+  { id: "messages", label: "Messages", icon: MessageSquare },
+  { id: "settings", label: "Site settings", icon: Settings2 },
   { id: "gateways", label: "Payment gateways", icon: CreditCard },
   { id: "requests", label: "Requests", icon: Inbox },
 ] as const;
@@ -233,8 +245,12 @@ function AdminWorkspace({ email }: { email: string }) {
 
         <section className="min-w-0">
           {tab === "overview" && <Overview onOpenTab={setTab} />}
-          {tab === "products" && <Products />}
           {tab === "orders" && <Orders />}
+          {tab === "products" && <Products />}
+          {tab === "custom" && <CustomProducts />}
+          {tab === "discounts" && <Discounts />}
+          {tab === "messages" && <Messages />}
+          {tab === "settings" && <SiteSettings />}
           {tab === "gateways" && <Gateways />}
           {tab === "requests" && <ProductRequests />}
         </section>
