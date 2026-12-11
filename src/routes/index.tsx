@@ -11,7 +11,7 @@ import { BoatCategoryTileSlider } from "@/components/store/BoatCategoryTileSlide
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Outboard Motors & Boat Parts — Outboard Motor Parts & Marine Engines Since 1970" },
+      { title: "Marine Parts Warehouse — Outboard Motors & Boat Parts Since 1970" },
       {
         name: "description",
         content:
@@ -45,55 +45,76 @@ function Hero() {
     <section className="relative overflow-hidden bg-[#1d3557]">
       <div className="absolute inset-0">
         <img
-          src="https://cdn11.bigcommerce.com/s-twxpu5v/product_images/uploaded_images/istockphoto-658325786-170667a.jpeg"
+          src="/hero/boat-outboard.jpg"
           alt=""
-          className="h-full w-full object-cover opacity-25"
+          className="h-full w-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#1d3557] via-[#1d3557]/92 to-[#1d689e]/70" />
       </div>
 
-      <div className="relative mx-auto max-w-[1440px] px-4 pb-14 pt-14 lg:px-8 lg:pb-20 lg:pt-20">
-        <div className="max-w-4xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" /> OEM &amp; aftermarket
-            replacement parts
-          </span>
+      <div className="relative mx-auto max-w-[1440px] px-4 pb-12 pt-10 lg:px-8 lg:pb-16 lg:pt-16">
+        <div className="grid gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
+          <div className="lg:col-start-1 lg:row-start-1">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" /> OEM &amp; aftermarket
+              replacement parts
+            </span>
 
-          <h1 className="mt-5 font-display text-[clamp(2.2rem,5.4vw,4.4rem)] leading-[1.05] tracking-[-0.02em] text-white">
-            New &amp; used outboard motors, boats &amp; marine parts
-          </h1>
+            <h1 className="mt-4 font-display text-[clamp(1.9rem,4.2vw,3.3rem)] leading-[1.08] tracking-[-0.02em] text-white">
+              New &amp; used outboard motors, boats &amp; marine parts
+            </h1>
 
-          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/75">
-            Browse new, used, and reconditioned outboard motors, complete boats, and marine parts.
-            Need a specific model or a hard-to-find component? Send us the details and we&apos;ll
-            check availability.
-          </p>
-
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link to="/new-outboard-parts" className="btn-signal">
-              Shop outboard parts <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/used-outboard-engines"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/50 px-5 py-[0.8rem] text-[13.5px] font-semibold text-white transition hover:bg-white/10"
-            >
-              Browse used engines
-            </Link>
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/75">
+              Browse new, used, and reconditioned outboard motors, complete boats, and marine parts.
+              Need a specific model or a hard-to-find component? Send us the details and we&apos;ll
+              check availability.
+            </p>
           </div>
 
-          <CatalogSearchForm variant="hero" className="mt-7 max-w-[860px]" />
+          <figure className="relative overflow-hidden rounded-xl border border-white/15 shadow-2xl shadow-black/40 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <img
+              src="/hero/outboard-motor.jpg"
+              alt="Four-stroke outboard motor rigged on a boat transom"
+              loading="eager"
+              className="aspect-[4/5] w-full object-cover object-center"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-[#0b1724]/90 via-[#0b1724]/40 to-transparent px-4 pb-3 pt-12">
+              <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/85">
+                Four-stroke outboards · 2.5–425 HP
+              </span>
+              <span className="rounded bg-white/15 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-white">
+                New &amp; used
+              </span>
+            </figcaption>
+          </figure>
 
-          <div className="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-white/20 pt-5">
-            {[
-              ["1970", "Family owned"],
-              ["10k+", "Parts in catalog"],
-              ["Worldwide", "Freight shipping"],
-            ].map(([k, v]) => (
-              <div key={v}>
-                <p className="text-lg font-bold text-white sm:text-xl">{k}</p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.1em] text-white/60">{v}</p>
-              </div>
-            ))}
+          <div className="lg:col-start-1 lg:row-start-2">
+            <div className="flex flex-wrap items-center gap-3">
+              <Link to="/new-outboard-parts" className="btn-signal">
+                Shop outboard parts <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/used-outboard-engines"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/50 px-5 py-[0.8rem] text-[13.5px] font-semibold text-white transition hover:bg-white/10"
+              >
+                Browse used engines
+              </Link>
+            </div>
+
+            <CatalogSearchForm variant="hero" className="mt-6 max-w-[860px]" />
+
+            <div className="mt-7 grid max-w-md grid-cols-3 gap-4 border-t border-white/20 pt-5">
+              {[
+                ["1970", "Family owned"],
+                ["10k+", "Parts in catalog"],
+                ["Worldwide", "Freight shipping"],
+              ].map(([k, v]) => (
+                <div key={v}>
+                  <p className="text-lg font-bold text-white sm:text-xl">{k}</p>
+                  <p className="mt-1 text-[10px] uppercase tracking-[0.1em] text-white/60">{v}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

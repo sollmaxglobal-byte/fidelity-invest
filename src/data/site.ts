@@ -504,7 +504,7 @@ export const saleBanner = {
 };
 
 export const whatsappMessage =
-  "Hello Outboard Motors & Boat Parts, I'd like some help with a parts enquiry.";
+  "Hello Marine Parts Warehouse, I'd like some help with a parts enquiry.";
 
 export const whatsappHref = (number: string, message: string = whatsappMessage) =>
   `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
@@ -539,8 +539,8 @@ export const warehouses: Warehouse[] = [
 ];
 
 export const storeInfo = {
-  name: "Outboard Motors & Boat Parts",
-  site: "Outboard Motors & Boat Parts",
+  name: "Marine Parts Warehouse",
+  site: "Marine Parts Warehouse",
   phone: "+1 539 666 1448",
   phoneHref: "tel:+15396661448",
   email: "customerservice@marinepartswarehouse.com",

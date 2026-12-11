@@ -27,7 +27,7 @@ export const Route = createFileRoute("/product/$slug")({
     return {
       meta: [
         {
-          title: `${boatPart?.name ?? part?.name ?? engine?.title ?? "Product"} — Outboard Motors & Boat Parts`,
+          title: `${boatPart?.name ?? part?.name ?? engine?.title ?? "Product"} — Marine Parts Warehouse`,
         },
         {
           name: "description",
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/product/$slug")({
             ? `${boatPart.name}. SKU ${boatPart.sku}, part number ${boatPart.partNumber}. Ships from Marine Parts Warehouse.`
             : part
               ? `${part.name}. ${part.brand} replacement part, SKU ${part.sku}. Ships from Marine Parts Warehouse.`
-              : (engine?.title ?? "Used outboard motor at Outboard Motors & Boat Parts."),
+              : (engine?.title ?? "Used outboard motor at Marine Parts Warehouse."),
         },
       ],
     };

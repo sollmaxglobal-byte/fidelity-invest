@@ -35,7 +35,7 @@ import { loadGateways, type Gateway } from "@/lib/admin-store";
 import { CryptoPayment } from "@/components/store/CryptoPayment";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({ meta: [{ title: "Checkout — Outboard Motors & Boat Parts" }] }),
+  head: () => ({ meta: [{ title: "Checkout — Marine Parts Warehouse" }] }),
   component: CheckoutPage,
 });
 

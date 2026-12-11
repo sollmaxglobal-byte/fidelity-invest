@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, Mail, MapPin, MessageCircle, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, Check, Mail, MapPin, MessageCircle, ShieldCheck, Truck } from "lucide-react";
 import { useState } from "react";
 import { categories, outboardBrands, storeInfo, warehouses } from "@/data/site";
 import { PhoneChannels } from "@/components/store/PhoneChannels";
@@ -185,10 +185,48 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="text-[11px] text-white/50">
-            © 2026 Marine Parts Warehouse · All rights reserved
-          </p>
+        <div className="mt-12 grid gap-3 border-t border-white/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              label: "Shipping & Delivery",
+              hash: "shipping",
+              copy: "UPS, FedEx & USPS — worldwide freight",
+            },
+            {
+              label: "Returns & Refunds",
+              hash: "returns",
+              copy: "30-day returns · 10% restocking fee",
+            },
+            {
+              label: "Warranty",
+              hash: "warranty",
+              copy: "1-year remanufactured · 3-year new lower units",
+            },
+            {
+              label: "Privacy & Terms",
+              hash: "privacy",
+              copy: "How we handle your data and orders",
+            },
+          ].map((item) => (
+            <Link
+              key={item.hash}
+              to="/policies"
+              hash={item.hash}
+              className="group border border-white/15 px-4 py-3 transition hover:border-white/35 hover:bg-white/5"
+            >
+              <span className="flex items-center justify-between gap-2 text-[12.5px] font-semibold text-white">
+                {item.label}
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-white/50 transition group-hover:translate-x-0.5 group-hover:text-white" />
+              </span>
+              <span className="mt-1 block text-[11px] leading-relaxed text-white/55">
+                {item.copy}
+              </span>
+            </Link>
+          ))}
+        </div>
+
+        <div className="mt-8 flex flex-col gap-4 border-t border-white/15 pt-6 md:flex-row md:items-center md:justify-between">
+          <p className="text-[11px] text-white/50">© 2026 {storeInfo.name} · All rights reserved</p>
           <div className="flex flex-wrap items-center gap-4 text-[10px] uppercase tracking-[0.06em] text-white/50">
             <span className="flex items-center gap-1.5">
               <Truck className="h-3.5 w-3.5" /> UPS · FedEx · USPS
@@ -199,17 +237,15 @@ export function SiteFooter() {
             <span className="rounded border border-white/25 px-2 py-1">VISA</span>
             <span className="rounded border border-white/25 px-2 py-1">MC</span>
             <span className="rounded border border-white/25 px-2 py-1">AMEX</span>
-            <Link to="/admin" className="hover:text-white">
-              Admin
+            <Link to="/sitemap" className="hover:text-white">
+              Sitemap
             </Link>
-            <a
-              href="https://www.obparts.com/sitemap.php"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-1 hover:text-white"
-            >
-              Sitemap <ArrowUpRight className="h-3 w-3" />
-            </a>
+            <Link to="/policies" className="hover:text-white">
+              Policies
+            </Link>
+            <Link to="/contact" className="hover:text-white">
+              Contact
+            </Link>
           </div>
         </div>
       </div>

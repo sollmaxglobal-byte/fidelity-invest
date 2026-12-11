@@ -22,7 +22,7 @@ import { Gateways } from "@/components/admin/Gateways";
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Store admin — Outboard Motors & Boat Parts" },
+      { title: "Store admin — Marine Parts Warehouse" },
       { name: "robots", content: "noindex" },
     ],
   }),
