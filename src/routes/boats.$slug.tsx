@@ -12,7 +12,7 @@ export const Route = createFileRoute("/boats/$slug")({
     const boat = boatBySlug(params.slug);
     return {
       meta: [
-        { title: `${boat?.title ?? "Boat"} — Outboard Motors & Boat Parts` },
+        { title: `${boat?.title ?? "Boat"} — outboardmotorsandboatparts` },
         {
           name: "description",
           content: boat

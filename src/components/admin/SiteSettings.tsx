@@ -27,7 +27,7 @@ type FieldSpec = {
 };
 
 const identityFields: FieldSpec[] = [
-  { key: "store_name", label: "Store name", placeholder: "Outboard Motors & Boat Parts" },
+  { key: "store_name", label: "Store name", placeholder: "outboardmotorsandboatparts" },
   { key: "hours", label: "Opening hours", placeholder: "Mon–Fri · 9:00–4:00 CT" },
 ];
 

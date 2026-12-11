@@ -7,11 +7,11 @@ import { PageHero } from "@/components/store/PageParts";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Outboard Motors & Boat Parts — Family Owned Since 1970" },
+      { title: "About outboardmotorsandboatparts — Family Owned Since 1970" },
       {
         name: "description",
         content:
-          "Outboard Motors & Boat Parts has served boat owners and repair shops since 1970 with new, used and remanufactured outboard parts.",
+          "outboardmotorsandboatparts has served boat owners and repair shops since 1970 with new, used and remanufactured outboard parts.",
       },
     ],
   }),
@@ -22,7 +22,7 @@ const timeline = [
   [
     "1970",
     "The warehouse opens",
-    "Outboard Motors & Boat Parts begins serving boat owners in south-central Kentucky.",
+    "outboardmotorsandboatparts begins serving boat owners in south-central Kentucky.",
   ],
   [
     "1990s",
@@ -68,7 +68,7 @@ function AboutPage() {
             </h2>
             <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-slate-600">
               <p>
-                Outboard Motors & Boat Parts has served boat owners and marine repair shops since 1970.
+                outboardmotorsandboatparts has served boat owners and marine repair shops since 1970.
                 Our family-operated business offers new, used and remanufactured outboard motor
                 parts, including powerheads, lower units and engine repair components.
               </p>

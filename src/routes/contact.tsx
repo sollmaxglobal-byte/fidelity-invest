@@ -11,11 +11,11 @@ import { WarehouseCards } from "@/components/store/WarehouseCards";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Outboard Motors & Boat Parts" },
+      { title: "Contact outboardmotorsandboatparts" },
       {
         name: "description",
         content:
-          "Contact Outboard Motors & Boat Parts in Australia and the United States. Call +61 480 806 696 or +1 539 666 1448, message a warehouse on WhatsApp, or email customerservice@marinepartswarehouse.com.",
+          "Contact outboardmotorsandboatparts in Australia and the United States. Call +61 480 806 696 or +1 539 666 1448, message a warehouse on WhatsApp, or email customerservice@marinepartswarehouse.com.",
       },
     ],
   }),

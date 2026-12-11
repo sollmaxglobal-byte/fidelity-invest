@@ -7,7 +7,7 @@ import { PageHero, Prose } from "@/components/store/PageParts";
 export const Route = createFileRoute("/year-guide")({
   head: () => ({
     meta: [
-      { title: "Determining the Year of Your Outboard — Outboard Motors & Boat Parts" },
+      { title: "Determining the Year of Your Outboard — outboardmotorsandboatparts" },
       {
         name: "description",
         content:

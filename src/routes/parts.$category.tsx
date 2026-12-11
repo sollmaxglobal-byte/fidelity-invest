@@ -14,11 +14,11 @@ export const Route = createFileRoute("/parts/$category")({
     const category = categoryBySlug(params.category);
     return {
       meta: [
-        { title: `${category?.name ?? "Outboard Parts"} — Outboard Motors & Boat Parts` },
+        { title: `${category?.name ?? "Outboard Parts"} — outboardmotorsandboatparts` },
         {
           name: "description",
           content:
-            category?.description ?? "Shop outboard motor parts at Outboard Motors & Boat Parts.",
+            category?.description ?? "Shop outboard motor parts at outboardmotorsandboatparts.",
         },
       ],
     };

@@ -6,11 +6,11 @@ import { PageHero } from "@/components/store/PageParts";
 export const Route = createFileRoute("/sitemap")({
   head: () => ({
     meta: [
-      { title: "Sitemap — Every Page on Outboard Motors & Boat Parts" },
+      { title: "Sitemap — Every Page on outboardmotorsandboatparts" },
       {
         name: "description",
         content:
-          "Every department, brand, engine, boat type, support page and policy on the Outboard Motors & Boat Parts website.",
+          "Every department, brand, engine, boat type, support page and policy on the outboardmotorsandboatparts website.",
       },
     ],
   }),
@@ -38,7 +38,7 @@ const support: Entry[] = [
 ];
 
 const company: Entry[] = [
-  { label: "About Outboard Motors & Boat Parts", href: "/about" },
+  { label: "About outboardmotorsandboatparts", href: "/about" },
   { label: "The Outboard Blog", href: "/blog" },
   { label: "Cart", href: "/cart" },
   { label: "Checkout", href: "/checkout" },

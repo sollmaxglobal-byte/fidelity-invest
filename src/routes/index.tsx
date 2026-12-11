@@ -13,7 +13,7 @@ import { CustomProductsStrip } from "@/components/store/CustomProductsStrip";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Outboard Motors & Boat Parts Since 1970" },
+      { title: "outboardmotorsandboatparts Since 1970" },
       {
         name: "description",
         content:
@@ -297,7 +297,7 @@ function StorySection() {
             Outboard motor parts &amp; marine engines
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-slate-600">
-            Outboard Motors & Boat Parts has served boat owners and marine repair shops since 1970.
+            outboardmotorsandboatparts has served boat owners and marine repair shops since 1970.
             Our family-operated business offers new, used and remanufactured outboard motor parts —
             including powerheads, lower units and engine repair components.
           </p>
