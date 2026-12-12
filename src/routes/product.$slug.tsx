@@ -13,8 +13,10 @@ import { categoryBySlug, storeInfo } from "@/data/site";
 import { useCart, useFitment } from "@/lib/store";
 import { useCurrency } from "@/lib/currency";
 import { useProductOverride } from "@/lib/product-overrides";
+import { useSalePrice } from "@/lib/promotions";
 import { useCustomProductBySlug } from "@/lib/site-content";
 import { CustomProductView } from "@/components/store/CustomProductView";
+import { PriceTag } from "@/components/store/PriceTag";
 import { Breadcrumbs } from "@/components/store/PageParts";
 import { PartCard, EngineCard, PartRow } from "@/components/store/ProductCard";
 
@@ -338,6 +340,7 @@ function PartDetail({ part }: { part: CatalogPart }) {
   const override = useProductOverride(part.id);
   const price = override?.price ?? part.price;
   const stock = override?.stock ?? part.stock;
+  const { selling, original, percent } = useSalePrice(price, part.salePrice ?? null);
   const [qty, setQty] = useState(1);
   const category = categoryBySlug(part.category);
   const related = useMemo(
@@ -390,7 +393,7 @@ function PartDetail({ part }: { part: CatalogPart }) {
           </h1>
 
           <div className="mt-5 flex flex-wrap items-end gap-4 border-y border-slate-200 py-4">
-            <span className="font-display text-4xl text-slate-900">{money(price)}</span>
+            <PriceTag size="detail" selling={selling} original={original} percent={percent} />
             <span className="flex items-center gap-1.5 pb-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-cyan">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan" /> In stock · {stock} available
             </span>
@@ -400,10 +403,10 @@ function PartDetail({ part }: { part: CatalogPart }) {
             <QtyStepper qty={qty} setQty={setQty} />
             <button
               type="button"
-              onClick={() => addPart({ ...part, price, stock }, qty)}
+              onClick={() => addPart({ ...part, price: selling, stock }, qty)}
               className="btn-signal flex-1"
             >
-              Add to cart · {money(price * qty)}
+              Add to cart · {money(selling * qty)}
             </button>
           </div>
 
@@ -415,7 +418,7 @@ function PartDetail({ part }: { part: CatalogPart }) {
             <div className="border border-slate-200 p-3">
               <p className="tech-label">Est. freight</p>
               <p className="mt-1 font-mono text-[12px] text-slate-800">
-                {price >= storeInfo.freeShippingThreshold ? "Included" : money(12.95)}
+                {selling >= storeInfo.freeShippingThreshold ? "Included" : money(12.95)}
               </p>
             </div>
           </div>
@@ -567,6 +570,7 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
   const { format: money } = useCurrency();
   const override = useProductOverride(engine.id);
   const price = override?.price ?? engine.price;
+  const { selling, original, percent } = useSalePrice(price, engine.salePrice ?? null);
   const [zip, setZip] = useState("");
   const [quote, setQuote] = useState<string | null>(null);
   const related = engines.filter((e) => e.id !== engine.id).slice(0, 4);
@@ -615,7 +619,7 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
           </h1>
 
           <div className="mt-5 flex flex-wrap items-end gap-4 border-y border-slate-200 py-4">
-            <span className="font-display text-4xl text-slate-900">{money(price)}</span>
+            <PriceTag size="detail" selling={selling} original={original} percent={percent} />
             <span className="flex items-center gap-1.5 pb-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-cyan">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan" /> 1 available · sold as-is
             </span>
@@ -623,7 +627,7 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
 
           <button
             type="button"
-            onClick={() => addEngine({ ...engine, price })}
+            onClick={() => addEngine({ ...engine, price: selling })}
             className="btn-signal mt-5 w-full"
           >
             Add engine to cart
@@ -740,6 +744,7 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
 function BoatPartDetail({ part }: { part: BoatPart }) {
   const { addPart } = useCart();
   const { format: money } = useCurrency();
+  const { selling, original, percent } = useSalePrice(part.price, part.salePrice ?? null);
   const [qty, setQty] = useState(1);
   const category = boatPartCategoryBySlug(part.category);
   const related = useMemo(
@@ -779,7 +784,7 @@ function BoatPartDetail({ part }: { part: BoatPart }) {
           </h1>
 
           <div className="mt-5 flex flex-wrap items-end gap-4 border-y border-slate-200 py-4">
-            <span className="font-display text-4xl text-slate-900">{money(part.price)}</span>
+            <PriceTag size="detail" selling={selling} original={original} percent={percent} />
             <span className="flex items-center gap-1.5 pb-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-cyan">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan" /> In stock · {part.stock}{" "}
               available
@@ -788,8 +793,12 @@ function BoatPartDetail({ part }: { part: BoatPart }) {
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <QtyStepper qty={qty} setQty={setQty} />
-            <button type="button" onClick={() => addPart(part, qty)} className="btn-signal flex-1">
-              Add to cart · {money(part.price * qty)}
+            <button
+              type="button"
+              onClick={() => addPart({ ...part, price: selling }, qty)}
+              className="btn-signal flex-1"
+            >
+              Add to cart · {money(selling * qty)}
             </button>
           </div>
 

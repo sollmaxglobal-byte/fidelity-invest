@@ -1,15 +1,16 @@
 import { ArrowRight, Check } from "lucide-react";
 import type { Boat } from "@/data/boats";
-import { useCurrency } from "@/lib/currency";
 import { useProductOverride } from "@/lib/product-overrides";
+import { useSalePrice } from "@/lib/promotions";
+import { PriceTag } from "@/components/store/PriceTag";
 
 export function BoatCard({ boat }: { boat: Boat }) {
-  const { format: money } = useCurrency();
   const override = useProductOverride(boat.id);
   const price = override?.price ?? boat.price;
   const stock = override?.stock ?? 1;
   const href = boat.href ?? `/boats/${boat.slug}`;
   const salePrice = boat.salePrice ?? null;
+  const { selling, original, percent } = useSalePrice(price, salePrice);
   const engineLabel = boat.engine.included
     ? [boat.engine.make, boat.engine.hp ? `${boat.engine.hp} HP` : null].filter(Boolean).join(" ")
     : "No engine";
@@ -47,7 +48,7 @@ export function BoatCard({ boat }: { boat: Boat }) {
             {boat.hullMaterial}
           </span>
         </div>
-        {salePrice && (
+        {(salePrice || percent > 0) && (
           <span className="absolute right-2 top-2 rounded bg-signal px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-white">
             Sale
           </span>
@@ -89,12 +90,7 @@ export function BoatCard({ boat }: { boat: Boat }) {
         </div>
 
         <div className="mt-auto flex items-center justify-between pt-3">
-          <span className="flex items-baseline gap-1.5">
-            <span className="text-[16px] font-bold text-slate-900">{money(price)}</span>
-            {salePrice && (
-              <span className="text-[11px] text-slate-400 line-through">{money(salePrice)}</span>
-            )}
-          </span>
+          <PriceTag selling={selling} original={original} percent={percent} />
           <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-cyan">
             {stock <= 0 ? "Sold" : "View boat"} <ArrowRight className="h-3 w-3" />
           </span>

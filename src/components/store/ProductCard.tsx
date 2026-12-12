@@ -4,17 +4,18 @@ import type { Part } from "@/data/parts";
 import type { Engine } from "@/data/engines";
 import { useCart } from "@/lib/store";
 import { useProductOverride } from "@/lib/product-overrides";
-import { useCurrency } from "@/lib/currency";
+import { useSalePrice } from "@/lib/promotions";
+import { PriceTag } from "@/components/store/PriceTag";
 
 export function PartCard({ part, compact = false }: { part: Part; compact?: boolean }) {
   const { addPart } = useCart();
-  const { format: money } = useCurrency();
   const override = useProductOverride(part.id);
   const price = override?.price ?? part.price;
   const stock = override?.stock ?? part.stock;
   const slug = part.slug ?? part.id;
   const soldOut = stock <= 0;
   const salePrice = part.salePrice ?? null;
+  const { selling, original, percent } = useSalePrice(price, salePrice);
   const quoteOnly = part.cta === "quote";
 
   return (
@@ -36,7 +37,7 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
               OEM
             </span>
           )}
-          {salePrice && (
+          {(salePrice || percent > 0) && (
             <span className="rounded bg-signal px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-white">
               Sale
             </span>
@@ -66,7 +67,7 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
           ) : (
             <button
               type="button"
-              onClick={() => addPart({ ...part, price, stock })}
+              onClick={() => addPart({ ...part, price: selling, stock })}
               aria-label={`Add ${part.name} to cart`}
               className="absolute bottom-2 right-2 grid h-9 w-9 translate-y-2 place-items-center rounded-full bg-primary text-primary-foreground opacity-0 shadow-md transition duration-300 hover:bg-primary/90 group-hover:translate-y-0 group-hover:opacity-100"
             >
@@ -92,12 +93,7 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
           {part.name}
         </Link>
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
-          <span className="flex items-baseline gap-1.5">
-            <span className="text-[16px] font-bold text-slate-900">{money(price)}</span>
-            {salePrice && (
-              <span className="text-[11px] text-slate-400 line-through">{money(salePrice)}</span>
-            )}
-          </span>
+          <PriceTag selling={selling} original={original} percent={percent} />
           <span
             className={`text-[10px] uppercase tracking-[0.06em] ${soldOut ? "text-signal" : "text-slate-400"}`}
           >
@@ -110,13 +106,13 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
 }
 
 export function EngineCard({ engine }: { engine: Engine }) {
-  const { format: money } = useCurrency();
   const override = useProductOverride(engine.id);
   const price = override?.price ?? engine.price;
   const stock = override?.stock ?? engine.stock;
   const href = engine.href ?? `/product/engine-${engine.slug}`;
   const soldOut = stock <= 0;
   const salePrice = engine.salePrice ?? null;
+  const { selling, original, percent } = useSalePrice(price, salePrice);
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-cyan/40 hover:shadow-lg hover:shadow-slate-900/5">
       <a href={href} className="relative block overflow-hidden bg-slate-50">
@@ -141,7 +137,7 @@ export function EngineCard({ engine }: { engine: Engine }) {
             Sold out
           </span>
         )}
-        {salePrice && !soldOut && (
+        {(salePrice || percent > 0) && !soldOut && (
           <span className="absolute left-2 top-2 rounded bg-signal px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-white">
             Sale
           </span>
@@ -158,12 +154,7 @@ export function EngineCard({ engine }: { engine: Engine }) {
           {engine.title}
         </a>
         <div className="mt-auto flex items-center justify-between pt-3">
-          <span className="flex items-baseline gap-1.5">
-            <span className="text-[16px] font-bold text-slate-900">{money(price)}</span>
-            {salePrice && (
-              <span className="text-[11px] text-slate-400 line-through">{money(salePrice)}</span>
-            )}
-          </span>
+          <PriceTag selling={selling} original={original} percent={percent} />
           <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-cyan">
             {soldOut ? "View" : "Inspect"} <ArrowRight className="h-3 w-3" />
           </span>
@@ -175,10 +166,10 @@ export function EngineCard({ engine }: { engine: Engine }) {
 
 export function PartRow({ part }: { part: Part }) {
   const { addPart } = useCart();
-  const { format: money } = useCurrency();
   const override = useProductOverride(part.id);
   const price = override?.price ?? part.price;
   const stock = override?.stock ?? part.stock;
+  const { selling, original, percent } = useSalePrice(price, part.salePrice ?? null);
   const slug = part.slug ?? part.id;
   return (
     <div className="group flex items-center gap-4 border-b border-slate-200 py-3">
@@ -202,12 +193,16 @@ export function PartRow({ part }: { part: Part }) {
           {part.brand} · {part.sku}
         </p>
       </div>
-      <span className="hidden text-[13px] font-semibold text-slate-900 sm:block">
-        {money(price)}
-      </span>
+      <PriceTag
+        className="hidden sm:inline-flex"
+        size="row"
+        selling={selling}
+        original={original}
+        percent={percent}
+      />
       <button
         type="button"
-        onClick={() => addPart({ ...part, price, stock })}
+        onClick={() => addPart({ ...part, price: selling, stock })}
         aria-label={`Add ${part.name} to cart`}
         className="grid h-8 w-8 place-items-center rounded-full border border-slate-200 text-slate-500 transition hover:border-primary hover:bg-primary hover:text-primary-foreground"
       >

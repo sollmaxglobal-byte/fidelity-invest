@@ -5,10 +5,11 @@ import { Breadcrumbs } from "@/components/store/PageParts";
 import { PartCard } from "@/components/store/ProductCard";
 import { useCart } from "@/lib/store";
 import { useCurrency } from "@/lib/currency";
+import { useSalePrice } from "@/lib/promotions";
+import { PriceTag } from "@/components/store/PriceTag";
 import { useRelatedProducts } from "@/lib/site-content";
 import {
   customAsPart,
-  discountPercent,
   effectivePrice,
   isPublished,
   productCategoryLabel,
@@ -34,6 +35,7 @@ export function CustomProductView({ product }: { product: CustomProduct }) {
   const inStock = product.stock > 0;
   const sale = saleIsActive(product);
   const price = effectivePrice(product);
+  const { selling, original, percent } = useSalePrice(price, sale ? product.price : null);
   const categoryLabel = productCategoryLabel(product);
   const subLabel = subcategoryLabel(product.product_type, product.category, product.subcategory);
   const related = useRelatedProducts(product.related_slugs);
@@ -190,9 +192,9 @@ export function CustomProductView({ product }: { product: CustomProduct }) {
                 No image
               </div>
             )}
-            {sale && (
+            {(sale || percent > 0) && (
               <span className="absolute left-3 top-3 rounded bg-signal px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-white">
-                Sale −{discountPercent(product)}%
+                Sale −{percent}%
               </span>
             )}
           </div>
@@ -243,12 +245,7 @@ export function CustomProductView({ product }: { product: CustomProduct }) {
           </p>
 
           <div className="mt-4 flex flex-wrap items-end gap-3">
-            <span className="font-display text-3xl">{money(price)}</span>
-            {sale && (
-              <span className="pb-1 text-[14px] text-slate-400 line-through">
-                {money(product.price)}
-              </span>
-            )}
+            <PriceTag size="hero" selling={selling} original={original} percent={percent} />
           </div>
           <p
             className={`mt-2 inline-flex items-center gap-1.5 border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] ${
@@ -299,10 +296,10 @@ export function CustomProductView({ product }: { product: CustomProduct }) {
                 <button
                   type="button"
                   disabled={!inStock}
-                  onClick={() => addPart(customAsPart(product), qty)}
+                  onClick={() => addPart({ ...customAsPart(product), price: selling }, qty)}
                   className="btn-signal disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  Add to cart · {money(price * qty)}
+                  Add to cart · {money(selling * qty)}
                 </button>
               </>
             )}
