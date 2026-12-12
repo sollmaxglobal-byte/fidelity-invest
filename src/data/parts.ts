@@ -9,6 +9,14 @@ export type Part = {
   weight: number;
   stock: number;
   oem: boolean;
+  /** Product page slug when it differs from the id (admin-created products). */
+  slug?: string;
+  /** Regular price when a sale is running; `price` is then the sale price. */
+  salePrice?: number | null;
+  /** "quote" products open the product page instead of adding straight to the cart. */
+  cta?: "add-to-cart" | "quote";
+  /** True for products created in the admin dashboard. */
+  custom?: boolean;
 };
 
 /** Full store catalog (7064 products) mirrored from obparts.com, prices 40% below list. */

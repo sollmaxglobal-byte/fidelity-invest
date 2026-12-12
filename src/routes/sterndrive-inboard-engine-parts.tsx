@@ -2,11 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Mail, Phone } from "lucide-react";
 import { sterndriveBrands, storeInfo } from "@/data/site";
 import { PageHero, Prose } from "@/components/store/PageParts";
+import { PartCard } from "@/components/store/ProductCard";
+import { useProductsOfType } from "@/lib/site-content";
+import { customAsPart } from "@/lib/product-catalog";
 
 export const Route = createFileRoute("/sterndrive-inboard-engine-parts")({
   head: () => ({
     meta: [
-      { title: "Sterndrive & Inboard Engine Parts — MerCruiser, OMC, Volvo Penta | outboardmotorsandboatparts" },
+      {
+        title:
+          "Sterndrive & Inboard Engine Parts — MerCruiser, OMC, Volvo Penta | outboardmotorsandboatparts",
+      },
       {
         name: "description",
         content:
@@ -18,6 +24,8 @@ export const Route = createFileRoute("/sterndrive-inboard-engine-parts")({
 });
 
 function SterndrivePage() {
+  const customParts = useProductsOfType("sterndrive-part");
+
   return (
     <div>
       <PageHero
@@ -166,6 +174,27 @@ function SterndrivePage() {
           </Prose>
         </div>
       </section>
+
+      {customParts.length > 0 && (
+        <section className="mx-auto max-w-[1440px] px-4 pb-12 lg:px-8 lg:pb-16">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span className="tech-label">Also in stock</span>
+              <h2 className="mt-2 font-display text-[clamp(1.5rem,2.6vw,2.1rem)]">
+                Sterndrive & inboard parts
+              </h2>
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+              {customParts.length} listing{customParts.length === 1 ? "" : "s"}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+            {customParts.map((product) => (
+              <PartCard key={product.id} part={customAsPart(product)} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

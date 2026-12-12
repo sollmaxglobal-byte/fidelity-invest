@@ -12,6 +12,11 @@ export type Engine = {
   images: string[];
   specs: { label: string; value: string }[];
   stock: number;
+  /** Explicit product link for admin-created engines (defaults to /product/engine-<slug>). */
+  href?: string;
+  salePrice?: number | null;
+  cta?: "add-to-cart" | "quote";
+  custom?: boolean;
 };
 
 export const engines: Engine[] = [

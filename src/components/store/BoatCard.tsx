@@ -1,21 +1,22 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import type { Boat } from "@/data/boats";
 import { useCurrency } from "@/lib/currency";
+import { useProductOverride } from "@/lib/product-overrides";
 
 export function BoatCard({ boat }: { boat: Boat }) {
   const { format: money } = useCurrency();
+  const override = useProductOverride(boat.id);
+  const price = override?.price ?? boat.price;
+  const stock = override?.stock ?? 1;
+  const href = boat.href ?? `/boats/${boat.slug}`;
+  const salePrice = boat.salePrice ?? null;
   const engineLabel = boat.engine.included
     ? [boat.engine.make, boat.engine.hp ? `${boat.engine.hp} HP` : null].filter(Boolean).join(" ")
     : "No engine";
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-cyan/40 hover:shadow-lg hover:shadow-slate-900/5">
-      <Link
-        to="/boats/$slug"
-        params={{ slug: boat.slug }}
-        className="relative block overflow-hidden bg-slate-50"
-      >
+      <a href={href} className="relative block overflow-hidden bg-slate-50">
         <div className="aspect-[4/3]">
           <img
             src={boat.images[0]}
@@ -40,25 +41,29 @@ export function BoatCard({ boat }: { boat: Boat }) {
         </div>
         <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-slate-900/80 to-transparent px-3 pb-2.5 pt-10">
           <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-white">
-            {boat.year} · {boat.lengthFt} ft
+            {boat.year || "New"} · {boat.lengthFt} ft
           </span>
           <span className="text-[10px] uppercase tracking-[0.06em] text-white/75">
             {boat.hullMaterial}
           </span>
         </div>
-      </Link>
+        {salePrice && (
+          <span className="absolute right-2 top-2 rounded bg-signal px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-white">
+            Sale
+          </span>
+        )}
+      </a>
 
       <div className="flex flex-1 flex-col p-3.5">
         <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-cyan">
           {boat.brand}
         </span>
-        <Link
-          to="/boats/$slug"
-          params={{ slug: boat.slug }}
+        <a
+          href={href}
           className="mt-1.5 line-clamp-2 min-h-[2.6em] text-[13px] leading-snug text-slate-700 transition group-hover:text-cyan"
         >
           {boat.model}
-        </Link>
+        </a>
 
         <div className="mt-2 flex flex-wrap gap-1.5 text-[9.5px] uppercase tracking-[0.06em] text-slate-500">
           <span className="rounded border border-slate-200 px-1.5 py-0.5">{engineLabel}</span>
@@ -84,9 +89,14 @@ export function BoatCard({ boat }: { boat: Boat }) {
         </div>
 
         <div className="mt-auto flex items-center justify-between pt-3">
-          <span className="text-[16px] font-bold text-slate-900">{money(boat.price)}</span>
+          <span className="flex items-baseline gap-1.5">
+            <span className="text-[16px] font-bold text-slate-900">{money(price)}</span>
+            {salePrice && (
+              <span className="text-[11px] text-slate-400 line-through">{money(salePrice)}</span>
+            )}
+          </span>
           <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-cyan">
-            View boat <ArrowRight className="h-3 w-3" />
+            {stock <= 0 ? "Sold" : "View boat"} <ArrowRight className="h-3 w-3" />
           </span>
         </div>
       </div>

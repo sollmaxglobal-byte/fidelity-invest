@@ -1,14 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import {
-  boatPartCategories,
-  boatPartCount,
-  boatParts,
-  boatPartsInCategory,
-} from "@/data/boatParts";
+import { boatPartCategories, boatParts, boatPartsInCategory } from "@/data/boatParts";
 import { PartCard } from "@/components/store/ProductCard";
 import { CategoryIcon } from "@/components/store/Brand";
 import { PageHero } from "@/components/store/PageParts";
+import { useProductsOfType } from "@/lib/site-content";
+import { useHiddenProductIds } from "@/lib/product-overrides";
+import { customAsPart } from "@/lib/product-catalog";
 
 export const Route = createFileRoute("/boat-parts")({
   head: () => ({
@@ -25,6 +23,10 @@ export const Route = createFileRoute("/boat-parts")({
 });
 
 function BoatPartsPage() {
+  const custom = useProductsOfType("boat-part");
+  const hidden = useHiddenProductIds();
+  const visibleBoatParts = boatParts.filter((part) => !hidden.has(part.id));
+
   return (
     <div>
       <PageHero
@@ -41,7 +43,8 @@ function BoatPartsPage() {
       >
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
-            {boatParts.length} boat parts · {boatPartCategories.length} categories
+            {visibleBoatParts.length + custom.length} boat parts · {boatPartCategories.length}{" "}
+            categories
           </span>
           <span className="h-3 w-px bg-white/15" />
           {boatPartCategories.map((category) => (
@@ -50,7 +53,9 @@ function BoatPartsPage() {
               href={`#${category.slug}`}
               className="border border-slate-200 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-500 transition hover:border-slate-300 hover:text-slate-800"
             >
-              {category.short} · {boatPartCount(category.slug)}
+              {category.short} ·{" "}
+              {visibleBoatParts.filter((part) => part.category === category.slug).length +
+                custom.filter((product) => product.category === category.slug).length}
             </a>
           ))}
         </div>
@@ -59,7 +64,10 @@ function BoatPartsPage() {
       <section className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8 lg:py-16">
         <div className="space-y-14">
           {boatPartCategories.map((category) => {
-            const items = boatPartsInCategory(category.slug);
+            const items = [
+              ...boatPartsInCategory(category.slug).filter((part) => !hidden.has(part.id)),
+              ...custom.filter((product) => product.category === category.slug).map(customAsPart),
+            ];
             return (
               <section key={category.slug} id={category.slug} className="scroll-mt-[160px]">
                 <div className="mb-5 flex flex-col gap-3 border-b border-slate-200 pb-3 sm:flex-row sm:items-end sm:justify-between">

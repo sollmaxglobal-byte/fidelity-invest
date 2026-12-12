@@ -2,9 +2,22 @@ import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-ro
 import { useMemo, useState } from "react";
 import { ChevronDown, SlidersHorizontal, X } from "lucide-react";
 import { brandBySlug, brands, categoryBySlug } from "@/data/site";
-import { brandGroups, partsInCategory, subcategoriesFor } from "@/data/catalog";
+import { brandGroups, partsInCategory, subcategoryOptions } from "@/data/catalog";
 import { PartCard } from "@/components/store/ProductCard";
 import { PageHero } from "@/components/store/PageParts";
+import { useProductsOfType } from "@/lib/site-content";
+import { useHiddenProductIds } from "@/lib/product-overrides";
+import { customAsCatalogPart } from "@/lib/product-catalog";
+
+/** "Mercury" (admin) and "Mercury & Mariner" (catalogue) are the same manufacturer. */
+function brandMatches(value: string, brand: { name: string; match: string[] }) {
+  const partBrand = value.toLowerCase();
+  return (
+    brand.match.some(
+      (entry) => entry.toLowerCase().includes(partBrand) || partBrand.includes(entry.toLowerCase()),
+    ) || partBrand.includes(brand.name.toLowerCase())
+  );
+}
 
 export const Route = createFileRoute("/parts/$category")({
   validateSearch: (search: Record<string, unknown>): { sub?: string } => ({
@@ -44,12 +57,33 @@ function CategoryPage() {
   const category = categoryBySlug(slug);
   if (!category) throw notFound();
 
-  const all = useMemo(() => partsInCategory(slug), [slug]);
-  const subs = useMemo(() => subcategoriesFor(slug), [slug]);
+  const hidden = useHiddenProductIds();
+  const customProducts = useProductsOfType("outboard-part");
+  const custom = useMemo(
+    () => customProducts.filter((product) => product.category === slug),
+    [customProducts, slug],
+  );
+  const all = useMemo(
+    () =>
+      [...partsInCategory(slug), ...custom.map(customAsCatalogPart)].filter(
+        (part) => !hidden.has(part.id),
+      ),
+    [slug, custom, hidden],
+  );
+  const subs = useMemo(
+    () =>
+      subcategoryOptions(slug)
+        .map((option) => ({
+          ...option,
+          count: all.filter((part) => part.subcategory === option.slug).length,
+        }))
+        .filter((option) => option.count > 0),
+    [slug, all],
+  );
   const activeSub = sub && subs.some((entry) => entry.slug === sub) ? sub : "";
 
   const brandOptions = useMemo(
-    () => brands.filter((item) => all.some((part) => item.match.includes(part.brand))),
+    () => brands.filter((item) => all.some((part) => brandMatches(part.brand, item))),
     [all],
   );
 
@@ -63,7 +97,7 @@ function CategoryPage() {
   const filtered = useMemo(() => {
     const selected = brand === "all" ? null : brandBySlug(brand);
     let list = activeSub ? all.filter((part) => part.subcategory === activeSub) : all;
-    if (selected) list = list.filter((part) => selected.match.includes(part.brand));
+    if (selected) list = list.filter((part) => brandMatches(part.brand, selected));
     if (range !== "all") {
       const [min, max] = range.split("-").map(Number);
       list = list.filter((part) => part.price >= min && part.price <= max);

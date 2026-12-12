@@ -43,6 +43,11 @@ export type Boat = {
   location: string;
   description: string;
   specs: { label: string; value: string }[];
+  /** Explicit product link for admin-created boats (defaults to /boats/<slug>). */
+  href?: string;
+  salePrice?: number | null;
+  cta?: "add-to-cart" | "quote";
+  custom?: boolean;
 };
 
 export type BoatCategory = {

@@ -22,6 +22,8 @@ export type CartLine = {
   sku: string;
   weight: number;
   qty: number;
+  /** Units available when the line was added, so checkout cannot oversell. */
+  stock?: number;
 };
 
 type CartContextValue = {
@@ -97,10 +99,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const addPart = useCallback(
     (part: Part, qty = 1) => {
+      if (part.stock <= 0) return;
       setLines((prev) => {
         const existing = prev.find((l) => l.id === part.id);
         if (existing) {
-          return prev.map((l) => (l.id === part.id ? { ...l, qty: l.qty + qty } : l));
+          const nextQty = Math.min(existing.qty + qty, part.stock);
+          return prev.map((l) =>
+            l.id === part.id ? { ...l, qty: nextQty, stock: part.stock } : l,
+          );
         }
         return [
           ...prev,
@@ -113,7 +119,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
             image: part.image,
             sku: part.sku,
             weight: part.weight,
-            qty,
+            qty: Math.min(qty, part.stock),
+            stock: part.stock,
           },
         ];
       });
@@ -125,10 +132,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const addEngine = useCallback(
     (engine: Engine) => {
+      if (engine.stock <= 0) return;
       setLines((prev) => {
         const existing = prev.find((l) => l.id === engine.id);
         if (existing) {
-          return prev.map((l) => (l.id === engine.id ? { ...l, qty: l.qty + 1 } : l));
+          return prev.map((l) =>
+            l.id === engine.id
+              ? { ...l, qty: Math.min(l.qty + 1, engine.stock), stock: engine.stock }
+              : l,
+          );
         }
         return [
           ...prev,
@@ -142,6 +154,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
             sku: engine.id.toUpperCase(),
             weight: engine.weight,
             qty: 1,
+            stock: engine.stock,
           },
         ];
       });
@@ -155,7 +168,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setLines((prev) =>
       qty <= 0
         ? prev.filter((l) => l.id !== id)
-        : prev.map((l) => (l.id === id ? { ...l, qty } : l)),
+        : prev.map((l) =>
+            l.id === id ? { ...l, qty: l.stock ? Math.min(qty, l.stock) : qty } : l,
+          ),
     );
   }, []);
 

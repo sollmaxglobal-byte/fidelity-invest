@@ -5,6 +5,9 @@ import { catalog, totalProducts } from "@/data/catalog";
 import { categories } from "@/data/site";
 import { engines } from "@/data/engines";
 import { useCurrency } from "@/lib/currency";
+import { useCustomProducts } from "@/lib/site-content";
+import { useHiddenProductIds } from "@/lib/product-overrides";
+import { customAsPart, productMatchesQuery } from "@/lib/product-catalog";
 
 const MAX_PER_GROUP = 5;
 
@@ -38,15 +41,18 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
   }, [open, onClose]);
 
   const term = q.trim().toLowerCase();
+  const hidden = useHiddenProductIds();
 
   const matches = useMemo(() => {
     if (term.length < 2) return [];
-    return catalog.filter((part) =>
-      `${part.name} ${part.sku} ${part.brand} ${part.subcategoryLabel}`
-        .toLowerCase()
-        .includes(term),
+    return catalog.filter(
+      (part) =>
+        !hidden.has(part.id) &&
+        `${part.name} ${part.sku} ${part.brand} ${part.subcategoryLabel}`
+          .toLowerCase()
+          .includes(term),
     );
-  }, [term]);
+  }, [term, hidden]);
 
   const groups = useMemo(() => {
     const buckets = new Map<string, typeof matches>();
@@ -63,9 +69,12 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
   const engineMatches = useMemo(() => {
     if (term.length < 2) return [];
     return engines
-      .filter((engine) => `${engine.title} ${engine.brand}`.toLowerCase().includes(term))
+      .filter(
+        (engine) =>
+          !hidden.has(engine.id) && `${engine.title} ${engine.brand}`.toLowerCase().includes(term),
+      )
       .slice(0, 4);
-  }, [term]);
+  }, [term, hidden]);
 
   const categoryMatches = useMemo(() => {
     if (term.length < 2) return [];
@@ -73,6 +82,12 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
       `${category.name} ${category.description}`.toLowerCase().includes(term),
     );
   }, [term]);
+
+  const customProducts = useCustomProducts();
+  const customMatches = useMemo(() => {
+    if (term.length < 2) return [];
+    return customProducts.filter((product) => productMatchesQuery(product, term)).slice(0, 5);
+  }, [customProducts, term]);
 
   if (!open) return null;
 
@@ -144,7 +159,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
             </div>
           ) : (
             <div className="space-y-8">
-              {matches.length === 0 && engineMatches.length === 0 && (
+              {matches.length === 0 && engineMatches.length === 0 && customMatches.length === 0 && (
                 <div className="border border-slate-200 p-8 text-center">
                   <p className="text-sm text-slate-600">
                     No products match “{q.trim()}”. Try a part number, a brand or a system name.
@@ -231,6 +246,52 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                 </section>
               ))}
 
+              {customMatches.length > 0 && (
+                <section>
+                  <div className="flex items-center gap-3">
+                    <span className="tech-label">Warehouse listings</span>
+                    <span className="h-px flex-1 bg-slate-200" />
+                  </div>
+                  <div className="mt-2 divide-y divide-slate-100">
+                    {customMatches.map((product) => {
+                      const part = customAsPart(product);
+                      return (
+                        <Link
+                          key={product.id}
+                          to="/product/$slug"
+                          params={{ slug: product.slug }}
+                          onClick={onClose}
+                          className="flex items-center gap-3 py-2.5 transition hover:text-cyan"
+                        >
+                          <img
+                            src={part.image}
+                            alt=""
+                            className="h-10 w-10 shrink-0 border border-slate-200 object-cover"
+                          />
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-[13px] text-slate-700">
+                              {product.name}
+                            </span>
+                            <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-[0.1em] text-slate-400">
+                              {[
+                                product.brand,
+                                product.sku && `SKU ${product.sku}`,
+                                product.part_number && `P/N ${product.part_number}`,
+                              ]
+                                .filter(Boolean)
+                                .join(" · ")}
+                            </span>
+                          </span>
+                          <span className="shrink-0 font-mono text-[11px] text-slate-800">
+                            {money(part.price)}
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
               {engineMatches.length > 0 && (
                 <section>
                   <div className="flex items-center gap-3">
@@ -281,7 +342,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
           <span className="ml-auto">
             {term.length < 2
               ? "Type at least 2 characters"
-              : `${matches.length + engineMatches.length} matches`}
+              : `${matches.length + engineMatches.length + customMatches.length} matches`}
           </span>
         </div>
       </div>

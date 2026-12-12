@@ -5,16 +5,21 @@ import {
   discountIsLive,
   loadCustomProducts,
   loadDiscounts,
+  loadProductRedirects,
   loadSettings,
   type CustomProduct,
   type Discount,
+  type ProductRedirect,
+  type ProductType,
   type StoreSettings,
 } from "@/lib/admin-data";
+import { isListed, isPublished } from "@/lib/product-catalog";
 
 type SiteContent = {
   settings: StoreSettings;
   discounts: Discount[];
   products: CustomProduct[];
+  redirects: ProductRedirect[];
   refresh: () => void;
 };
 
@@ -22,6 +27,7 @@ const SiteContentContext = createContext<SiteContent>({
   settings: defaultSettings,
   discounts: [],
   products: [],
+  redirects: [],
   refresh: () => {},
 });
 
@@ -34,16 +40,18 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<StoreSettings>(defaultSettings);
   const [discounts, setDiscounts] = useState<Discount[]>([]);
   const [products, setProducts] = useState<CustomProduct[]>([]);
+  const [redirects, setRedirects] = useState<ProductRedirect[]>([]);
   const [nonce, setNonce] = useState(0);
 
   useEffect(() => {
     let active = true;
-    Promise.all([loadSettings(), loadDiscounts(), loadCustomProducts()])
-      .then(([nextSettings, nextDiscounts, nextProducts]) => {
+    Promise.all([loadSettings(), loadDiscounts(), loadCustomProducts(), loadProductRedirects()])
+      .then(([nextSettings, nextDiscounts, nextProducts, nextRedirects]) => {
         if (!active) return;
         setSettings(nextSettings);
         setDiscounts(nextDiscounts);
         setProducts(nextProducts);
+        setRedirects(nextRedirects);
       })
       .catch(() => {
         /* keep the defaults */
@@ -54,8 +62,14 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
   }, [nonce]);
 
   const value = useMemo<SiteContent>(
-    () => ({ settings, discounts, products, refresh: () => setNonce((n) => n + 1) }),
-    [settings, discounts, products],
+    () => ({
+      settings,
+      discounts,
+      products,
+      redirects,
+      refresh: () => setNonce((n) => n + 1),
+    }),
+    [settings, discounts, products, redirects],
   );
 
   return <SiteContentContext.Provider value={value}>{children}</SiteContentContext.Provider>;
@@ -78,10 +92,62 @@ export function useHomeDiscount(): Discount | null {
   );
 }
 
-/** Products added from the admin panel, visible ones only. */
+/** Products added from the admin panel that should appear in public listings. */
 export function useCustomProducts(): CustomProduct[] {
   const { products } = useContext(SiteContentContext);
-  return useMemo(() => products.filter((product) => product.visible), [products]);
+  return useMemo(() => products.filter(isListed), [products]);
+}
+
+/** Every product the signed-in user can see — admins also get drafts and archives. */
+export function useAllCustomProducts(): CustomProduct[] {
+  return useContext(SiteContentContext).products;
+}
+
+export function useProductsOfType(type: ProductType): CustomProduct[] {
+  const products = useCustomProducts();
+  return useMemo(
+    () => products.filter((product) => product.product_type === type),
+    [products, type],
+  );
+}
+
+export function useTopSellerProducts(): CustomProduct[] {
+  const products = useCustomProducts();
+  return useMemo(() => products.filter((product) => product.top_seller), [products]);
+}
+
+export function useUsedInventoryProducts(): CustomProduct[] {
+  const products = useCustomProducts();
+  return useMemo(() => products.filter((product) => product.used_inventory), [products]);
+}
+
+export function useCustomProductBySlug(slug: string): {
+  product: CustomProduct | undefined;
+  redirectedFrom: string | null;
+} {
+  const { products, redirects } = useContext(SiteContentContext);
+  return useMemo(() => {
+    const direct = products.find((product) => product.slug === slug);
+    if (direct) return { product: direct, redirectedFrom: null };
+    const redirect = redirects.find((entry) => entry.slug === slug);
+    if (!redirect) return { product: undefined, redirectedFrom: null };
+    const target = products.find((product) => product.id === redirect.product_id);
+    return { product: target, redirectedFrom: target ? slug : null };
+  }, [products, redirects, slug]);
+}
+
+export function useRelatedProducts(slugs: string[]): CustomProduct[] {
+  const products = useCustomProducts();
+  return useMemo(() => {
+    const wanted = slugs.map((slug) => slug.toLowerCase());
+    return products.filter((product) => wanted.includes(product.slug.toLowerCase()));
+  }, [products, slugs]);
+}
+
+/** Published products only — used for sitemap and counts. */
+export function usePublishedProducts(): CustomProduct[] {
+  const { products } = useContext(SiteContentContext);
+  return useMemo(() => products.filter(isPublished), [products]);
 }
 
 function onlyDigits(value: string): string {

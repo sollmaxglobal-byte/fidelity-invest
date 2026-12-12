@@ -2,6 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Phone } from "lucide-react";
 import { PageHero } from "@/components/store/PageParts";
 import { NewOutboardCard } from "@/components/store/NewOutboardCard";
+import { EngineCard } from "@/components/store/ProductCard";
+import { useProductsOfType } from "@/lib/site-content";
+import { customAsEngine } from "@/lib/product-catalog";
 import { storeInfo } from "@/data/site";
 import {
   newOutboardBrandBySlug,
@@ -62,6 +65,9 @@ function NewOutboardsPage() {
   const activeCategory = category ? newOutboardCategoryBySlug(category) : undefined;
   const activeSub = activeCategory ? newOutboardSubBySlug(category, sub) : undefined;
   const list = newOutboardModelsIn(brand, category, sub);
+  const customNewMotors = useProductsOfType("outboard-motor").filter(
+    (product) => product.condition?.toLowerCase() === "new",
+  );
 
   const quoteDetails = [
     activeBrand ? `${activeBrand.name} outboard` : "New outboard motor",
@@ -447,6 +453,27 @@ function NewOutboardsPage() {
           </ol>
         </div>
       </section>
+
+      {customNewMotors.length > 0 && (
+        <section className="mx-auto max-w-[1440px] px-4 pb-14 lg:px-8 lg:pb-20">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span className="tech-label">Also in stock</span>
+              <h2 className="mt-2 font-display text-[clamp(1.5rem,2.6vw,2.1rem)]">
+                New motors ready to ship
+              </h2>
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+              {customNewMotors.length} listing{customNewMotors.length === 1 ? "" : "s"}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+            {customNewMotors.map((product) => (
+              <EngineCard key={product.id} engine={customAsEngine(product)} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

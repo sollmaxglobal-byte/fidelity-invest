@@ -1,10 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { ArrowRight, Ship, Truck } from "lucide-react";
-import { boats, boatCategories, boatCategoryBySlug, boatCategoryCount } from "@/data/boats";
+import { boats, boatCategories, boatCategoryBySlug } from "@/data/boats";
 import { BoatCard } from "@/components/store/BoatCard";
 import { BoatShowcaseSlider } from "@/components/store/BoatShowcaseSlider";
 import { Breadcrumbs } from "@/components/store/PageParts";
+import { useProductsOfType } from "@/lib/site-content";
+import { useHiddenProductIds } from "@/lib/product-overrides";
+import { customAsBoat } from "@/lib/product-catalog";
 
 export const Route = createFileRoute("/boats/")({
   validateSearch: (
@@ -37,13 +40,20 @@ const conditionOptions = [
 function BoatsPage() {
   const { type, condition } = Route.useSearch();
   const activeCategory = type ? boatCategoryBySlug(type) : undefined;
+  const customBoats = useProductsOfType("boat");
+  const hidden = useHiddenProductIds();
+
+  const allBoats = useMemo(
+    () => [...boats, ...customBoats.map(customAsBoat)].filter((boat) => !hidden.has(boat.id)),
+    [customBoats, hidden],
+  );
 
   const list = useMemo(
     () =>
-      boats.filter(
+      allBoats.filter(
         (boat) => (!type || boat.category === type) && (!condition || boat.condition === condition),
       ),
-    [type, condition],
+    [allBoats, type, condition],
   );
 
   const requestDetails = activeCategory
@@ -79,7 +89,7 @@ function BoatsPage() {
                   Request a Boat <ArrowRight className="h-4 w-4" />
                 </Link>
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
-                  {boats.length} boats listed · pickup &amp; freight
+                  {allBoats.length} boats listed · pickup &amp; freight
                 </span>
               </div>
             </div>
@@ -103,10 +113,10 @@ function BoatsPage() {
                   : "border-slate-200 text-slate-500 hover:border-slate-300 hover:text-slate-800"
               }`}
             >
-              All types · {boats.length}
+              All types · {allBoats.length}
             </Link>
             {boatCategories.map((category) => {
-              const count = boatCategoryCount(category.slug);
+              const count = allBoats.filter((boat) => boat.category === category.slug).length;
               const active = activeCategory?.slug === category.slug;
               return count > 0 ? (
                 <Link
@@ -152,7 +162,7 @@ function BoatsPage() {
               </Link>
             ))}
             <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
-              {list.length} of {boats.length} boats
+              {list.length} of {allBoats.length} boats
             </span>
           </div>
         </div>
