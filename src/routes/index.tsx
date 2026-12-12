@@ -17,6 +17,7 @@ import { PartCard, EngineCard } from "@/components/store/ProductCard";
 import { CatalogSearchForm } from "@/components/store/SearchBar";
 import { SaleBanner } from "@/components/store/SaleBanner";
 import { BoatCategoryTileSlider } from "@/components/store/BoatCategoryTileSlider";
+import { HeroMediaSlider } from "@/components/store/HeroMediaSlider";
 import { CustomProductsStrip } from "@/components/store/CustomProductsStrip";
 
 export const Route = createFileRoute("/")({
@@ -86,22 +87,7 @@ function Hero() {
             </p>
           </div>
 
-          <figure className="relative overflow-hidden rounded-xl border border-white/15 shadow-2xl shadow-black/40 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            <img
-              src="/hero/outboard-motor.jpg"
-              alt="Four-stroke outboard motor rigged on a boat transom"
-              loading="eager"
-              className="aspect-[4/5] w-full object-cover object-center"
-            />
-            <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-[#0b1724]/90 via-[#0b1724]/40 to-transparent px-4 pb-3 pt-12">
-              <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/85">
-                Four-stroke outboards · 2.5–425 HP
-              </span>
-              <span className="rounded bg-white/15 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-white">
-                New &amp; used
-              </span>
-            </figcaption>
-          </figure>
+          <HeroMediaSlider className="lg:col-start-2 lg:row-span-2 lg:row-start-1" />
 
           <div className="lg:col-start-1 lg:row-start-2">
             <div className="flex flex-wrap items-center gap-3">
