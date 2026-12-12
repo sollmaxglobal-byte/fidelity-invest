@@ -5,6 +5,7 @@ import { engines } from "@/data/engines";
 import { EngineCard } from "@/components/store/ProductCard";
 import { PageHero } from "@/components/store/PageParts";
 import { useProductsOfType } from "@/lib/site-content";
+import { useHiddenProductIds } from "@/lib/product-overrides";
 import { customAsEngine } from "@/lib/product-catalog";
 
 export const Route = createFileRoute("/used-outboard-engines")({
@@ -79,14 +80,16 @@ function UsedEnginesPage() {
   const [shaft, setShaft] = useState("all");
   const [sort, setSort] = useState("featured");
   const customMotors = useProductsOfType("outboard-motor");
+  const hidden = useHiddenProductIds();
   const allEngines = useMemo(
-    () => [
-      ...engines,
-      ...customMotors
-        .filter((product) => product.condition?.toLowerCase() !== "new")
-        .map(customAsEngine),
-    ],
-    [customMotors],
+    () =>
+      [
+        ...engines,
+        ...customMotors
+          .filter((product) => product.condition?.toLowerCase() !== "new")
+          .map(customAsEngine),
+      ].filter((engine) => !hidden.has(engine.id)),
+    [customMotors, hidden],
   );
 
   const brandOptions = useMemo(

@@ -1,10 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import {
-  boatPartCategories,
-  boatParts,
-  boatPartsInCategory,
-} from "@/data/boatParts";
+import { boatPartCategories, boatParts, boatPartsInCategory } from "@/data/boatParts";
 import { PartCard } from "@/components/store/ProductCard";
 import { CategoryIcon } from "@/components/store/Brand";
 import { PageHero } from "@/components/store/PageParts";

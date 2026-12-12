@@ -8,6 +8,7 @@ import { PartCard, EngineCard } from "@/components/store/ProductCard";
 import { Breadcrumbs } from "@/components/store/PageParts";
 import { CatalogSearchForm } from "@/components/store/SearchBar";
 import { useCustomProducts } from "@/lib/site-content";
+import { useHiddenProductIds } from "@/lib/product-overrides";
 import { customAsPart, productMatchesQuery } from "@/lib/product-catalog";
 
 export const Route = createFileRoute("/search")({
@@ -36,14 +37,17 @@ function SearchPage() {
   const hpValue = Number(hp) || 0;
   const brandTerm = brand.trim();
 
+  const hidden = useHiddenProductIds();
+
   const partResults = useMemo(() => {
     if (term.length < 2 && !brandTerm) return [];
     return catalog.filter((part) => {
+      if (hidden.has(part.id)) return false;
       const haystack =
         `${part.name} ${part.sku} ${part.brand} ${part.subcategoryLabel} ${part.category}`.toLowerCase();
       return (term.length < 2 || haystack.includes(term)) && matchesBrand(part.brand, brandTerm);
     });
-  }, [term, brandTerm]);
+  }, [term, brandTerm, hidden]);
 
   const partGroups = useMemo(() => {
     const buckets = new Map<string, typeof partResults>();
@@ -60,12 +64,13 @@ function SearchPage() {
   const engineResults = useMemo(() => {
     if (term.length < 2 && !brandTerm && !hpValue) return [];
     return engines.filter((engine) => {
+      if (hidden.has(engine.id)) return false;
       const haystack = `${engine.title} ${engine.brand}`.toLowerCase();
       const matchesTerm = term.length < 2 || haystack.includes(term);
       const matchesHp = !hpValue || Math.round(Number(engine.hp)) === Math.round(hpValue);
       return matchesTerm && matchesHp && matchesBrand(engine.brand, brandTerm);
     });
-  }, [term, brandTerm, hpValue]);
+  }, [term, brandTerm, hpValue, hidden]);
 
   const customProducts = useCustomProducts();
   const customResults = useMemo(() => {

@@ -6,6 +6,7 @@ import { categories } from "@/data/site";
 import { engines } from "@/data/engines";
 import { useCurrency } from "@/lib/currency";
 import { useCustomProducts } from "@/lib/site-content";
+import { useHiddenProductIds } from "@/lib/product-overrides";
 import { customAsPart, productMatchesQuery } from "@/lib/product-catalog";
 
 const MAX_PER_GROUP = 5;
@@ -40,15 +41,18 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
   }, [open, onClose]);
 
   const term = q.trim().toLowerCase();
+  const hidden = useHiddenProductIds();
 
   const matches = useMemo(() => {
     if (term.length < 2) return [];
-    return catalog.filter((part) =>
-      `${part.name} ${part.sku} ${part.brand} ${part.subcategoryLabel}`
-        .toLowerCase()
-        .includes(term),
+    return catalog.filter(
+      (part) =>
+        !hidden.has(part.id) &&
+        `${part.name} ${part.sku} ${part.brand} ${part.subcategoryLabel}`
+          .toLowerCase()
+          .includes(term),
     );
-  }, [term]);
+  }, [term, hidden]);
 
   const groups = useMemo(() => {
     const buckets = new Map<string, typeof matches>();
@@ -65,9 +69,12 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
   const engineMatches = useMemo(() => {
     if (term.length < 2) return [];
     return engines
-      .filter((engine) => `${engine.title} ${engine.brand}`.toLowerCase().includes(term))
+      .filter(
+        (engine) =>
+          !hidden.has(engine.id) && `${engine.title} ${engine.brand}`.toLowerCase().includes(term),
+      )
       .slice(0, 4);
-  }, [term]);
+  }, [term, hidden]);
 
   const categoryMatches = useMemo(() => {
     if (term.length < 2) return [];

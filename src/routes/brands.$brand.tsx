@@ -7,6 +7,7 @@ import { CategoryIcon } from "@/components/store/Brand";
 import { PartCard } from "@/components/store/ProductCard";
 import { PageHero, Prose } from "@/components/store/PageParts";
 import { useCustomProducts } from "@/lib/site-content";
+import { useHiddenProductIds } from "@/lib/product-overrides";
 import { customAsPart } from "@/lib/product-catalog";
 
 export const Route = createFileRoute("/brands/$brand")({
@@ -32,6 +33,7 @@ function BrandPage() {
   const brand = brandBySlug(slug);
   const [visible, setVisible] = useState(12);
   const customProducts = useCustomProducts();
+  const hidden = useHiddenProductIds();
   const brandParts = useMemo(() => {
     if (!brand) return [];
     const name = brand.name.toLowerCase();
@@ -48,8 +50,8 @@ function BrandPage() {
         );
       })
       .map(customAsPart);
-    return [...partsOfBrand(slug), ...extra];
-  }, [brand, customProducts, slug]);
+    return [...partsOfBrand(slug), ...extra].filter((part) => !hidden.has(part.id));
+  }, [brand, customProducts, slug, hidden]);
   if (!brand) throw notFound();
 
   const copy: Record<string, string> = {

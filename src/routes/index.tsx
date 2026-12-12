@@ -11,6 +11,7 @@ import {
   useUsedInventoryProducts,
   useWarehouses,
 } from "@/lib/site-content";
+import { useHiddenProductIds } from "@/lib/product-overrides";
 import { customAsEngine, customAsPart } from "@/lib/product-catalog";
 import { PartCard, EngineCard } from "@/components/store/ProductCard";
 import { CatalogSearchForm } from "@/components/store/SearchBar";
@@ -334,17 +335,19 @@ function StorySection() {
 
 function TopSellers() {
   const topCustom = useTopSellerProducts();
+  const hidden = useHiddenProductIds();
   const chosen = [
     parts.find((p) => p.id === "p7134"),
     parts.find((p) => p.id === "p7140"),
     parts.find((p) => p.id === "p7333"),
     parts.find((p) => p.id === "p7401"),
-  ].filter(Boolean);
+  ].filter((part) => part !== undefined && !hidden.has(part.id));
+  const visibleParts = parts.filter((part) => !hidden.has(part.id));
   const list = topCustom.length
     ? topCustom.slice(0, 4).map(customAsPart)
     : chosen.length === 4
       ? chosen
-      : parts.slice(0, 4);
+      : visibleParts.slice(0, 4);
 
   return (
     <section className="mx-auto max-w-[1440px] px-4 py-14 lg:px-8 lg:py-20">
@@ -429,8 +432,10 @@ function PromoGrid() {
 
 function UsedEngineStrip() {
   const usedCustom = useUsedInventoryProducts();
-  const list = [...usedCustom.map(customAsEngine), ...engines].slice(0, 4);
-  const engineTotal = engines.length + usedCustom.length;
+  const hidden = useHiddenProductIds();
+  const visibleEngines = engines.filter((engine) => !hidden.has(engine.id));
+  const list = [...usedCustom.map(customAsEngine), ...visibleEngines].slice(0, 4);
+  const engineTotal = visibleEngines.length + usedCustom.length;
 
   return (
     <section className="mx-auto max-w-[1440px] px-4 py-14 lg:px-8 lg:py-20">

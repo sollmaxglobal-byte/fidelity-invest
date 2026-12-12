@@ -6,6 +6,7 @@ import { BoatCard } from "@/components/store/BoatCard";
 import { BoatShowcaseSlider } from "@/components/store/BoatShowcaseSlider";
 import { Breadcrumbs } from "@/components/store/PageParts";
 import { useProductsOfType } from "@/lib/site-content";
+import { useHiddenProductIds } from "@/lib/product-overrides";
 import { customAsBoat } from "@/lib/product-catalog";
 
 export const Route = createFileRoute("/boats/")({
@@ -40,8 +41,12 @@ function BoatsPage() {
   const { type, condition } = Route.useSearch();
   const activeCategory = type ? boatCategoryBySlug(type) : undefined;
   const customBoats = useProductsOfType("boat");
+  const hidden = useHiddenProductIds();
 
-  const allBoats = useMemo(() => [...boats, ...customBoats.map(customAsBoat)], [customBoats]);
+  const allBoats = useMemo(
+    () => [...boats, ...customBoats.map(customAsBoat)].filter((boat) => !hidden.has(boat.id)),
+    [customBoats, hidden],
+  );
 
   const list = useMemo(
     () =>
