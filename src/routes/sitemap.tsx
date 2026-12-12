@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { boatCategories } from "@/data/boats";
 import { categories, outboardBrands, sterndriveBrands } from "@/data/site";
 import { PageHero } from "@/components/store/PageParts";
+import { usePublishedProducts } from "@/lib/site-content";
 
 export const Route = createFileRoute("/sitemap")({
   head: () => ({
@@ -92,6 +93,8 @@ function LinkList({ title, entries }: { title: string; entries: Entry[] }) {
 }
 
 function SitemapPage() {
+  const products = usePublishedProducts();
+
   return (
     <div>
       <PageHero
@@ -161,6 +164,25 @@ function SitemapPage() {
             ))}
           </ul>
         </div>
+
+        {products.length > 0 && (
+          <div className="mt-4 border border-slate-200 bg-white p-6">
+            <p className="tech-label">Product listings</p>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((product) => (
+                <li key={product.id}>
+                  <Link
+                    to="/product/$slug"
+                    params={{ slug: product.slug }}
+                    className="text-[13.5px] text-slate-700 transition hover:text-cyan"
+                  >
+                    {product.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div
           id="credits"

@@ -1,11 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { brandBySlug, categories, storeInfo } from "@/data/site";
 import { partsOfBrand } from "@/data/catalog";
 import { CategoryIcon } from "@/components/store/Brand";
 import { PartCard } from "@/components/store/ProductCard";
 import { PageHero, Prose } from "@/components/store/PageParts";
+import { useCustomProducts } from "@/lib/site-content";
+import { customAsPart } from "@/lib/product-catalog";
 
 export const Route = createFileRoute("/brands/$brand")({
   head: ({ params }) => {
@@ -15,7 +17,9 @@ export const Route = createFileRoute("/brands/$brand")({
         { title: `${brand?.name ?? "Outboard"} Parts — outboardmotorsandboatparts` },
         {
           name: "description",
-          content: brand?.blurb ?? "Shop outboard motor parts by manufacturer at outboardmotorsandboatparts.",
+          content:
+            brand?.blurb ??
+            "Shop outboard motor parts by manufacturer at outboardmotorsandboatparts.",
         },
       ],
     };
@@ -27,9 +31,26 @@ function BrandPage() {
   const { brand: slug } = Route.useParams();
   const brand = brandBySlug(slug);
   const [visible, setVisible] = useState(12);
+  const customProducts = useCustomProducts();
+  const brandParts = useMemo(() => {
+    if (!brand) return [];
+    const name = brand.name.toLowerCase();
+    const extra = customProducts
+      .filter((product) => {
+        const value = (product.brand ?? "").toLowerCase();
+        if (!value) return false;
+        return (
+          value.includes(name) ||
+          name.includes(value) ||
+          brand.match.some(
+            (entry) => entry.toLowerCase() === value || entry.toLowerCase().includes(value),
+          )
+        );
+      })
+      .map(customAsPart);
+    return [...partsOfBrand(slug), ...extra];
+  }, [brand, customProducts, slug]);
   if (!brand) throw notFound();
-
-  const brandParts = partsOfBrand(slug);
 
   const copy: Record<string, string> = {
     "mercury-mariner":

@@ -1,5 +1,5 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
 import { Check, Minus, Plus, ShieldCheck, Truck, Wrench } from "lucide-react";
 import { catalogById, partsInCategory, partsInSubcategory, type CatalogPart } from "@/data/catalog";
 import {
@@ -13,7 +13,7 @@ import { categoryBySlug, storeInfo } from "@/data/site";
 import { useCart, useFitment } from "@/lib/store";
 import { useCurrency } from "@/lib/currency";
 import { useProductOverride } from "@/lib/product-overrides";
-import { useCustomProducts } from "@/lib/site-content";
+import { useCustomProductBySlug } from "@/lib/site-content";
 import { CustomProductView } from "@/components/store/CustomProductView";
 import { Breadcrumbs } from "@/components/store/PageParts";
 import { PartCard, EngineCard, PartRow } from "@/components/store/ProductCard";
@@ -47,12 +47,19 @@ export const Route = createFileRoute("/product/$slug")({
 
 function ProductPage() {
   const { slug } = Route.useParams();
+  const navigate = useNavigate();
   const engine = slug.startsWith("engine-")
     ? engines.find((e) => e.slug === slug.slice(7))
     : undefined;
   const part = !engine ? catalogById.get(slug) : undefined;
   const boatPart = !engine && !part ? boatPartById.get(slug) : undefined;
-  const custom = useCustomProducts().find((entry) => entry.slug === slug);
+  const { product: custom, redirectedFrom } = useCustomProductBySlug(slug);
+
+  useEffect(() => {
+    if (redirectedFrom && custom) {
+      navigate({ to: "/product/$slug", params: { slug: custom.slug }, replace: true });
+    }
+  }, [redirectedFrom, custom, navigate]);
 
   if (!part && !engine && !boatPart && !custom) throw notFound();
   if (!part && !engine && !boatPart && custom) return <CustomProductView product={custom} />;
@@ -430,8 +437,8 @@ function PartDetail({ part }: { part: CatalogPart }) {
                   <div className="space-y-3">
                     <p>
                       {part.name} is a {part.oem ? "genuine OEM" : "premium aftermarket"} component
-                      for {part.brand} marine engines, supplied by outboardmotorsandboatparts.
-                      Every unit is checked against the manufacturer's part number before dispatch.
+                      for {part.brand} marine engines, supplied by outboardmotorsandboatparts. Every
+                      unit is checked against the manufacturer's part number before dispatch.
                     </p>
                     <p>
                       Confirm your engine's model and serial number before ordering. Our team can
@@ -684,9 +691,9 @@ function EngineDetail({ engine }: { engine: (typeof engines)[number] }) {
                 content: (
                   <div className="space-y-3">
                     <p>
-                      Freight shipping is available from outboardmotorsandboatparts in
-                      Scottsville, Kentucky. Use the freight calculator for an estimate, or contact
-                      us for a firm quote.
+                      Freight shipping is available from outboardmotorsandboatparts in Scottsville,
+                      Kentucky. Use the freight calculator for an estimate, or contact us for a firm
+                      quote.
                     </p>
                   </div>
                 ),
@@ -830,8 +837,8 @@ function BoatPartDetail({ part }: { part: BoatPart }) {
                 content: (
                   <div className="space-y-3">
                     <p>
-                      {part.name} is a new boat component supplied by outboardmotorsandboatparts
-                      for {category?.name.toLowerCase() ?? "boat"} applications.
+                      {part.name} is a new boat component supplied by outboardmotorsandboatparts for{" "}
+                      {category?.name.toLowerCase() ?? "boat"} applications.
                     </p>
                     <p>
                       Check the measurements and mounting pattern above against your boat before

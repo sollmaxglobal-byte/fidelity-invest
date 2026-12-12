@@ -10,7 +10,6 @@ import {
   Mail,
   MessageSquare,
   Package,
-  PackagePlus,
   Percent,
   Settings2,
   ShieldCheck,
@@ -22,12 +21,11 @@ import { Logo } from "@/components/store/Brand";
 import { ProductRequests } from "@/components/admin/ProductRequests";
 import { Orders } from "@/components/admin/Orders";
 import { Overview } from "@/components/admin/Overview";
-import { Products } from "@/components/admin/Products";
+import { ProductManager } from "@/components/admin/ProductManager";
 import { Gateways } from "@/components/admin/Gateways";
 import { SiteSettings } from "@/components/admin/SiteSettings";
 import { Messages } from "@/components/admin/Messages";
 import { Discounts } from "@/components/admin/Discounts";
-import { CustomProducts } from "@/components/admin/CustomProducts";
 import { Emails } from "@/components/admin/Emails";
 
 export const Route = createFileRoute("/admin")({
@@ -188,8 +186,7 @@ const TABS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "orders", label: "Orders", icon: ShoppingCart },
   { id: "emails", label: "Emails", icon: Mail },
-  { id: "products", label: "Catalogue", icon: Package },
-  { id: "custom", label: "New products", icon: PackagePlus },
+  { id: "products", label: "Products", icon: Package },
   { id: "discounts", label: "Discounts", icon: Percent },
   { id: "messages", label: "Messages", icon: MessageSquare },
   { id: "settings", label: "Site settings", icon: Settings2 },
@@ -265,8 +262,7 @@ function AdminWorkspace({ email }: { email: string }) {
           {tab === "overview" && <Overview onOpenTab={selectTab} />}
           {tab === "orders" && <Orders />}
           {tab === "emails" && <Emails />}
-          {tab === "products" && <Products />}
-          {tab === "custom" && <CustomProducts />}
+          {tab === "products" && <ProductManager />}
           {tab === "discounts" && <Discounts />}
           {tab === "messages" && <Messages />}
           {tab === "settings" && <SiteSettings />}

@@ -4,6 +4,8 @@ import { ChevronDown, Truck } from "lucide-react";
 import { engines } from "@/data/engines";
 import { EngineCard } from "@/components/store/ProductCard";
 import { PageHero } from "@/components/store/PageParts";
+import { useProductsOfType } from "@/lib/site-content";
+import { customAsEngine } from "@/lib/product-catalog";
 
 export const Route = createFileRoute("/used-outboard-engines")({
   head: () => ({
@@ -76,17 +78,27 @@ function UsedEnginesPage() {
   const [year, setYear] = useState("all");
   const [shaft, setShaft] = useState("all");
   const [sort, setSort] = useState("featured");
+  const customMotors = useProductsOfType("outboard-motor");
+  const allEngines = useMemo(
+    () => [
+      ...engines,
+      ...customMotors
+        .filter((product) => product.condition?.toLowerCase() !== "new")
+        .map(customAsEngine),
+    ],
+    [customMotors],
+  );
 
   const brandOptions = useMemo(
     () => [
       { id: "all", label: "All brands" },
-      ...Array.from(new Set(engines.map((e) => e.brand))).map((b) => ({ id: b, label: b })),
+      ...Array.from(new Set(allEngines.map((e) => e.brand))).map((b) => ({ id: b, label: b })),
     ],
-    [],
+    [allEngines],
   );
 
   const yearOptions = useMemo(() => {
-    const years = Array.from(new Set(engines.map((e) => e.year).filter((y) => y > 0))).sort(
+    const years = Array.from(new Set(allEngines.map((e) => e.year).filter((y) => y > 0))).sort(
       (a, b) => b - a,
     );
     return [
@@ -94,25 +106,26 @@ function UsedEnginesPage() {
       { id: "new", label: "New (no year)" },
       ...years.map((y) => ({ id: String(y), label: String(y) })),
     ];
-  }, []);
+  }, [allEngines]);
 
   const shaftOptions = useMemo(
     () => [
       { id: "all", label: "All lengths" },
-      ...Array.from(new Set(engines.map((e) => e.shaft)))
+      ...Array.from(new Set(allEngines.map((e) => e.shaft).filter(Boolean)))
         .sort((a, b) => parseInt(a, 10) - parseInt(b, 10))
         .map((s) => ({ id: s, label: shaftLabel(s) })),
     ],
-    [],
+    [allEngines],
   );
 
   const list = useMemo(() => {
-    let out = engines.filter((e) => (brand === "all" ? true : e.brand === brand));
+    let out = allEngines.filter((e) => (brand === "all" ? true : e.brand === brand));
     if (band !== "all") {
       const [min, max] = band.split("-").map(Number);
       out = out.filter((e) => e.hp >= min && e.hp <= max);
     }
-    if (stroke !== "all") out = out.filter((e) => e.stroke === stroke);
+    if (stroke !== "all")
+      out = out.filter((e) => e.stroke.toLowerCase().includes(stroke.toLowerCase()));
     if (shaft !== "all") out = out.filter((e) => e.shaft === shaft);
     if (year !== "all")
       out = out.filter((e) => (year === "new" ? e.year === 0 : e.year === Number(year)));
@@ -121,7 +134,7 @@ function UsedEnginesPage() {
     if (sort === "hp-desc") out = [...out].sort((a, b) => b.hp - a.hp);
     if (sort === "year-desc") out = [...out].sort((a, b) => b.year - a.year);
     return out;
-  }, [brand, band, stroke, shaft, year, sort]);
+  }, [allEngines, brand, band, stroke, shaft, year, sort]);
 
   return (
     <div>
@@ -135,14 +148,14 @@ function UsedEnginesPage() {
         }
         copy="Explore our current selection of inspected used Yamaha, Mercury, Suzuki, Johnson & Evinrude and Honda outboard motors. View detailed photos, compression readings, engine specifications and running videos when available."
         breadcrumbs={[{ label: "Used Outboard Engines" }]}
-        image={engines[0]?.images[0]}
+        image={allEngines[0]?.images[0]}
       >
         <div className="flex flex-wrap items-center gap-3">
           <Link to="/used-outboard-parts-request" className="btn-signal">
             Request a used part
           </Link>
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
-            {engines.length} engines in stock · sold as-is
+            {allEngines.length} engines in stock · sold as-is
           </span>
         </div>
       </PageHero>
@@ -158,7 +171,12 @@ function UsedEnginesPage() {
               onChange={setStroke}
               options={strokeOptions}
             />
-            <FilterSelect label="model year" value={year} onChange={setYear} options={yearOptions} />
+            <FilterSelect
+              label="model year"
+              value={year}
+              onChange={setYear}
+              options={yearOptions}
+            />
             <FilterSelect
               label="shaft length"
               value={shaft}
@@ -169,7 +187,7 @@ function UsedEnginesPage() {
 
           <div className="flex items-center gap-4">
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
-              {list.length} of {engines.length} items
+              {list.length} of {allEngines.length} items
             </span>
             <label className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
               Sort

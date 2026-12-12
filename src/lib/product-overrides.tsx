@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { loadProductOverrides, type ProductOverride } from "@/lib/admin-store";
 
 /**
@@ -37,4 +37,23 @@ export function ProductOverridesProvider({ children }: { children: ReactNode }) 
 export function useProductOverride(productId: string | undefined): ProductOverride | undefined {
   const overrides = useContext(ProductOverridesContext);
   return productId ? overrides.get(productId) : undefined;
+}
+
+/** Every override, for pages that need to filter unpublished catalogue items. */
+export function useProductOverrides(): Map<string, ProductOverride> {
+  return useContext(ProductOverridesContext);
+}
+
+/** Catalogue ids the admin has unpublished or archived. */
+export function useHiddenProductIds(): Set<string> {
+  const overrides = useContext(ProductOverridesContext);
+  return useMemo(
+    () =>
+      new Set(
+        [...overrides.values()]
+          .filter((override) => override.hidden)
+          .map((override) => override.product_id),
+      ),
+    [overrides],
+  );
 }

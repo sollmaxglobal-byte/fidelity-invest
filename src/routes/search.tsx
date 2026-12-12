@@ -7,6 +7,8 @@ import { engines } from "@/data/engines";
 import { PartCard, EngineCard } from "@/components/store/ProductCard";
 import { Breadcrumbs } from "@/components/store/PageParts";
 import { CatalogSearchForm } from "@/components/store/SearchBar";
+import { useCustomProducts } from "@/lib/site-content";
+import { customAsPart, productMatchesQuery } from "@/lib/product-catalog";
 
 export const Route = createFileRoute("/search")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -65,7 +67,21 @@ function SearchPage() {
     });
   }, [term, brandTerm, hpValue]);
 
-  const total = partResults.length + engineResults.length;
+  const customProducts = useCustomProducts();
+  const customResults = useMemo(() => {
+    if (term.length < 2 && !brandTerm) return [];
+    return customProducts.filter((product) => {
+      const matchesTerm = term.length < 2 || productMatchesQuery(product, term);
+      const productBrand = (product.brand ?? "").toLowerCase();
+      const matchesBrandFilter =
+        !brandTerm ||
+        productBrand.includes(brandTerm.toLowerCase()) ||
+        brandTerm.toLowerCase().includes(productBrand);
+      return matchesTerm && matchesBrandFilter;
+    });
+  }, [customProducts, term, brandTerm]);
+
+  const total = partResults.length + engineResults.length + customResults.length;
   const hasQuery = term.length >= 2 || Boolean(brandTerm) || Boolean(hpValue);
   const heading = term ? `Search results for “${q}”` : "Search results";
 
@@ -179,6 +195,21 @@ function SearchPage() {
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
             {engineResults.map((engine) => (
               <EngineCard key={engine.id} engine={engine} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {customResults.length > 0 && (
+        <section className="mt-12">
+          <div className="mb-4 flex items-center gap-3">
+            <span className="tech-label">Warehouse listings</span>
+            <span className="h-px flex-1 bg-slate-200" />
+            <span className="font-mono text-[10px] text-slate-400">{customResults.length}</span>
+          </div>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+            {customResults.slice(0, 12).map((product) => (
+              <PartCard key={product.id} part={customAsPart(product)} />
             ))}
           </div>
         </section>

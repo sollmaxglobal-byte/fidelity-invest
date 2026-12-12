@@ -1,24 +1,7 @@
 import { Sparkles } from "lucide-react";
 import { PartCard } from "@/components/store/ProductCard";
-import type { Part } from "@/data/parts";
 import { useCustomProducts } from "@/lib/site-content";
-import type { CustomProduct } from "@/lib/admin-data";
-
-/** Maps a product added in /admin onto the shape the storefront cards render. */
-export function customProductAsPart(product: CustomProduct): Part {
-  return {
-    id: product.slug,
-    name: product.name,
-    brand: product.brand || "Other",
-    price: Number(product.price),
-    image: product.image || "",
-    category: product.category,
-    sku: product.sku || product.slug.toUpperCase(),
-    weight: 0,
-    stock: product.stock,
-    oem: false,
-  };
-}
+import { customAsPart } from "@/lib/product-catalog";
 
 /** Homepage strip listing the products an administrator added by hand. */
 export function CustomProductsStrip() {
@@ -39,7 +22,7 @@ export function CustomProductsStrip() {
       </div>
       <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {products.slice(0, 8).map((product) => (
-          <PartCard key={product.id} part={customProductAsPart(product)} />
+          <PartCard key={product.id} part={customAsPart(product)} />
         ))}
       </div>
     </section>

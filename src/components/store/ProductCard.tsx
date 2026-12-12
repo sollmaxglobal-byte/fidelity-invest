@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, FileText, Plus } from "lucide-react";
 import type { Part } from "@/data/parts";
 import type { Engine } from "@/data/engines";
 import { useCart } from "@/lib/store";
@@ -12,16 +12,15 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
   const override = useProductOverride(part.id);
   const price = override?.price ?? part.price;
   const stock = override?.stock ?? part.stock;
+  const slug = part.slug ?? part.id;
+  const soldOut = stock <= 0;
+  const salePrice = part.salePrice ?? null;
+  const quoteOnly = part.cta === "quote";
 
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-0.5 hover:border-cyan/40 hover:shadow-lg hover:shadow-slate-900/5">
       <div className="relative overflow-hidden bg-slate-50">
-        <Link
-          to="/product/$slug"
-          params={{ slug: part.id }}
-          className="block"
-          aria-label={part.name}
-        >
+        <Link to="/product/$slug" params={{ slug }} className="block" aria-label={part.name}>
           <div className={compact ? "aspect-square" : "aspect-[4/5]"}>
             <img
               src={part.image}
@@ -37,20 +36,43 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
               OEM
             </span>
           )}
-          {stock <= 3 && (
+          {salePrice && (
             <span className="rounded bg-signal px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-white">
-              Low stock
+              Sale
             </span>
           )}
+          {soldOut ? (
+            <span className="rounded bg-slate-700 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-white">
+              Sold out
+            </span>
+          ) : (
+            stock <= 3 && (
+              <span className="rounded bg-signal px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-white">
+                Low stock
+              </span>
+            )
+          )}
         </div>
-        <button
-          type="button"
-          onClick={() => addPart({ ...part, price, stock })}
-          aria-label={`Add ${part.name} to cart`}
-          className="absolute bottom-2 right-2 grid h-9 w-9 translate-y-2 place-items-center rounded-full bg-primary text-primary-foreground opacity-0 shadow-md transition duration-300 hover:bg-primary/90 group-hover:translate-y-0 group-hover:opacity-100"
-        >
-          <Plus className="h-4 w-4" />
-        </button>
+        {!soldOut &&
+          (quoteOnly ? (
+            <Link
+              to="/product/$slug"
+              params={{ slug }}
+              aria-label={`Request a quote for ${part.name}`}
+              className="absolute bottom-2 right-2 grid h-9 w-9 translate-y-2 place-items-center rounded-full bg-primary text-primary-foreground opacity-0 shadow-md transition duration-300 hover:bg-primary/90 group-hover:translate-y-0 group-hover:opacity-100"
+            >
+              <FileText className="h-4 w-4" />
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => addPart({ ...part, price, stock })}
+              aria-label={`Add ${part.name} to cart`}
+              className="absolute bottom-2 right-2 grid h-9 w-9 translate-y-2 place-items-center rounded-full bg-primary text-primary-foreground opacity-0 shadow-md transition duration-300 hover:bg-primary/90 group-hover:translate-y-0 group-hover:opacity-100"
+            >
+              <Plus className="h-4 w-4" />
+            </button>
+          ))}
       </div>
 
       <div className="flex flex-1 flex-col p-3.5">
@@ -64,15 +86,22 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
         </div>
         <Link
           to="/product/$slug"
-          params={{ slug: part.id }}
+          params={{ slug }}
           className="mt-1.5 line-clamp-2 min-h-[2.6em] text-[13px] leading-snug text-slate-700 transition group-hover:text-cyan"
         >
           {part.name}
         </Link>
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
-          <span className="text-[16px] font-bold text-slate-900">{money(price)}</span>
-          <span className="text-[10px] uppercase tracking-[0.06em] text-slate-400">
-            {stock} in stock
+          <span className="flex items-baseline gap-1.5">
+            <span className="text-[16px] font-bold text-slate-900">{money(price)}</span>
+            {salePrice && (
+              <span className="text-[11px] text-slate-400 line-through">{money(salePrice)}</span>
+            )}
+          </span>
+          <span
+            className={`text-[10px] uppercase tracking-[0.06em] ${soldOut ? "text-signal" : "text-slate-400"}`}
+          >
+            {soldOut ? "Sold out" : `${stock} in stock`}
           </span>
         </div>
       </div>
@@ -82,16 +111,18 @@ export function PartCard({ part, compact = false }: { part: Part; compact?: bool
 
 export function EngineCard({ engine }: { engine: Engine }) {
   const { format: money } = useCurrency();
+  const override = useProductOverride(engine.id);
+  const price = override?.price ?? engine.price;
+  const stock = override?.stock ?? engine.stock;
+  const href = engine.href ?? `/product/engine-${engine.slug}`;
+  const soldOut = stock <= 0;
+  const salePrice = engine.salePrice ?? null;
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-cyan/40 hover:shadow-lg hover:shadow-slate-900/5">
-      <Link
-        to="/product/$slug"
-        params={{ slug: `engine-${engine.slug}` }}
-        className="relative block overflow-hidden bg-slate-50"
-      >
+      <a href={href} className="relative block overflow-hidden bg-slate-50">
         <div className="aspect-[4/5]">
           <img
-            src={engine.images[0]}
+            src={engine.images[0] ?? ""}
             alt={engine.title}
             loading="lazy"
             className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
@@ -99,28 +130,42 @@ export function EngineCard({ engine }: { engine: Engine }) {
         </div>
         <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-slate-900/80 to-transparent px-3 pb-2.5 pt-10">
           <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-white">
-            {engine.year} · {engine.hp} HP
+            {engine.year || "New"} · {engine.hp} HP
           </span>
           <span className="text-[10px] uppercase tracking-[0.06em] text-white/75">
             {engine.shaft}
           </span>
         </div>
-      </Link>
+        {soldOut && (
+          <span className="absolute left-2 top-2 rounded bg-slate-700 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-white">
+            Sold out
+          </span>
+        )}
+        {salePrice && !soldOut && (
+          <span className="absolute left-2 top-2 rounded bg-signal px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-white">
+            Sale
+          </span>
+        )}
+      </a>
       <div className="flex flex-1 flex-col p-3.5">
         <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-cyan">
           {engine.brand}
         </span>
-        <Link
-          to="/product/$slug"
-          params={{ slug: `engine-${engine.slug}` }}
+        <a
+          href={href}
           className="mt-1.5 line-clamp-2 min-h-[2.6em] text-[13px] leading-snug text-slate-700 transition group-hover:text-cyan"
         >
           {engine.title}
-        </Link>
+        </a>
         <div className="mt-auto flex items-center justify-between pt-3">
-          <span className="text-[16px] font-bold text-slate-900">{money(engine.price)}</span>
+          <span className="flex items-baseline gap-1.5">
+            <span className="text-[16px] font-bold text-slate-900">{money(price)}</span>
+            {salePrice && (
+              <span className="text-[11px] text-slate-400 line-through">{money(salePrice)}</span>
+            )}
+          </span>
           <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-cyan">
-            Inspect <ArrowRight className="h-3 w-3" />
+            {soldOut ? "View" : "Inspect"} <ArrowRight className="h-3 w-3" />
           </span>
         </div>
       </div>
@@ -134,9 +179,10 @@ export function PartRow({ part }: { part: Part }) {
   const override = useProductOverride(part.id);
   const price = override?.price ?? part.price;
   const stock = override?.stock ?? part.stock;
+  const slug = part.slug ?? part.id;
   return (
     <div className="group flex items-center gap-4 border-b border-slate-200 py-3">
-      <Link to="/product/$slug" params={{ slug: part.id }} className="shrink-0">
+      <Link to="/product/$slug" params={{ slug }} className="shrink-0">
         <img
           src={part.image}
           alt=""
@@ -147,7 +193,7 @@ export function PartRow({ part }: { part: Part }) {
       <div className="min-w-0 flex-1">
         <Link
           to="/product/$slug"
-          params={{ slug: part.id }}
+          params={{ slug }}
           className="line-clamp-1 text-[13px] text-slate-700 hover:text-cyan"
         >
           {part.name}

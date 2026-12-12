@@ -1,9 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import { parts } from "@/data/parts";
+import { totalProducts } from "@/data/catalog";
 import { engines } from "@/data/engines";
 import { promos } from "@/data/site";
-import { useWarehouses } from "@/lib/site-content";
+import {
+  useCustomProducts,
+  useProductsOfType,
+  useTopSellerProducts,
+  useUsedInventoryProducts,
+  useWarehouses,
+} from "@/lib/site-content";
+import { customAsEngine, customAsPart } from "@/lib/product-catalog";
 import { PartCard, EngineCard } from "@/components/store/ProductCard";
 import { CatalogSearchForm } from "@/components/store/SearchBar";
 import { SaleBanner } from "@/components/store/SaleBanner";
@@ -44,6 +52,9 @@ function HomePage() {
 }
 
 function Hero() {
+  const customProducts = useCustomProducts();
+  const catalogSize = totalProducts + customProducts.length;
+
   return (
     <section className="relative overflow-hidden bg-[#1d3557]">
       <div className="absolute inset-0">
@@ -109,7 +120,7 @@ function Hero() {
             <div className="mt-7 grid max-w-md grid-cols-3 gap-4 border-t border-white/20 pt-5">
               {[
                 ["1970", "Family owned"],
-                ["10k+", "Parts in catalog"],
+                [catalogSize.toLocaleString("en-US"), "Parts in catalog"],
                 ["Worldwide", "Freight shipping"],
               ].map(([k, v]) => (
                 <div key={v}>
@@ -152,6 +163,8 @@ function TickerStrip() {
 }
 
 function CategoryGrid() {
+  const customMotors = useProductsOfType("outboard-motor");
+  const engineCount = engines.length + customMotors.length;
   const cards = [
     {
       name: "Outboard Parts",
@@ -166,7 +179,7 @@ function CategoryGrid() {
       href: "/used-outboard-engines",
       image:
         "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/original/image-manager/4r4r4r4r4r4r4r4.jpg?t=1755201859",
-      note: "18 inspected engines",
+      note: `${engineCount} inspected engines`,
       span: "",
     },
     {
@@ -320,13 +333,18 @@ function StorySection() {
 }
 
 function TopSellers() {
+  const topCustom = useTopSellerProducts();
   const chosen = [
     parts.find((p) => p.id === "p7134"),
     parts.find((p) => p.id === "p7140"),
     parts.find((p) => p.id === "p7333"),
     parts.find((p) => p.id === "p7401"),
   ].filter(Boolean);
-  const list = chosen.length === 4 ? chosen : parts.slice(0, 4);
+  const list = topCustom.length
+    ? topCustom.slice(0, 4).map(customAsPart)
+    : chosen.length === 4
+      ? chosen
+      : parts.slice(0, 4);
 
   return (
     <section className="mx-auto max-w-[1440px] px-4 py-14 lg:px-8 lg:py-20">
@@ -410,6 +428,10 @@ function PromoGrid() {
 }
 
 function UsedEngineStrip() {
+  const usedCustom = useUsedInventoryProducts();
+  const list = [...usedCustom.map(customAsEngine), ...engines].slice(0, 4);
+  const engineTotal = engines.length + usedCustom.length;
+
   return (
     <section className="mx-auto max-w-[1440px] px-4 py-14 lg:px-8 lg:py-20">
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -426,11 +448,12 @@ function UsedEngineStrip() {
           to="/used-outboard-engines"
           className="group inline-flex items-center gap-2 text-[13px] font-semibold text-cyan"
         >
-          All 18 engines <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          All {engineTotal} engines{" "}
+          <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
         </Link>
       </div>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {engines.slice(0, 4).map((engine) => (
+        {list.map((engine) => (
           <EngineCard key={engine.id} engine={engine} />
         ))}
       </div>
