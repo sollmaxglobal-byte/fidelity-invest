@@ -3,9 +3,10 @@ import { useMemo } from "react";
 import { ArrowRight, Check, Gauge, Phone, Ship, Truck, Users } from "lucide-react";
 import { boatBySlug, boats, boatCategoryBySlug } from "@/data/boats";
 import { storeInfo } from "@/data/site";
-import { useCurrency } from "@/lib/currency";
+import { useSalePrice } from "@/lib/promotions";
 import { Breadcrumbs } from "@/components/store/PageParts";
 import { BoatCard } from "@/components/store/BoatCard";
+import { PriceTag } from "@/components/store/PriceTag";
 
 export const Route = createFileRoute("/boats/$slug")({
   head: ({ params }) => {
@@ -33,7 +34,7 @@ function BoatDetailPage() {
 }
 
 function BoatDetail({ boat }: { boat: NonNullable<ReturnType<typeof boatBySlug>> }) {
-  const { format: money } = useCurrency();
+  const { selling, original, percent } = useSalePrice(boat.price, boat.salePrice ?? null);
   const category = boatCategoryBySlug(boat.category);
   const related = useMemo(
     () =>
@@ -112,7 +113,7 @@ function BoatDetail({ boat }: { boat: NonNullable<ReturnType<typeof boatBySlug>>
           </h1>
 
           <div className="mt-5 flex flex-wrap items-end gap-4 border-y border-slate-200 py-4">
-            <span className="font-display text-4xl text-slate-900">{money(boat.price)}</span>
+            <PriceTag size="detail" selling={selling} original={original} percent={percent} />
             <span className="flex items-center gap-1.5 pb-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-cyan">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan" /> {boat.condition} · complete boat
             </span>

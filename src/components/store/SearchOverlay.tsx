@@ -5,18 +5,35 @@ import { catalog, totalProducts } from "@/data/catalog";
 import { categories } from "@/data/site";
 import { engines } from "@/data/engines";
 import { useCurrency } from "@/lib/currency";
-import { useCustomProducts } from "@/lib/site-content";
+import { promotionPrice } from "@/lib/promotions";
+import { useActiveDiscount, useCustomProducts } from "@/lib/site-content";
 import { useHiddenProductIds } from "@/lib/product-overrides";
 import { customAsPart, productMatchesQuery } from "@/lib/product-catalog";
 
 const MAX_PER_GROUP = 5;
+
+/** Result price with the running promotion applied. */
+function RowPrice({ price, salePrice = null }: { price: number; salePrice?: number | null }) {
+  const { format: money } = useCurrency();
+  const discount = useActiveDiscount();
+  const own = salePrice !== null && salePrice > price ? salePrice : null;
+  const applied = own === null ? promotionPrice(price, discount) : null;
+  const original = own ?? applied?.original ?? null;
+  return (
+    <span className="flex shrink-0 flex-col items-end font-mono text-[11px]">
+      <span className="text-slate-800">{money(applied?.price ?? price)}</span>
+      {original !== null && (
+        <span className="text-[10px] text-slate-400 line-through">{money(original)}</span>
+      )}
+    </span>
+  );
+}
 
 /** Full-screen omni-search: queries every part, engine and brand on the site. */
 export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [q, setQ] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
-  const { format: money } = useCurrency();
 
   useEffect(() => {
     if (open) {
@@ -225,9 +242,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                             {part.brand} · {part.subcategoryLabel} · {part.sku}
                           </span>
                         </span>
-                        <span className="shrink-0 font-mono text-[11px] text-slate-800">
-                          {money(part.price)}
-                        </span>
+                        <RowPrice price={part.price} salePrice={part.salePrice ?? null} />
                       </Link>
                     ))}
                   </div>
@@ -282,9 +297,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                                 .join(" · ")}
                             </span>
                           </span>
-                          <span className="shrink-0 font-mono text-[11px] text-slate-800">
-                            {money(part.price)}
-                          </span>
+                          <RowPrice price={part.price} salePrice={part.salePrice ?? null} />
                         </Link>
                       );
                     })}
@@ -320,9 +333,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                             {engine.brand} · {engine.hp} HP · {engine.year}
                           </span>
                         </span>
-                        <span className="shrink-0 font-mono text-[11px] text-slate-800">
-                          {money(engine.price)}
-                        </span>
+                        <RowPrice price={engine.price} salePrice={engine.salePrice ?? null} />
                       </Link>
                     ))}
                   </div>

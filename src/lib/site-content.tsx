@@ -92,6 +92,21 @@ export function useHomeDiscount(): Discount | null {
   );
 }
 
+/**
+ * The promotion running in /admin → Discounts that storefront prices reflect.
+ * The homepage promotion wins when several are live.
+ */
+export function useActiveDiscount(): Discount | null {
+  const { discounts } = useContext(SiteContentContext);
+  return useMemo(
+    () =>
+      discounts.find((discount) => discount.show_on_home && discountIsLive(discount)) ??
+      discounts.find(discountIsLive) ??
+      null,
+    [discounts],
+  );
+}
+
 /** Products added from the admin panel that should appear in public listings. */
 export function useCustomProducts(): CustomProduct[] {
   const { products } = useContext(SiteContentContext);
