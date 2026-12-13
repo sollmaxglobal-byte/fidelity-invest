@@ -7,7 +7,10 @@ export type CryptoCurrency = "btc" | "eth" | "sol" | "usdt";
 
 export type CryptoInvoice = {
   id: string;
+  /** Base asset the buyer chose: btc, eth, sol or usdt. */
   currency: string;
+  /** Network label for multi-chain assets (e.g. TRC20 for USDT). */
+  network?: string;
   priceUsd: number;
   payAmount: string;
   payAddress: string;
@@ -19,6 +22,35 @@ export type CryptoInvoice = {
 
 const NOWPAYMENTS_BASE = "https://api.nowpayments.io/v1";
 const REQUEST_TIMEOUT_MS = 15_000;
+/** NOWPayments keeps a payment address payable for 20 minutes. */
+const INVOICE_TTL_MS = 20 * 60 * 1000;
+
+/**
+ * NOWPayments rejects a bare "usdt" (it needs the network). Each entry is tried in
+ * order until the gateway accepts it, so USDT works on whichever chain the merchant
+ * has enabled (TRC20 is the cheapest and the default).
+ */
+const PAY_CURRENCY_CANDIDATES: Record<CryptoCurrency, { code: string; network?: string }[]> = {
+  btc: [{ code: "btc" }],
+  eth: [{ code: "eth" }],
+  sol: [{ code: "sol" }],
+  usdt: [
+    { code: "usdttrc20", network: "TRC20" },
+    { code: "usdterc20", network: "ERC20" },
+    { code: "usdtbsc", network: "BSC" },
+    { code: "usdtsol", network: "Solana" },
+  ],
+};
+
+/** Turns a NOWPayments pay_currency code back into the asset + network the UI shows. */
+function describePayCurrency(code: string): { currency: string; network?: string } {
+  const normalized = code.toLowerCase();
+  for (const [asset, options] of Object.entries(PAY_CURRENCY_CANDIDATES)) {
+    const match = options.find((option) => option.code === normalized);
+    if (match) return { currency: asset, network: match.network };
+  }
+  return { currency: normalized };
+}
 
 /** Demo rates used only when no live API key is configured (sandbox invoices). */
 const DEMO_RATES: Record<CryptoCurrency, number> = {
@@ -160,29 +192,36 @@ type NowPaymentsStatusResponse = {
   pay_amount?: number | string;
   price_amount?: number | string;
   pay_currency?: string;
+  created_at?: string;
 };
 
 function mapLiveStatus(status: string | undefined): CryptoInvoice["status"] {
   const s = (status ?? "").toLowerCase();
   if (s === "finished") return "confirmed";
   if (s === "failed" || s === "expired" || s === "refunded") return "expired";
-  if (s === "waiting" || s === "confirming" || s === "sending" || s === "partially_paid") {
-    return s === "waiting" ? "waiting" : "confirming";
+  if (s === "waiting") return "waiting";
+  if (s === "confirming" || s === "confirmed" || s === "sending" || s === "partially_paid") {
+    return "confirming";
   }
   return "waiting";
 }
 
+type ApiError = { detail: string; code: string; message: string };
+
 /** Pulls the reason out of a NowPayments error body so the buyer sees why it failed. */
-async function readApiError(response: Response): Promise<string> {
+async function readApiError(response: Response): Promise<ApiError> {
   let detail = `HTTP ${response.status}`;
+  let code = "";
+  let message = "";
   try {
-    const body = (await response.json()) as { message?: string; error?: string };
-    const message = body?.message || body?.error;
+    const body = (await response.json()) as { message?: string; error?: string; code?: string };
+    code = body?.code ?? "";
+    message = body?.message || body?.error || "";
     if (message) detail = `${message} (HTTP ${response.status})`;
   } catch {
     // keep the status code
   }
-  return detail;
+  return { detail, code, message };
 }
 
 /**
@@ -196,6 +235,8 @@ export async function createInvoice(input: {
   orderId: string;
   priceUsd: number;
   currency: CryptoCurrency;
+  /** Public URL NOWPayments should POST the IPN to (derived from the buyer's origin). */
+  ipnCallbackUrl?: string | null;
 }): Promise<CryptoInvoice> {
   const { apiKey } = await loadCryptoCredentials();
 
@@ -203,55 +244,76 @@ export async function createInvoice(input: {
     return sandboxInvoice(input, sandboxId(input.currency));
   }
 
-  let response: Response;
-  try {
-    response = await fetchWithTimeout(`${NOWPAYMENTS_BASE}/payment`, {
-      method: "POST",
-      headers: {
-        "x-api-key": apiKey,
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({
-        price_amount: input.priceUsd,
-        price_currency: "usd",
-        pay_currency: input.currency,
-        order_id: input.orderId,
-        order_description: `Order ${input.orderId} payment`,
-      }),
-    });
-  } catch (error) {
-    console.error("[nowpayments] could not reach the API:", error);
-    throw new Error(
-      "Could not reach NowPayments to create a live invoice. Please try again, or choose another payment method.",
-    );
+  const candidates = PAY_CURRENCY_CANDIDATES[input.currency];
+  let lastError: ApiError | null = null;
+
+  for (const candidate of candidates) {
+    let response: Response;
+    try {
+      response = await fetchWithTimeout(`${NOWPAYMENTS_BASE}/payment`, {
+        method: "POST",
+        headers: {
+          "x-api-key": apiKey,
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          price_amount: input.priceUsd,
+          price_currency: "usd",
+          pay_currency: candidate.code,
+          order_id: input.orderId,
+          order_description: `Order ${input.orderId} payment`,
+          ...(input.ipnCallbackUrl ? { ipn_callback_url: input.ipnCallbackUrl } : {}),
+        }),
+      });
+    } catch (error) {
+      console.error("[nowpayments] could not reach the API:", error);
+      throw new Error(
+        "Could not reach NowPayments to create a live invoice. Please try again, or choose another payment method.",
+      );
+    }
+
+    if (response.ok) {
+      const body = (await response.json()) as NowPaymentsCreateResponse;
+      if (!body.payment_id || !body.pay_address || !body.pay_amount) {
+        console.error("[nowpayments] incomplete response:", body);
+        throw new Error(
+          "NowPayments returned an incomplete invoice. No payment address was generated — please choose another payment method or contact us.",
+        );
+      }
+      const described = describePayCurrency(body.pay_currency ?? candidate.code);
+      return {
+        id: String(body.payment_id),
+        currency: described.currency,
+        network: described.network ?? candidate.network,
+        priceUsd: input.priceUsd,
+        payAmount: String(body.pay_amount),
+        payAddress: body.pay_address,
+        status: mapLiveStatus(body.payment_status),
+        expiresAt: new Date(Date.now() + INVOICE_TTL_MS).toISOString(),
+        sandbox: false,
+      };
+    }
+
+    const error = await readApiError(response);
+    console.error(`[nowpayments] invoice rejected for ${candidate.code}: ${error.detail}`);
+    lastError = error;
+    // Only a coin/network the merchant has not enabled is worth retrying on another
+    // chain; any other rejection (amount too low, bad key) applies to every candidate.
+    const retryable =
+      response.status === 400 && /not allowed|not enabled|unsupported/i.test(error.message);
+    if (!retryable) break;
   }
 
-  if (!response.ok) {
-    const detail = await readApiError(response);
-    console.error(`[nowpayments] invoice rejected: ${detail}`);
+  if (lastError && /AMOUNT_MINIMAL_ERROR/i.test(lastError.code)) {
     throw new Error(
-      `NowPayments could not create a live invoice: ${detail}. No payment address was generated — please choose another payment method or contact us.`,
+      `This order total is below the minimum amount NowPayments accepts for ${input.currency.toUpperCase()}. Please choose another payment method or contact us.`,
     );
   }
-
-  const body = (await response.json()) as NowPaymentsCreateResponse;
-  if (!body.payment_id || !body.pay_address || !body.pay_amount) {
-    console.error("[nowpayments] incomplete response:", body);
-    throw new Error(
-      "NowPayments returned an incomplete invoice. No payment address was generated — please choose another payment method or contact us.",
-    );
-  }
-
-  return {
-    id: String(body.payment_id),
-    currency: body.pay_currency ?? input.currency,
-    priceUsd: input.priceUsd,
-    payAmount: String(body.pay_amount),
-    payAddress: body.pay_address,
-    status: mapLiveStatus(body.payment_status),
-    expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
-    sandbox: false,
-  };
+  throw new Error(
+    `NowPayments could not create a live invoice: ${
+      lastError?.detail ?? "unknown error"
+    }. No payment address was generated — please choose another payment method or contact us.`,
+  );
 }
 
 export type NowPaymentsKeyCheck = {
@@ -445,14 +507,21 @@ export async function getInvoiceStatus(id: string): Promise<CryptoInvoice> {
   if (!response.ok) throw new Error(`NowPayments error ${response.status}`);
   const body = (await response.json()) as NowPaymentsStatusResponse;
 
+  // Expiry is anchored to when the invoice was created, so polling never resets it.
+  const createdMs = body.created_at ? new Date(body.created_at).getTime() : Date.now();
+  const described = describePayCurrency(body.pay_currency ?? "");
+
   return {
     id,
-    currency: body.pay_currency ?? "",
+    currency: described.currency,
+    network: described.network,
     priceUsd: Number(body.price_amount ?? 0),
     payAmount: String(body.pay_amount ?? ""),
     payAddress: body.pay_address ?? "",
     status: mapLiveStatus(body.payment_status),
-    expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+    expiresAt: new Date(
+      (Number.isFinite(createdMs) ? createdMs : Date.now()) + INVOICE_TTL_MS,
+    ).toISOString(),
     sandbox: false,
   };
 }

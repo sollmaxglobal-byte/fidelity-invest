@@ -21,6 +21,7 @@ type CryptoCurrencyId = "btc" | "eth" | "sol" | "usdt";
 type CryptoInvoice = {
   id: string;
   currency: string;
+  network?: string;
   priceUsd: number;
   payAmount: string;
   payAddress: string;
@@ -97,14 +98,14 @@ export function CryptoPayment({
         if (!statusResponse.ok) throw new Error("Could not read the invoice status");
         const updated = (await statusResponse.json()) as CryptoInvoice;
         if (cancelled) return;
-        // Only merge the mutable fields; the status endpoint may not echo amount/address.
+        // Only merge the mutable fields. expiresAt stays as issued: the status endpoint
+        // recomputes it from the payment's created_at, so overwriting could move it.
         setInvoice((prev) =>
           prev
             ? {
                 ...prev,
                 status: updated.status,
                 txHash: updated.txHash ?? prev.txHash,
-                expiresAt: updated.expiresAt,
               }
             : prev,
         );
@@ -139,7 +140,13 @@ export function CryptoPayment({
       const response = await fetch("/api/crypto/invoice", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ orderId: orderNumber, priceUsd: amountUsd, currency }),
+        body: JSON.stringify({
+          orderId: orderNumber,
+          priceUsd: amountUsd,
+          currency,
+          // The public origin the buyer is on, so NOWPayments can reach our IPN route.
+          origin: window.location.origin,
+        }),
       });
       const result = (await response.json()) as {
         invoice: CryptoInvoice | null;
@@ -179,6 +186,12 @@ export function CryptoPayment({
   const confirmed = step === 3 || status === "confirmed";
   const expired = status === "expired" && step === 2;
   const coin = CURRENCIES.find((c) => c.id === (invoice?.currency ?? currency)) ?? CURRENCIES[0];
+  // USDT arrives as a network-specific code (TRC20/ERC20…); show the network with it.
+  const coinLabel = invoice
+    ? invoice.network
+      ? `${invoice.currency.toUpperCase()} · ${invoice.network}`
+      : invoice.currency.toUpperCase()
+    : coin.label;
 
   return (
     <section
@@ -352,9 +365,7 @@ export function CryptoPayment({
                 </div>
                 <p className="mt-1.5 break-all font-mono text-[22px] font-semibold leading-tight">
                   {invoice.payAmount}{" "}
-                  <span className="text-[12px] font-medium text-white/60">
-                    {invoice.currency.toUpperCase()}
-                  </span>
+                  <span className="text-[12px] font-medium text-white/60">{coinLabel}</span>
                 </p>
               </div>
 
@@ -364,7 +375,7 @@ export function CryptoPayment({
                     {coin.name} address
                   </span>
                   <span className="rounded-full bg-slate-100 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-slate-600">
-                    {coin.label}
+                    {coinLabel}
                   </span>
                 </div>
                 <p className="break-all px-3.5 py-2 font-mono text-[11.5px] leading-relaxed text-foreground">

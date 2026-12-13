@@ -10,7 +10,7 @@ export const Route = createFileRoute("/api/crypto/invoice")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        let body: { orderId?: unknown; priceUsd?: unknown; currency?: unknown };
+        let body: { orderId?: unknown; priceUsd?: unknown; currency?: unknown; origin?: unknown };
         try {
           body = await request.json();
         } catch {
@@ -18,6 +18,14 @@ export const Route = createFileRoute("/api/crypto/invoice")({
         }
 
         const { orderId, priceUsd, currency } = body;
+
+        // The buyer's own origin is the only URL NOWPayments can reach back on, so the
+        // IPN lands on this deployment without any dashboard configuration.
+        const originCandidate =
+          typeof body.origin === "string" && /^https?:\/\//i.test(body.origin)
+            ? body.origin
+            : new URL(request.url).origin;
+        const ipnCallbackUrl = `${originCandidate.replace(/\/+$/, "")}/api/nowpayments/ipn`;
         if (typeof orderId !== "string" || orderId.length < 1 || orderId.length > 80)
           return badRequest("Invalid order id");
         if (
