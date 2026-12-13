@@ -12,6 +12,20 @@ export type CryptoSettingsView = {
   keyCheck: { configured: boolean; ok: boolean; reason: string; source: string };
 };
 
+/** The view must always carry a key check: the admin panel reads it after saving. */
+async function safeKeyCheck(): Promise<CryptoSettingsView["keyCheck"]> {
+  try {
+    return await checkNowPaymentsKey();
+  } catch (error) {
+    return {
+      configured: false,
+      ok: false,
+      reason: `Could not verify the key: ${(error as Error)?.message ?? "unknown error"}`,
+      source: "none",
+    };
+  }
+}
+
 async function currentView(): Promise<CryptoSettingsView> {
   const credentials = await loadCryptoCredentials();
   return {
@@ -19,7 +33,7 @@ async function currentView(): Promise<CryptoSettingsView> {
     apiKeyHint: credentials.apiKey ? `…${credentials.apiKey.slice(-4)}` : null,
     ipnSecretSaved: Boolean(credentials.ipnSecret),
     source: credentials.source,
-    keyCheck: await checkNowPaymentsKey(),
+    keyCheck: await safeKeyCheck(),
   };
 }
 
