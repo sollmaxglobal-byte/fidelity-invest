@@ -481,7 +481,7 @@ export function CryptoPayment({
 
       {invoice?.sandbox && (
         <p className="border-t border-slate-200 bg-amber-50 px-4 py-2.5 text-[10.5px] font-medium text-amber-800 sm:px-6">
-          Test mode — add NOWPAYMENTS_API_KEY to accept live crypto payments
+          Test mode — add your NOWPayments keys in the admin panel to accept live crypto payments
         </p>
       )}
     </section>

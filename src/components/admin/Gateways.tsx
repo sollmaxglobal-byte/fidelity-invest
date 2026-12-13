@@ -130,7 +130,8 @@ function GatewayFields({ draft, onChange }: { draft: Draft; onChange: (next: Dra
 
 export function Gateways() {
   const [gateways, setGateways] = useState<Gateway[]>([]);
-  const [live, setLive] = useState(false);
+  const [live, setLive] = useState<boolean | null>(null);
+  const [statusLoading, setStatusLoading] = useState(true);
   const [keyCheck, setKeyCheck] = useState<{
     ok: boolean;
     configured?: boolean;
@@ -146,6 +147,7 @@ export function Gateways() {
   const [draft, setDraft] = useState<Draft>(emptyDraft);
 
   const refreshStatus = useCallback(async () => {
+    setStatusLoading(true);
     try {
       const response = await fetch("/api/crypto/status");
       if (!response.ok) throw new Error(`Status check failed (${response.status})`);
@@ -157,6 +159,8 @@ export function Gateways() {
       setKeyCheck(status.keyCheck);
     } catch {
       setLive(false);
+    } finally {
+      setStatusLoading(false);
     }
   }, []);
 
@@ -334,18 +338,22 @@ export function Gateways() {
                 <TechLabel>Automatic gateway — crypto invoices</TechLabel>
                 <span
                   className={`border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] ${
-                    live
-                      ? "border-cyan/40 bg-cyan/10 text-cyan"
-                      : "border-amber-300 bg-amber-50 text-amber-700"
+                    statusLoading
+                      ? "border-slate-300 bg-white text-slate-500"
+                      : live
+                        ? "border-cyan/40 bg-cyan/10 text-cyan"
+                        : "border-amber-300 bg-amber-50 text-amber-700"
                   }`}
                 >
-                  {live ? "Live keys connected" : "Test mode"}
+                  {statusLoading ? "Checking keys…" : live ? "Live keys connected" : "Test mode"}
                 </span>
               </div>
               <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600">
                 Invoices are created through NOWPayments and confirmed by IPN callbacks once the
                 payment is seen on-chain.
-                {!live &&
+                {statusLoading && " Checking the saved key with NOWPayments…"}
+                {!statusLoading &&
+                  !live &&
                   (keyCheck?.configured
                     ? " The key in use was rejected, so checkout refuses to create an invoice instead of showing a test address — fix the key below, then save."
                     : " No API key is configured, so only test invoices can be created. Paste your NOWPayments keys below to accept real crypto payments.")}

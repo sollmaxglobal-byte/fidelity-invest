@@ -17,6 +17,7 @@ export function CryptoSettingsForm({ onSaved }: { onSaved?: () => void }) {
   const [apiKey, setApiKey] = useState("");
   const [ipnSecret, setIpnSecret] = useState("");
   const [saving, setSaving] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -27,6 +28,9 @@ export function CryptoSettingsForm({ onSaved }: { onSaved?: () => void }) {
       })
       .catch((loadError: Error) => {
         if (active) setError(loadError.message || "Could not load the crypto keys");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
     return () => {
       active = false;
@@ -87,9 +91,11 @@ export function CryptoSettingsForm({ onSaved }: { onSaved?: () => void }) {
             value={apiKey}
             onChange={(e) => setApiKey(e.target.value)}
             placeholder={
-              view?.apiKeySaved
-                ? `Saved ${view.apiKeyHint} — paste a new key to replace`
-                : "Paste your NOWPayments API key"
+              loading
+                ? "Loading saved keys…"
+                : view?.apiKeySaved
+                  ? `Saved ${view.apiKeyHint} — paste a new key to replace`
+                  : "Paste your NOWPayments API key"
             }
           />
         </label>
@@ -104,9 +110,11 @@ export function CryptoSettingsForm({ onSaved }: { onSaved?: () => void }) {
             value={ipnSecret}
             onChange={(e) => setIpnSecret(e.target.value)}
             placeholder={
-              view?.ipnSecretSaved
-                ? "Saved — paste a new secret to replace"
-                : "Paste your IPN secret key"
+              loading
+                ? "Loading saved keys…"
+                : view?.ipnSecretSaved
+                  ? "Saved — paste a new secret to replace"
+                  : "Paste your IPN secret key"
             }
           />
         </label>
@@ -121,11 +129,17 @@ export function CryptoSettingsForm({ onSaved }: { onSaved?: () => void }) {
           )}
           Save keys
         </button>
-        {view && (
+        {loading ? (
           <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500">
-            API key {view.apiKeySaved ? "saved" : "not saved"} · IPN secret{" "}
-            {view.ipnSecretSaved ? "saved" : "not saved"}
+            Loading saved keys…
           </span>
+        ) : (
+          view && (
+            <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500">
+              API key {view.apiKeySaved ? "saved" : "not saved"} · IPN secret{" "}
+              {view.ipnSecretSaved ? "saved" : "not saved"}
+            </span>
+          )
         )}
       </div>
 

@@ -9,10 +9,11 @@ export type CryptoSettingsView = {
   apiKeyHint: string | null;
   ipnSecretSaved: boolean;
   source: "admin" | "env" | "none";
-  keyCheck: { configured: boolean; ok: boolean; reason: string; source: string };
+  /** Only present when the caller asked for a live NowPayments check (after saving). */
+  keyCheck?: { configured: boolean; ok: boolean; reason: string; source: string };
 };
 
-/** The view must always carry a key check: the admin panel reads it after saving. */
+/** Live key check, wrapped so a NowPayments outage never breaks the admin panel. */
 async function safeKeyCheck(): Promise<CryptoSettingsView["keyCheck"]> {
   try {
     return await checkNowPaymentsKey();
@@ -26,15 +27,20 @@ async function safeKeyCheck(): Promise<CryptoSettingsView["keyCheck"]> {
   }
 }
 
-async function currentView(): Promise<CryptoSettingsView> {
+/**
+ * Reads the saved keys. The live NowPayments check is opt-in: the admin panel must show
+ * what is saved immediately, without waiting on an external API call.
+ */
+async function currentView(includeKeyCheck = false): Promise<CryptoSettingsView> {
   const credentials = await loadCryptoCredentials();
-  return {
+  const view: CryptoSettingsView = {
     apiKeySaved: Boolean(credentials.apiKey),
     apiKeyHint: credentials.apiKey ? `…${credentials.apiKey.slice(-4)}` : null,
     ipnSecretSaved: Boolean(credentials.ipnSecret),
     source: credentials.source,
-    keyCheck: await safeKeyCheck(),
   };
+  if (includeKeyCheck) view.keyCheck = await safeKeyCheck();
+  return view;
 }
 
 /** Trims a pasted key; an over-long value is almost certainly not a key. */
@@ -71,7 +77,7 @@ export const saveCryptoSettings = createServerFn({ method: "POST" })
     if (data.ipnSecret !== undefined)
       patch.nowpayments_ipn_secret = cleanKey(data.ipnSecret, "IPN secret");
     const fields = Object.keys(patch);
-    if (fields.length === 0) return currentView();
+    if (fields.length === 0) return currentView(true);
 
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -87,5 +93,5 @@ export const saveCryptoSettings = createServerFn({ method: "POST" })
       );
     }
 
-    return currentView();
+    return currentView(true);
   });
