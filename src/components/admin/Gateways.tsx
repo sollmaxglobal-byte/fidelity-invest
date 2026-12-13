@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -10,6 +10,7 @@ import {
   type GatewayRegion,
 } from "@/lib/admin-store";
 import { TechLabel } from "@/components/store/Brand";
+import { CryptoSettingsForm } from "@/components/admin/CryptoSettingsForm";
 
 type Draft = {
   label: string;
@@ -134,6 +135,7 @@ export function Gateways() {
     ok: boolean;
     configured?: boolean;
     reason: string;
+    source?: string;
   } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -142,6 +144,21 @@ export function Gateways() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState<Draft>(emptyDraft);
+
+  const refreshStatus = useCallback(async () => {
+    try {
+      const response = await fetch("/api/crypto/status");
+      if (!response.ok) throw new Error(`Status check failed (${response.status})`);
+      const status = (await response.json()) as {
+        live: boolean;
+        keyCheck: { configured: boolean; ok: boolean; reason: string; source?: string };
+      };
+      setLive(status.live);
+      setKeyCheck(status.keyCheck);
+    } catch {
+      setLive(false);
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -152,25 +169,12 @@ export function Gateways() {
       setSetupMissing(missing);
       setError(loadError);
       setLoading(false);
-      try {
-        const response = await fetch("/api/crypto/status");
-        if (!response.ok) throw new Error(`Status check failed (${response.status})`);
-        const status = (await response.json()) as {
-          live: boolean;
-          keyCheck: { configured: boolean; ok: boolean; reason: string };
-        };
-        if (active) {
-          setLive(status.live);
-          setKeyCheck(status.keyCheck);
-        }
-      } catch {
-        if (active) setLive(false);
-      }
+      if (active) await refreshStatus();
     })();
     return () => {
       active = false;
     };
-  }, []);
+  }, [refreshStatus]);
 
   const locked = setupMissing || !!error;
   const enabledCount = gateways.filter((row) => row.enabled).length;
@@ -343,8 +347,8 @@ export function Gateways() {
                 payment is seen on-chain.
                 {!live &&
                   (keyCheck?.configured
-                    ? " The key on this server was rejected, so checkout refuses to create an invoice instead of showing a test address — fix the key, then reload this page."
-                    : " No API key is configured, so only test invoices can be created. Add NOWPAYMENTS_API_KEY in Secrets to accept real crypto payments.")}
+                    ? " The key in use was rejected, so checkout refuses to create an invoice instead of showing a test address — fix the key below, then save."
+                    : " No API key is configured, so only test invoices can be created. Paste your NOWPayments keys below to accept real crypto payments.")}
               </p>
               {keyCheck && (
                 <p
@@ -357,8 +361,11 @@ export function Gateways() {
                   </span>
                   <br />
                   {keyCheck.reason}
+                  {keyCheck.source === "admin" && " Using the keys saved in this panel."}
+                  {keyCheck.source === "env" && " Using the server's environment variables."}
                 </p>
               )}
+              <CryptoSettingsForm onSaved={() => void refreshStatus()} />
             </div>
           )}
 
