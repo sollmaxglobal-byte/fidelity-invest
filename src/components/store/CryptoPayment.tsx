@@ -13,7 +13,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { toast } from "sonner";
-import { checkCryptoInvoice, createCryptoInvoice } from "@/lib/crypto.functions";
+
 
 type CryptoCurrencyId = "btc" | "eth" | "sol" | "usdt";
 
@@ -82,7 +82,13 @@ export function CryptoPayment({
     stopPolling();
     pollRef.current = setInterval(async () => {
       try {
-        const updated = await checkCryptoInvoice({ data: { id: invoice.id } });
+        const statusResponse = await fetch("/api/crypto/invoice-status", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ id: invoice.id }),
+        });
+        if (!statusResponse.ok) throw new Error("Could not read the invoice status");
+        const updated = (await statusResponse.json()) as CryptoInvoice;
         if (cancelled) return;
         // Only merge the mutable fields; the status endpoint may not echo amount/address.
         setInvoice((prev) =>
@@ -123,9 +129,15 @@ export function CryptoPayment({
   async function generateInvoice() {
     setCreating(true);
     try {
-      const result = await createCryptoInvoice({
-        data: { orderId: orderNumber, priceUsd: amountUsd, currency },
+      const response = await fetch("/api/crypto/invoice", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ orderId: orderNumber, priceUsd: amountUsd, currency }),
       });
+      const result = (await response.json()) as {
+        invoice: CryptoInvoice | null;
+        error: string | null;
+      };
       if (result.error || !result.invoice) {
         toast.error(result.error || "Could not generate the invoice");
         return;

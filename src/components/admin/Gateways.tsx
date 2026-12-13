@@ -9,7 +9,6 @@ import {
   type GatewayKind,
   type GatewayRegion,
 } from "@/lib/admin-store";
-import { getCryptoGatewayStatus } from "@/lib/crypto-status.functions";
 import { TechLabel } from "@/components/store/Brand";
 
 type Draft = {
@@ -154,7 +153,12 @@ export function Gateways() {
       setError(loadError);
       setLoading(false);
       try {
-        const status = await getCryptoGatewayStatus();
+        const response = await fetch("/api/crypto/status");
+        if (!response.ok) throw new Error(`Status check failed (${response.status})`);
+        const status = (await response.json()) as {
+          live: boolean;
+          keyCheck: { configured: boolean; ok: boolean; reason: string };
+        };
         if (active) {
           setLive(status.live);
           setKeyCheck(status.keyCheck);

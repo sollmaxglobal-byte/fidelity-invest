@@ -34,6 +34,9 @@ import { Route as BoatsSlugRouteImport } from './routes/boats.$slug'
 import { Route as BrandsBrandRouteImport } from './routes/brands.$brand'
 import { Route as PartsCategoryRouteImport } from './routes/parts.$category'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
+import { Route as ApiCryptoInvoiceRouteImport } from './routes/api/crypto/invoice'
+import { Route as ApiCryptoInvoiceStatusRouteImport } from './routes/api/crypto/invoice-status'
+import { Route as ApiCryptoStatusRouteImport } from './routes/api/crypto/status'
 import { Route as ApiNowpaymentsIpnRouteImport } from './routes/api/nowpayments/ipn'
 
 const IndexRoute = IndexRouteImport.update({
@@ -163,6 +166,21 @@ const ProductSlugRoute = ProductSlugRouteImport.update({
   path: '/product/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCryptoInvoiceRoute = ApiCryptoInvoiceRouteImport.update({
+  id: '/api/crypto/invoice',
+  path: '/api/crypto/invoice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCryptoInvoiceStatusRoute = ApiCryptoInvoiceStatusRouteImport.update({
+  id: '/api/crypto/invoice-status',
+  path: '/api/crypto/invoice-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCryptoStatusRoute = ApiCryptoStatusRouteImport.update({
+  id: '/api/crypto/status',
+  path: '/api/crypto/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiNowpaymentsIpnRoute = ApiNowpaymentsIpnRouteImport.update({
   id: '/api/nowpayments/ipn',
   path: '/api/nowpayments/ipn',
@@ -195,6 +213,9 @@ export interface FileRoutesByFullPath {
   '/product/$slug': typeof ProductSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/boats/': typeof BoatsIndexRoute
+  '/api/crypto/invoice': typeof ApiCryptoInvoiceRoute
+  '/api/crypto/invoice-status': typeof ApiCryptoInvoiceStatusRoute
+  '/api/crypto/status': typeof ApiCryptoStatusRoute
   '/api/nowpayments/ipn': typeof ApiNowpaymentsIpnRoute
 }
 export interface FileRoutesByTo {
@@ -223,6 +244,9 @@ export interface FileRoutesByTo {
   '/product/$slug': typeof ProductSlugRoute
   '/blog': typeof BlogIndexRoute
   '/boats': typeof BoatsIndexRoute
+  '/api/crypto/invoice': typeof ApiCryptoInvoiceRoute
+  '/api/crypto/invoice-status': typeof ApiCryptoInvoiceStatusRoute
+  '/api/crypto/status': typeof ApiCryptoStatusRoute
   '/api/nowpayments/ipn': typeof ApiNowpaymentsIpnRoute
 }
 export interface FileRoutesById {
@@ -252,6 +276,9 @@ export interface FileRoutesById {
   '/product/$slug': typeof ProductSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/boats/': typeof BoatsIndexRoute
+  '/api/crypto/invoice': typeof ApiCryptoInvoiceRoute
+  '/api/crypto/invoice-status': typeof ApiCryptoInvoiceStatusRoute
+  '/api/crypto/status': typeof ApiCryptoStatusRoute
   '/api/nowpayments/ipn': typeof ApiNowpaymentsIpnRoute
 }
 export interface FileRouteTypes {
@@ -282,6 +309,9 @@ export interface FileRouteTypes {
     | '/product/$slug'
     | '/blog/'
     | '/boats/'
+    | '/api/crypto/invoice'
+    | '/api/crypto/invoice-status'
+    | '/api/crypto/status'
     | '/api/nowpayments/ipn'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -310,6 +340,9 @@ export interface FileRouteTypes {
     | '/product/$slug'
     | '/blog'
     | '/boats'
+    | '/api/crypto/invoice'
+    | '/api/crypto/invoice-status'
+    | '/api/crypto/status'
     | '/api/nowpayments/ipn'
   id:
     | '__root__'
@@ -338,6 +371,9 @@ export interface FileRouteTypes {
     | '/product/$slug'
     | '/blog/'
     | '/boats/'
+    | '/api/crypto/invoice'
+    | '/api/crypto/invoice-status'
+    | '/api/crypto/status'
     | '/api/nowpayments/ipn'
   fileRoutesById: FileRoutesById
 }
@@ -367,6 +403,9 @@ export interface RootRouteChildren {
   ProductSlugRoute: typeof ProductSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   BoatsIndexRoute: typeof BoatsIndexRoute
+  ApiCryptoInvoiceRoute: typeof ApiCryptoInvoiceRoute
+  ApiCryptoInvoiceStatusRoute: typeof ApiCryptoInvoiceStatusRoute
+  ApiCryptoStatusRoute: typeof ApiCryptoStatusRoute
   ApiNowpaymentsIpnRoute: typeof ApiNowpaymentsIpnRoute
 }
 
@@ -547,6 +586,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/crypto/invoice': {
+      id: '/api/crypto/invoice'
+      path: '/api/crypto/invoice'
+      fullPath: '/api/crypto/invoice'
+      preLoaderRoute: typeof ApiCryptoInvoiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/crypto/invoice-status': {
+      id: '/api/crypto/invoice-status'
+      path: '/api/crypto/invoice-status'
+      fullPath: '/api/crypto/invoice-status'
+      preLoaderRoute: typeof ApiCryptoInvoiceStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/crypto/status': {
+      id: '/api/crypto/status'
+      path: '/api/crypto/status'
+      fullPath: '/api/crypto/status'
+      preLoaderRoute: typeof ApiCryptoStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/nowpayments/ipn': {
       id: '/api/nowpayments/ipn'
       path: '/api/nowpayments/ipn'
@@ -583,6 +643,9 @@ const rootRouteChildren: RootRouteChildren = {
   ProductSlugRoute: ProductSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   BoatsIndexRoute: BoatsIndexRoute,
+  ApiCryptoInvoiceRoute: ApiCryptoInvoiceRoute,
+  ApiCryptoInvoiceStatusRoute: ApiCryptoInvoiceStatusRoute,
+  ApiCryptoStatusRoute: ApiCryptoStatusRoute,
   ApiNowpaymentsIpnRoute: ApiNowpaymentsIpnRoute,
 }
 export const routeTree = rootRouteImport
