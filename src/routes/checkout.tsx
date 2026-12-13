@@ -153,6 +153,7 @@ function CheckoutPage() {
     icon: paymentIcons[method.id as PaymentMethodId] ?? CreditCard,
   }));
   const selectedPayment = availableGateways.find((method) => method.id === payMethod);
+  const payingWithCrypto = payMethod === "crypto";
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -262,7 +263,11 @@ function CheckoutPage() {
     });
     setSubmitting(false);
     clear();
-    toast.success("Order placed — payment details available upon request.");
+    toast.success(
+      payMethod === "crypto"
+        ? "Order placed — your crypto invoice is ready."
+        : "Order placed — payment details available upon request.",
+    );
   }
 
   if (placed) {
@@ -309,8 +314,8 @@ function CheckoutPage() {
     );
 
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 lg:py-24">
-        <div className="border border-cyan/40 bg-white p-8">
+      <div className="mx-auto max-w-3xl px-4 py-8 lg:py-16">
+        <div className="border border-cyan/40 bg-white p-5 sm:p-8">
           <div className="text-center">
             <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-cyan/60 text-cyan">
               <Check className="h-6 w-6" />
@@ -335,6 +340,12 @@ function CheckoutPage() {
             )}
           </div>
 
+          {placed.paymentMethod === "crypto" && (
+            <div className="mx-auto mt-6 max-w-md">
+              <CryptoPayment orderNumber={placed.number} amountUsd={placed.total} />
+            </div>
+          )}
+
           <div className="mx-auto mt-6 max-w-md space-y-2 border border-slate-200 p-4 text-left font-mono text-[11px] uppercase tracking-[0.1em] text-slate-600">
             <div className="flex justify-between gap-3">
               <span>Order number</span>
@@ -358,7 +369,9 @@ function CheckoutPage() {
             </div>
             <div className="flex justify-between gap-3">
               <span>Payment details</span>
-              <span className="text-slate-800">On request</span>
+              <span className="text-slate-800">
+                {placed.paymentMethod === "crypto" ? "Automatic invoice" : "On request"}
+              </span>
             </div>
             <div className="flex justify-between gap-3 border-t border-slate-200 pt-2 text-slate-900">
               <span>Total</span>
@@ -366,16 +379,12 @@ function CheckoutPage() {
             </div>
           </div>
 
-          {placed.paymentMethod === "crypto" && (
-            <div className="mx-auto mt-6 max-w-md">
-              <CryptoPayment orderNumber={placed.number} amountUsd={placed.total} />
+          {placed.paymentMethod !== "crypto" && (
+            <div className="mx-auto mt-6 max-w-md space-y-3">
+              {whatsappBox}
+              {emailBox}
             </div>
           )}
-
-          <div className="mx-auto mt-6 max-w-md space-y-3">
-            {whatsappBox}
-            {emailBox}
-          </div>
 
           <div className="mx-auto mt-6 max-w-md border border-slate-200 p-4 text-left">
             <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
@@ -694,10 +703,21 @@ function CheckoutPage() {
 
             {selectedPayment && (
               <p className="mt-4 border-t border-slate-200 pt-4 text-[12.5px] leading-relaxed text-slate-600">
-                <span className="text-slate-800">{selectedPayment.label}</span> — payment details
-                will be available upon request. Place your order and our {warehouse.country} team
-                sends them to you on WhatsApp{" "}
-                <span className="font-mono text-slate-700">{warehouse.whatsapp}</span> or by email.
+                {payingWithCrypto ? (
+                  <>
+                    <span className="text-slate-800">{selectedPayment.label}</span> — you&apos;ll
+                    get a live invoice on the next screen. Pick a coin, send the exact amount, and
+                    the order confirms automatically.
+                  </>
+                ) : (
+                  <>
+                    <span className="text-slate-800">{selectedPayment.label}</span> — payment
+                    details will be available upon request. Place your order and our{" "}
+                    {warehouse.country} team sends them to you on WhatsApp{" "}
+                    <span className="font-mono text-slate-700">{warehouse.whatsapp}</span> or by
+                    email.
+                  </>
+                )}
               </p>
             )}
           </fieldset>
@@ -716,7 +736,9 @@ function CheckoutPage() {
           <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
             {!payMethod
               ? "Select a payment method above to continue."
-              : "Payment details will be available upon request."}
+              : payingWithCrypto
+                ? "Live invoice on the next screen · rate locked for 30 minutes."
+                : "Payment details will be available upon request."}
           </p>
         </form>
 
