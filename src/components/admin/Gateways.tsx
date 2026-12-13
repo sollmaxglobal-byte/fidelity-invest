@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { Pencil, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import {
   deleteGateway,
@@ -132,6 +132,7 @@ export function Gateways() {
   const [gateways, setGateways] = useState<Gateway[]>([]);
   const [live, setLive] = useState<boolean | null>(null);
   const [statusLoading, setStatusLoading] = useState(true);
+  const [statusError, setStatusError] = useState<string | null>(null);
   const [keyCheck, setKeyCheck] = useState<{
     ok: boolean;
     configured?: boolean;
@@ -148,20 +149,32 @@ export function Gateways() {
 
   const refreshStatus = useCallback(async () => {
     setStatusLoading(true);
-    try {
-      const response = await fetch("/api/crypto/status");
-      if (!response.ok) throw new Error(`Status check failed (${response.status})`);
-      const status = (await response.json()) as {
-        live: boolean;
-        keyCheck: { configured: boolean; ok: boolean; reason: string; source?: string };
-      };
-      setLive(status.live);
-      setKeyCheck(status.keyCheck);
-    } catch {
-      setLive(false);
-    } finally {
-      setStatusLoading(false);
+    setStatusError(null);
+    // The route compiles on first hit and the gateway can be slow, so a single failed
+    // request must never be reported as "keys not configured": retry once, then say
+    // plainly that the check itself failed.
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        const response = await fetch("/api/crypto/status", { cache: "no-store" });
+        if (!response.ok) throw new Error(`status check failed (${response.status})`);
+        const status = (await response.json()) as {
+          live: boolean;
+          keyCheck: { configured: boolean; ok: boolean; reason: string; source?: string };
+        };
+        setLive(status.live);
+        setKeyCheck(status.keyCheck);
+        setStatusLoading(false);
+        return;
+      } catch (error) {
+        if (attempt === 0) {
+          await new Promise((resolve) => setTimeout(resolve, 1200));
+          continue;
+        }
+        // Keep the last known key state; only the check failed.
+        setStatusError((error as Error)?.message || "status check failed");
+      }
     }
+    setStatusLoading(false);
   }, []);
 
   useEffect(() => {
@@ -180,9 +193,36 @@ export function Gateways() {
     };
   }, [refreshStatus]);
 
+  // Coming back to the tab re-checks a key that is not live yet, so a check that ran
+  // before the keys were saved (or while the server was restarting) does not stick.
+  useEffect(() => {
+    if (live || statusLoading) return;
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void refreshStatus();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [live, statusLoading, refreshStatus]);
+
   const locked = setupMissing || !!error;
   const enabledCount = gateways.filter((row) => row.enabled).length;
   const crypto = gateways.find((row) => row.id === "crypto");
+
+  const statusBadge = statusLoading
+    ? { text: "Checking keys…", className: "border-slate-300 bg-white text-slate-500" }
+    : statusError
+      ? { text: "Couldn't check the key", className: "border-amber-300 bg-amber-50 text-amber-700" }
+      : live
+        ? { text: "Live keys connected", className: "border-cyan/40 bg-cyan/10 text-cyan" }
+        : keyCheck?.configured
+          ? {
+              text: "Key saved — not verified",
+              className: "border-amber-300 bg-amber-50 text-amber-700",
+            }
+          : {
+              text: "Keys not configured",
+              className: "border-amber-300 bg-amber-50 text-amber-700",
+            };
 
   async function toggleEnabled(gateway: Gateway) {
     const { error: saveError } = await saveGateway({ ...gateway, enabled: !gateway.enabled });
@@ -337,19 +377,9 @@ export function Gateways() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <TechLabel>Automatic gateway — crypto invoices</TechLabel>
                 <span
-                  className={`border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] ${
-                    statusLoading
-                      ? "border-slate-300 bg-white text-slate-500"
-                      : live
-                        ? "border-cyan/40 bg-cyan/10 text-cyan"
-                        : "border-amber-300 bg-amber-50 text-amber-700"
-                  }`}
+                  className={`border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] ${statusBadge.className}`}
                 >
-                  {statusLoading
-                    ? "Checking keys…"
-                    : live
-                      ? "Live keys connected"
-                      : "Keys not configured"}
+                  {statusBadge.text}
                 </span>
               </div>
               <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600">
@@ -357,6 +387,10 @@ export function Gateways() {
                 payment is seen on-chain.
                 {statusLoading && " Checking the saved key with NOWPayments…"}
                 {!statusLoading &&
+                  statusError &&
+                  " The status check did not complete, so the saved keys were not verified — this does not mean they are missing. Use “Check again”."}
+                {!statusLoading &&
+                  !statusError &&
                   !live &&
                   (keyCheck?.configured
                     ? " The key in use was rejected, so crypto checkout is unavailable — fix the key below, then save."
@@ -376,6 +410,15 @@ export function Gateways() {
                   {keyCheck.source === "admin" && " Using the keys saved in this panel."}
                   {keyCheck.source === "env" && " Using the server's environment variables."}
                 </p>
+              )}
+              {!statusLoading && !live && (
+                <button
+                  type="button"
+                  className="btn-ghost mt-3"
+                  onClick={() => void refreshStatus()}
+                >
+                  <RefreshCw className="h-3.5 w-3.5" /> Check again
+                </button>
               )}
               <CryptoSettingsForm onSaved={() => void refreshStatus()} />
             </div>
