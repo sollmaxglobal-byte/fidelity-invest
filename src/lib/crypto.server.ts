@@ -1,4 +1,4 @@
-// Server-only helpers for the crypto payment gateway (NowPayments + sandbox fallback).
+// Server-only helpers for the crypto payment gateway (NOWPayments, live invoices only).
 // Secrets are injected by the platform at runtime; they are never hardcoded here.
 
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -17,7 +17,6 @@ export type CryptoInvoice = {
   status: "waiting" | "confirming" | "confirmed" | "expired";
   txHash?: string;
   expiresAt: string;
-  sandbox: boolean;
 };
 
 const NOWPAYMENTS_BASE = "https://api.nowpayments.io/v1";
@@ -51,22 +50,6 @@ function describePayCurrency(code: string): { currency: string; network?: string
   }
   return { currency: normalized };
 }
-
-/** Demo rates used only when no live API key is configured (sandbox invoices). */
-const DEMO_RATES: Record<CryptoCurrency, number> = {
-  btc: 95000,
-  eth: 3300,
-  sol: 190,
-  usdt: 1,
-};
-
-/** Plausible-looking demo addresses for sandbox invoices (never used for live payments). */
-const DEMO_ADDRESSES: Record<CryptoCurrency, string> = {
-  btc: "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq",
-  eth: "0x71C7656EC7ab88b098defB751B7401B5f6d8976F",
-  sol: "DYw8jCTfwHNRJhhmFcbXvVDPm8VxPrxQZzQ7yQpM4W1",
-  usdt: "TQ5nrRz8yb3sVLnU6L2PrAvNyEWsQphLp2",
-};
 
 export type CryptoCredentials = {
   apiKey: string | null;
@@ -121,61 +104,6 @@ async function fetchWithTimeout(url: string, init: RequestInit): Promise<Respons
   }
 }
 
-function randomChars(length: number): string {
-  const alphabet = "abcdefghijklmnopqrstuvwxyz0123456789";
-  let out = "";
-  for (let i = 0; i < length; i++) {
-    out += alphabet[Math.floor(Math.random() * alphabet.length)];
-  }
-  return out;
-}
-
-function sandboxId(currency: CryptoCurrency): string {
-  return `sandbox_${currency}_${Date.now().toString(36)}_${randomChars(4)}`;
-}
-
-function parseSandboxId(id: string): { currency: string; createdAt: number } | null {
-  const match = /^sandbox_([a-z0-9]+)_([a-z0-9]+)_[a-z0-9]{4}$/.exec(id);
-  if (!match) return null;
-  const createdAt = Number.parseInt(match[2], 36);
-  if (!Number.isFinite(createdAt) || createdAt <= 0) return null;
-  return { currency: match[1], createdAt };
-}
-
-/** Deterministic fake tx hash for sandbox invoices, derived from the invoice id. */
-function sandboxTxHash(id: string): string {
-  let hash = "";
-  let seed = 0;
-  for (let i = 0; i < id.length; i++) seed = (seed * 31 + id.charCodeAt(i)) >>> 0;
-  for (let i = 0; i < 64; i++) {
-    seed = (seed * 1103515245 + 12345) >>> 0;
-    hash += ((seed >>> 16) & 15).toString(16);
-  }
-  return hash;
-}
-
-function sandboxAddress(currency: CryptoCurrency): string {
-  return DEMO_ADDRESSES[currency];
-}
-
-function sandboxInvoice(
-  input: { orderId: string; priceUsd: number; currency: CryptoCurrency },
-  id: string,
-): CryptoInvoice {
-  const rate = DEMO_RATES[input.currency];
-  const payAmount = (input.priceUsd / rate).toFixed(8);
-  return {
-    id,
-    currency: input.currency,
-    priceUsd: input.priceUsd,
-    payAmount,
-    payAddress: sandboxAddress(input.currency),
-    status: "waiting",
-    expiresAt: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
-    sandbox: true,
-  };
-}
-
 type NowPaymentsCreateResponse = {
   payment_id?: number | string;
   pay_address?: string;
@@ -227,9 +155,8 @@ async function readApiError(response: Response): Promise<ApiError> {
 /**
  * Creates a live NowPayments invoice.
  *
- * A sandbox (test) invoice is returned ONLY when no API key is configured at all,
- * which is a local-development convenience. Once a live key exists, a failed call
- * throws: it must never hand a buyer a test address to send real money to.
+ * There is no test mode: without an API key the checkout refuses to create an
+ * invoice rather than handing a buyer a fake address to send real money to.
  */
 export async function createInvoice(input: {
   orderId: string;
@@ -241,7 +168,9 @@ export async function createInvoice(input: {
   const { apiKey } = await loadCryptoCredentials();
 
   if (!apiKey) {
-    return sandboxInvoice(input, sandboxId(input.currency));
+    throw new Error(
+      "Crypto payments are not configured yet. Please choose another payment method or contact us.",
+    );
   }
 
   const candidates = PAY_CURRENCY_CANDIDATES[input.currency];
@@ -290,7 +219,6 @@ export async function createInvoice(input: {
         payAddress: body.pay_address,
         status: mapLiveStatus(body.payment_status),
         expiresAt: new Date(Date.now() + INVOICE_TTL_MS).toISOString(),
-        sandbox: false,
       };
     }
 
@@ -345,7 +273,7 @@ export async function checkNowPaymentsKey(): Promise<NowPaymentsKeyCheck> {
       configured: false,
       ok: false,
       reason:
-        "No NOWPayments API key is saved in the admin panel or set on this server, so crypto invoices run in test mode.",
+        "No NOWPayments API key is saved in the admin panel or set on this server, so crypto checkout is unavailable.",
       source,
     };
   }
@@ -473,31 +401,8 @@ export async function handleIpn(request: Request): Promise<Response> {
   return Response.json({ ok: true, paymentStatus: status, orderId, paid, orderUpdated });
 }
 
-/** Reads the current status of an invoice, live or sandbox. */
+/** Reads the current status of a live NOWPayments invoice. */
 export async function getInvoiceStatus(id: string): Promise<CryptoInvoice> {
-  const sandbox = parseSandboxId(id);
-
-  if (sandbox) {
-    const ageSeconds = (Date.now() - sandbox.createdAt) / 1000;
-    let status: CryptoInvoice["status"];
-    if (ageSeconds < 20) status = "waiting";
-    else if (ageSeconds <= 45) status = "confirming";
-    else status = "confirmed";
-
-    const expiresAt = new Date(sandbox.createdAt + 30 * 60 * 1000).toISOString();
-    return {
-      id,
-      currency: sandbox.currency,
-      priceUsd: 0,
-      payAmount: "",
-      payAddress: "",
-      status,
-      txHash: status === "confirmed" ? sandboxTxHash(id) : undefined,
-      expiresAt,
-      sandbox: true,
-    };
-  }
-
   const { apiKey } = await loadCryptoCredentials();
   if (!apiKey) throw new Error("Live crypto payments are not configured");
 
@@ -522,6 +427,5 @@ export async function getInvoiceStatus(id: string): Promise<CryptoInvoice> {
     expiresAt: new Date(
       (Number.isFinite(createdMs) ? createdMs : Date.now()) + INVOICE_TTL_MS,
     ).toISOString(),
-    sandbox: false,
   };
 }

@@ -28,7 +28,6 @@ type CryptoInvoice = {
   status: "waiting" | "confirming" | "confirmed" | "expired";
   txHash?: string;
   expiresAt: string;
-  sandbox: boolean;
 };
 
 const CURRENCIES: { id: CryptoCurrencyId; label: string; name: string; glyph: string }[] = [
@@ -488,12 +487,6 @@ export function CryptoPayment({
             Continue shopping <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-      )}
-
-      {invoice?.sandbox && (
-        <p className="border-t border-slate-200 bg-amber-50 px-4 py-2.5 text-[10.5px] font-medium text-amber-800 sm:px-6">
-          Test mode — add your NOWPayments keys in the admin panel to accept live crypto payments
-        </p>
       )}
     </section>
   );

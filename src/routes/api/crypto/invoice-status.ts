@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-/** Reads the current status of a crypto invoice, live or sandbox. */
+/** Reads the current status of a live crypto invoice. */
 export const Route = createFileRoute("/api/crypto/invoice-status")({
   server: {
     handlers: {

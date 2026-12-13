@@ -5,7 +5,7 @@ type CurrencyId = (typeof CURRENCIES)[number];
 
 const badRequest = (error: string) => Response.json({ invoice: null, error }, { status: 400 });
 
-/** Creates a NowPayments (or sandbox) crypto invoice for an order. */
+/** Creates a live NowPayments crypto invoice for an order. */
 export const Route = createFileRoute("/api/crypto/invoice")({
   server: {
     handlers: {
@@ -43,6 +43,7 @@ export const Route = createFileRoute("/api/crypto/invoice")({
             orderId,
             priceUsd,
             currency: currency as CurrencyId,
+            ipnCallbackUrl,
           });
           return Response.json({ invoice, error: null });
         } catch (error) {

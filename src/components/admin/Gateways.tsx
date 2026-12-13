@@ -345,7 +345,11 @@ export function Gateways() {
                         : "border-amber-300 bg-amber-50 text-amber-700"
                   }`}
                 >
-                  {statusLoading ? "Checking keys…" : live ? "Live keys connected" : "Test mode"}
+                  {statusLoading
+                    ? "Checking keys…"
+                    : live
+                      ? "Live keys connected"
+                      : "Keys not configured"}
                 </span>
               </div>
               <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600">
@@ -355,8 +359,8 @@ export function Gateways() {
                 {!statusLoading &&
                   !live &&
                   (keyCheck?.configured
-                    ? " The key in use was rejected, so checkout refuses to create an invoice instead of showing a test address — fix the key below, then save."
-                    : " No API key is configured, so only test invoices can be created. Paste your NOWPayments keys below to accept real crypto payments.")}
+                    ? " The key in use was rejected, so crypto checkout is unavailable — fix the key below, then save."
+                    : " No API key is configured, so crypto checkout is unavailable. Paste your NOWPayments keys below to accept crypto payments.")}
               </p>
               {keyCheck && (
                 <p
