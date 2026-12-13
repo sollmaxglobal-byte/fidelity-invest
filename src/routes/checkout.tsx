@@ -99,6 +99,11 @@ function CheckoutPage() {
     setCountryCode(detectCountryCode());
   }, []);
 
+  // Show the confirmation from the top instead of leaving the buyer at the form's bottom.
+  useEffect(() => {
+    if (placed) window.scrollTo(0, 0);
+  }, [placed]);
+
   useEffect(() => {
     let active = true;
     loadGateways().then(({ rows }) => {
@@ -461,11 +466,11 @@ function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-8 lg:px-8 lg:py-12">
+    <div className="mx-auto max-w-[1440px] px-4 pb-28 pt-8 lg:px-8 lg:pb-12 lg:pt-12">
       <Breadcrumbs items={[{ label: "Cart", href: "/cart" }, { label: "Checkout" }]} />
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.3fr_0.7fr]">
-        <form onSubmit={onSubmit}>
+        <form id="checkout-form" onSubmit={onSubmit}>
           <div className="flex items-end justify-between">
             <div>
               <span className="tech-label">Secure checkout</span>
@@ -722,17 +727,19 @@ function CheckoutPage() {
             )}
           </fieldset>
 
-          <button
-            type="submit"
-            disabled={submitting || !payMethod}
-            className="btn-signal mt-5 w-full disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {submitting
-              ? "Sending order…"
-              : !payMethod
-                ? "Choose a payment method"
-                : `Place order · ${money(orderTotal)}`}
-          </button>
+          <div className="mt-5 hidden lg:block">
+            <button
+              type="submit"
+              disabled={submitting || !payMethod}
+              className="btn-signal w-full disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {submitting
+                ? "Sending order…"
+                : !payMethod
+                  ? "Choose a payment method"
+                  : `Place order · ${money(orderTotal)}`}
+            </button>
+          </div>
           <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
             {!payMethod
               ? "Select a payment method above to continue."
@@ -740,6 +747,30 @@ function CheckoutPage() {
                 ? "Live invoice on the next screen · rate locked for 30 minutes."
                 : "Payment details will be available upon request."}
           </p>
+
+          {/* Phones: keep the order button in reach instead of at the end of a long form. */}
+          <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur lg:hidden">
+            <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-3">
+              <div className="min-w-0">
+                <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500">
+                  Total
+                </p>
+                <p className="font-mono text-[13px] text-slate-900">{money(orderTotal)}</p>
+              </div>
+              <button
+                type="submit"
+                form="checkout-form"
+                disabled={submitting || !payMethod}
+                className="btn-signal min-h-[46px] flex-1 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {submitting
+                  ? "Sending order…"
+                  : !payMethod
+                    ? "Choose payment method"
+                    : "Place order"}
+              </button>
+            </div>
+          </div>
         </form>
 
         <aside className="lg:sticky lg:top-[150px] lg:self-start">
