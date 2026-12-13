@@ -77,7 +77,13 @@ async function fetchWithTimeout(url: string, init: RequestInit): Promise<Respons
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
-    return await fetch(url, { ...init, signal: controller.signal });
+    const response = await fetch(url, { ...init, signal: controller.signal });
+    // Some hosted runtimes wrap fetch; never let a missing response turn into
+    // "Cannot read properties of undefined (reading 'ok')" further down.
+    if (!response || typeof response.ok !== "boolean") {
+      throw new Error("the server's fetch returned no HTTP response");
+    }
+    return response;
   } finally {
     clearTimeout(timer);
   }
@@ -260,7 +266,18 @@ export type NowPaymentsKeyCheck = {
  * A missing or rejected key is why checkout keeps showing a test invoice.
  */
 export async function checkNowPaymentsKey(): Promise<NowPaymentsKeyCheck> {
-  const { apiKey, source } = await loadCryptoCredentials();
+  let credentials: CryptoCredentials;
+  try {
+    credentials = await loadCryptoCredentials();
+  } catch {
+    return {
+      configured: false,
+      ok: false,
+      reason: "Could not read the saved NOWPayments keys on this server.",
+      source: "none",
+    };
+  }
+  const { apiKey, source } = credentials;
   if (!apiKey) {
     return {
       configured: false,
@@ -297,11 +314,13 @@ export async function checkNowPaymentsKey(): Promise<NowPaymentsKeyCheck> {
       reason: `NowPayments rejected this API key: ${detail}. Check the key, and that this server's IP is allowed for it in NowPayments.`,
       source,
     };
-  } catch {
+  } catch (error) {
     return {
       configured: true,
       ok: false,
-      reason: "Could not reach NowPayments from this server",
+      reason: `Could not reach NowPayments from this server (${
+        (error as Error)?.message ?? "request failed"
+      }).`,
       source,
     };
   }

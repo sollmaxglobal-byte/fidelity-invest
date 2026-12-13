@@ -46,11 +46,12 @@ export function CryptoSettingsForm({ onSaved }: { onSaved?: () => void }) {
           ...(ipnSecret.trim() ? { ipnSecret } : {}),
         },
       });
-      setView(next);
+      // If the response is not the full view, re-read it instead of trusting it.
+      setView(next?.keyCheck ? next : await getCryptoSettings());
       setApiKey("");
       setIpnSecret("");
       toast.success(
-        next.keyCheck.ok
+        next?.keyCheck?.ok
           ? "Keys saved — crypto gateway is live."
           : "Keys saved — check the status below.",
       );
