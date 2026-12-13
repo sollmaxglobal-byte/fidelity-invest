@@ -13,7 +13,11 @@ export const Route = createFileRoute("/api/crypto/status")({
         const keyCheck = await checkNowPaymentsKey();
         // "Live" means NowPayments actually accepted the key — a key that is merely
         // present but rejected must not be shown as connected.
-        return Response.json({ live: keyCheck.ok, keyCheck });
+        // Never let a browser or proxy cache a stale verdict from before the keys were saved.
+        return Response.json(
+          { live: keyCheck.ok, keyCheck },
+          { headers: { "cache-control": "no-store" } },
+        );
       },
     },
   },
