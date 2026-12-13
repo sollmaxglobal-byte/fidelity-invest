@@ -36,7 +36,42 @@ const DEMO_ADDRESSES: Record<CryptoCurrency, string> = {
   usdt: "TQ5nrRz8yb3sVLnU6L2PrAvNyEWsQphLp2",
 };
 
-export const isLiveCryptoConfigured = () => Boolean(process.env.NOWPAYMENTS_API_KEY);
+export type CryptoCredentials = {
+  apiKey: string | null;
+  ipnSecret: string | null;
+  source: "admin" | "env" | "none";
+};
+
+/**
+ * Credentials the gateway uses. Keys an admin saved in /admin → Gateways win, because a
+ * hosted deployment does not always carry the NOWPayments key as an environment variable;
+ * the server environment is the fallback.
+ */
+export async function loadCryptoCredentials(): Promise<CryptoCredentials> {
+  let savedKey: string | null = null;
+  let savedSecret: string | null = null;
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const db = supabaseAdmin as any;
+    const { data } = await db
+      .from("store_crypto_settings")
+      .select("nowpayments_api_key,nowpayments_ipn_secret")
+      .eq("id", "default")
+      .maybeSingle();
+    savedKey = typeof data?.nowpayments_api_key === "string" ? data.nowpayments_api_key : null;
+    savedSecret =
+      typeof data?.nowpayments_ipn_secret === "string" ? data.nowpayments_ipn_secret : null;
+  } catch {
+    // No service-role access or the settings table is missing — fall back to the environment.
+  }
+
+  const apiKey = savedKey?.trim() || process.env.NOWPAYMENTS_API_KEY?.trim() || null;
+  const ipnSecret = savedSecret?.trim() || process.env.NOWPAYMENTS_IPN_SECRET?.trim() || null;
+  const source: CryptoCredentials["source"] = savedKey?.trim() ? "admin" : apiKey ? "env" : "none";
+
+  return { apiKey, ipnSecret, source };
+}
 
 async function fetchWithTimeout(url: string, init: RequestInit): Promise<Response> {
   const controller = new AbortController();
@@ -156,7 +191,7 @@ export async function createInvoice(input: {
   priceUsd: number;
   currency: CryptoCurrency;
 }): Promise<CryptoInvoice> {
-  const apiKey = process.env.NOWPAYMENTS_API_KEY;
+  const { apiKey } = await loadCryptoCredentials();
 
   if (!apiKey) {
     return sandboxInvoice(input, sandboxId(input.currency));
@@ -217,6 +252,7 @@ export type NowPaymentsKeyCheck = {
   configured: boolean;
   ok: boolean;
   reason: string;
+  source: CryptoCredentials["source"];
 };
 
 /**
@@ -224,12 +260,14 @@ export type NowPaymentsKeyCheck = {
  * A missing or rejected key is why checkout keeps showing a test invoice.
  */
 export async function checkNowPaymentsKey(): Promise<NowPaymentsKeyCheck> {
-  const apiKey = process.env.NOWPAYMENTS_API_KEY;
+  const { apiKey, source } = await loadCryptoCredentials();
   if (!apiKey) {
     return {
       configured: false,
       ok: false,
-      reason: "NOWPAYMENTS_API_KEY is not set on this server",
+      reason:
+        "No NOWPayments API key is saved in the admin panel or set on this server, so crypto invoices run in test mode.",
+      source,
     };
   }
 
@@ -238,7 +276,12 @@ export async function checkNowPaymentsKey(): Promise<NowPaymentsKeyCheck> {
       headers: { "x-api-key": apiKey },
     });
     if (response.ok) {
-      return { configured: true, ok: true, reason: "NowPayments accepted this API key" };
+      return {
+        configured: true,
+        ok: true,
+        reason: "NowPayments accepted this API key",
+        source,
+      };
     }
 
     let detail = `HTTP ${response.status}`;
@@ -252,12 +295,14 @@ export async function checkNowPaymentsKey(): Promise<NowPaymentsKeyCheck> {
       configured: true,
       ok: false,
       reason: `NowPayments rejected this API key: ${detail}. Check the key, and that this server's IP is allowed for it in NowPayments.`,
+      source,
     };
   } catch {
     return {
       configured: true,
       ok: false,
       reason: "Could not reach NowPayments from this server",
+      source,
     };
   }
 }
@@ -321,7 +366,7 @@ async function confirmOrder(orderNumber: string): Promise<boolean> {
 
 /** Handles a NOWPayments IPN: verifies the signature, then confirms paid orders. */
 export async function handleIpn(request: Request): Promise<Response> {
-  const ipnSecret = process.env.NOWPAYMENTS_IPN_SECRET;
+  const { ipnSecret } = await loadCryptoCredentials();
   if (!ipnSecret) {
     return Response.json({ ok: false, error: "IPN secret not configured" }, { status: 503 });
   }
@@ -372,7 +417,7 @@ export async function getInvoiceStatus(id: string): Promise<CryptoInvoice> {
     };
   }
 
-  const apiKey = process.env.NOWPAYMENTS_API_KEY;
+  const { apiKey } = await loadCryptoCredentials();
   if (!apiKey) throw new Error("Live crypto payments are not configured");
 
   const response = await fetchWithTimeout(`${NOWPAYMENTS_BASE}/payment/${encodeURIComponent(id)}`, {
