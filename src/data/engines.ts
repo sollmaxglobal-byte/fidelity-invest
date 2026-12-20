@@ -171,13 +171,7 @@ export const engines: Engine[] = [
     price: 3066,
     weight: 250,
     stock: 1,
-    images: [
-      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/products/9890/45670/IMG_7213__23929.1795622913.JPG?c=2",
-      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/products/9890/45672/IMG_7214__75100.1795622920.JPG?c=2",
-      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/products/9890/45665/IMG_7222__65704.1795622929.JPG?c=2",
-      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/products/9890/45666/IMG_7221__22685.1795622931.JPG?c=2",
-      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/products/9890/45673/IMG_7216__97169.1795622925.JPG?c=2",
-    ],
+    images: ["/placeholder-product.svg"],
     specs: [
       { label: "Engine Type", value: "Carbureted 2-Stroke" },
       { label: "Cylinders", value: "3 (Inline)" },
@@ -457,13 +451,7 @@ export const engines: Engine[] = [
     price: 3570,
     weight: 370,
     stock: 1,
-    images: [
-      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/products/9886/45592/IMG_7247__99805.1795454957.JPG?c=2",
-      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/products/9886/45589/IMG_7248__01421.1795454931.JPG?c=2",
-      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/products/9886/45593/IMG_7251__85532.1795454947.JPG?c=2",
-      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/products/9886/45588/IMG_7252__18054.1795454929.JPG?c=2",
-      "https://cdn11.bigcommerce.com/s-twxpu5v/images/stencil/1280x1280/products/9886/45584/IMG_7256__86995.1795454921.JPG?c=2",
-    ],
+    images: ["/placeholder-product.svg"],
     specs: [
       { label: "Engine Type", value: "Looper Carbureted 2-Stroke" },
       { label: "Cylinders", value: "6 (V6)" },

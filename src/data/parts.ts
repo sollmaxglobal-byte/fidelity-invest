@@ -23752,7 +23752,7 @@ export const parts: Part[] = [
     brand: "Chrysler & Force",
     price: 42.83,
     image:
-      "https://cdn11.bigcommerce.com/s-twxpu5v/products/6657/images/35249/41-grzKksFL._AC___22547.1744741030.380.500.jpg?c=2",
+      "/placeholder-product.svg",
     category: "gearcases-parts",
     sku: "87805",
     weight: 3,
@@ -35114,7 +35114,7 @@ export const parts: Part[] = [
     brand: "Volvo Penta",
     price: 78.11,
     image:
-      "https://cdn11.bigcommerce.com/s-twxpu5v/products/3357/images/18401/92-102-06a_540x189__11252.1763581930.380.500.jpg?c=2",
+      "/placeholder-product.svg",
     category: "gearcases-parts",
     sku: "92-102-06A.",
     weight: 3,
@@ -35127,7 +35127,7 @@ export const parts: Part[] = [
     brand: "Volvo Penta",
     price: 36.12,
     image:
-      "https://cdn11.bigcommerce.com/s-twxpu5v/products/3358/images/18403/92-102-06c_540x426__91990.1763583158.380.500.jpg?c=2",
+      "/placeholder-product.svg",
     category: "gearcases-parts",
     sku: "92-102-06C.",
     weight: 3,
@@ -35426,7 +35426,7 @@ export const parts: Part[] = [
     brand: "Volvo Penta",
     price: 105,
     image:
-      "https://cdn11.bigcommerce.com/s-twxpu5v/products/3356/images/18398/92-115-06b_255x164__14375.1763580685.380.500.jpg?c=2",
+      "/placeholder-product.svg",
     category: "gearcases-parts",
     sku: "92-115-06B",
     weight: 3,
@@ -35491,7 +35491,7 @@ export const parts: Part[] = [
     brand: "Volvo Penta",
     price: 30.83,
     image:
-      "https://cdn11.bigcommerce.com/s-twxpu5v/products/3359/images/18405/92-102-06e_540x549__04786.1763583503.380.500.jpg?c=2",
+      "/placeholder-product.svg",
     category: "gearcases-parts",
     sku: "92-102-06E.",
     weight: 3,
@@ -52209,7 +52209,7 @@ export const parts: Part[] = [
     brand: "Mercruiser",
     price: 1087.8,
     image:
-      "https://cdn11.bigcommerce.com/s-twxpu5v/products/7747/images/38150/Screenshot_2025-06-23_101738__71779.1750692700.380.500.png?c=2",
+      "/placeholder-product.svg",
     category: "mid-section-tilt-trim",
     sku: "SE108",
     weight: 3,
@@ -56824,7 +56824,7 @@ export const parts: Part[] = [
     brand: "Mercruiser",
     price: 192.36,
     image:
-      "https://cdn11.bigcommerce.com/s-twxpu5v/products/2814/images/12922/26580__21698.1624940010.380.500.jpg?c=2",
+      "/placeholder-product.svg",
     category: "mid-section-tilt-trim",
     sku: "26380/GENII",
     weight: 3,
@@ -58722,7 +58722,7 @@ export const parts: Part[] = [
     brand: "Mercruiser",
     price: 243.03,
     image:
-      "https://cdn11.bigcommerce.com/s-twxpu5v/products/1065/images/1959/MR_134__66010.1439394860.380.500.PNG?c=2",
+      "/placeholder-product.svg",
     category: "mid-section-tilt-trim",
     sku: "92-102-05SEI",
     weight: 3,
@@ -83643,7 +83643,7 @@ export const parts: Part[] = [
     brand: "Yamaha",
     price: 538.76,
     image:
-      "https://cdn11.bigcommerce.com/s-twxpu5v/products/798/images/1423/850_330_201371513345__06375.1418142466.380.500.JPG?c=2",
+      "/placeholder-product.svg",
     category: "powerheads-short-blocks",
     sku: "850-330",
     weight: 3,
@@ -83669,7 +83669,7 @@ export const parts: Part[] = [
     brand: "Yamaha",
     price: 880.89,
     image:
-      "https://cdn11.bigcommerce.com/s-twxpu5v/products/800/images/1429/850_345_2013715133413__06566.1418143652.380.500.JPG?c=2",
+      "/placeholder-product.svg",
     category: "powerheads-short-blocks",
     sku: "850-340",
     weight: 3,
@@ -84735,7 +84735,7 @@ export const parts: Part[] = [
     brand: "Yamaha",
     price: 776.16,
     image:
-      "https://cdn11.bigcommerce.com/s-twxpu5v/products/799/images/1425/850_345_2013715133413__17201.1670872235.380.500.JPG?c=2",
+      "/placeholder-product.svg",
     category: "powerheads-short-blocks",
     sku: "850-345",
     weight: 3,

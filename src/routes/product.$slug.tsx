@@ -147,7 +147,6 @@ function ExplodedView({ image, name }: { image: string; name: string }) {
           alt={`${name} technical diagram`}
           className="aspect-[4/3] w-full object-cover opacity-80"
         />
-        <div className="absolute inset-0 bg-white" />
         {points.map((p, i) => (
           <button
             key={p.label}
@@ -343,19 +342,19 @@ function PartDetail({ part }: { part: CatalogPart }) {
   const { selling, original, percent } = useSalePrice(price, part.salePrice ?? null);
   const [qty, setQty] = useState(1);
   const category = categoryBySlug(part.category);
-  const related = useMemo(
-    () =>
-      partsInSubcategory(part.category, part.subcategory)
-        .filter((p) => p.id !== part.id)
-        .slice(0, 4),
-    [part],
-  );
   const addons = useMemo(
     () =>
       partsInCategory("maintenance")
         .filter((p) => p.id !== part.id)
         .slice(0, 3),
     [part],
+  );
+  const related = useMemo(
+    () =>
+      partsInSubcategory(part.category, part.subcategory)
+        .filter((p) => p.id !== part.id && !addons.some((a) => a.id === p.id))
+        .slice(0, 4),
+    [part, addons],
   );
   const images = [part.image];
 
