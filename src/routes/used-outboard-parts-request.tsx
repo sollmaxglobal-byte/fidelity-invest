@@ -61,7 +61,7 @@ function PartsRequestPage() {
       .slice(0, 2000);
 
     setSubmitting(true);
-    const { error } = await dbUntyped.from("product_requests").insert({
+    const requestRow = {
       reference,
       name: name.trim(),
       email: field("email"),
@@ -69,14 +69,15 @@ function PartsRequestPage() {
       warehouse: warehouseForCountry(detectCountryCode()).id,
       product: `Used outboard part — ${field("manufacturer")}`,
       details,
-    });
+    };
+    const { error } = await dbUntyped.from("product_requests").insert(requestRow);
     setSubmitting(false);
     if (error) {
       console.warn("[product_requests] could not save request:", error.message);
       toast.error("We couldn't send your request. Please try again or call us.");
       return;
     }
-    void notifyStore("product_request", reference);
+    void notifyStore("product_request", requestRow);
     setSent(reference);
   }
 

@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { sendEmail as sendEmailFn } from "@/lib/email-send.functions";
 
 type Vars = Record<string, string | number | null | undefined>;
 
@@ -11,8 +11,8 @@ function currentLang(): "en" | "fr" {
 }
 
 /**
- * Sends an email through the `send-email` edge function. Either name a stored
- * template (`template_key` + `variables`) or pass rendered `subject` + `html`.
+ * Sends an email through the app's own server. Either name a stored template
+ * (`template_key` + `variables`) or pass rendered `subject` + `html`.
  * Failures are returned so the caller can show them.
  */
 export async function sendEmail(opts: {
@@ -24,14 +24,17 @@ export async function sendEmail(opts: {
   html?: string;
 }): Promise<{ ok: boolean; error?: string }> {
   try {
-    const { data, error } = await supabase.functions.invoke("send-email", {
-      body: { ...opts, lang: opts.lang ?? currentLang() },
+    const result = await sendEmailFn({
+      data: {
+        to: opts.to,
+        template_key: opts.template_key,
+        variables: opts.variables,
+        subject: opts.subject,
+        html: opts.html,
+        lang: opts.lang ?? currentLang(),
+      },
     });
-    if (error) return { ok: false, error: error.message || "Could not send the email." };
-    if (data && typeof data === "object" && "error" in data) {
-      return { ok: false, error: String((data as { error: unknown }).error) };
-    }
-    return { ok: true };
+    return result.ok ? { ok: true } : { ok: false, error: result.error };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Could not send the email." };
   }

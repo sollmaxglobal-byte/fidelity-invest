@@ -1,5 +1,6 @@
 // Server-only helpers for automatic deposit verification.
 import { normalizeTxnId, parseAmount, parseMmMessage } from "@/lib/mm-parse";
+import { sendTemplatedEmail } from "@/lib/email-send.server";
 
 const AI_URL = "https://ai-gateway.vercel.sh/v1/chat/completions";
 const MODEL = "google/gemini-2.5-flash";
@@ -139,21 +140,18 @@ async function notifyApproved(userId: string, amount: number, depositId: string)
   }
 
   try {
-    const url = process.env["SUPABASE_URL"];
-    const key = process.env["SUPABASE_SERVICE_ROLE_KEY"];
-    if (!url || !key) return;
-    await fetch(`${url}/functions/v1/send-email`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}`, apikey: key },
-      body: JSON.stringify({
-        to: `user_id:${userId}`,
-        template_key: "deposit_approved",
-        variables: {
-          amount: Math.trunc(amount).toLocaleString("fr-CM"),
-          transaction_id: `FID-${depositId.slice(0, 8).toUpperCase()}`,
-          date: new Date().toLocaleString(),
-        },
-      }),
+    const db = await admin();
+    const { data: user } = await db.auth.admin.getUserById(userId);
+    const email = user?.user?.email;
+    if (!email) return;
+    await sendTemplatedEmail(db as never, {
+      to: email,
+      template_key: "deposit_approved",
+      variables: {
+        amount: Math.trunc(amount).toLocaleString("fr-CM"),
+        transaction_id: `FID-${depositId.slice(0, 8).toUpperCase()}`,
+        date: new Date().toLocaleString(),
+      },
     });
   } catch (err) {
     console.error("[auto-deposit] email failed", err);

@@ -1,5 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
-import { adminRequestNotification } from "@/lib/notification-templates";
+import { notifyAdminEmail } from "@/lib/email-send.functions";
 
 const fallbackReviewUrl = "/admin/deposits";
 
@@ -12,57 +11,24 @@ type RequestDetails = {
   account?: string;
 };
 
-async function getAdminEmail() {
-  const { data } = await supabase
-    .from("app_settings")
-    .select("admin_email")
-    .eq("id", 1)
-    .maybeSingle();
-  return (data as { admin_email?: string | null } | null)?.admin_email?.trim() || null;
-}
-
+/**
+ * Emails the store owner (ADMIN_EMAIL) that a deposit or withdrawal needs review.
+ * The recipient is resolved on the server, so a visitor cannot redirect it.
+ */
 export async function notifyAdminOfRequest(
   type: "deposit" | "withdrawal",
   details: RequestDetails,
 ) {
   try {
-    const to = await getAdminEmail();
-    if (!to) return;
-
     const reviewUrl =
       typeof window !== "undefined"
         ? `${window.location.origin}${type === "deposit" ? "/admin/deposits" : "/admin/withdrawals"}`
         : fallbackReviewUrl;
-    const template =
-      type === "deposit"
-        ? adminRequestNotification.deposit({
-            name: details.name,
-            email: details.email,
-            amount: details.amount,
-            method: details.method,
-            transactionId: details.id,
-            reviewUrl,
-          })
-        : adminRequestNotification.withdrawal({
-            name: details.name,
-            email: details.email,
-            amount: details.amount,
-            method: details.method,
-            account: details.account ?? "Not provided",
-            transactionId: details.id,
-            reviewUrl,
-          });
 
-    const { error } = await supabase.functions.invoke("send-email", {
-      body: {
-        to,
-        subject: template.subject,
-        text: template.text,
-        template_key: `admin_${type}_submitted`,
-        variables: template.variables,
-      },
+    const result = await notifyAdminEmail({
+      data: { type, details, reviewUrl },
     });
-    if (error) console.warn("[admin-notification] email failed:", error.message);
+    if (!result.ok) console.warn("[admin-notification] email failed:", result.error);
   } catch (error) {
     console.warn("[admin-notification] delivery failed:", error);
   }
