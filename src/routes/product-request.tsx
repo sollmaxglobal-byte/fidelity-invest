@@ -4,6 +4,7 @@ import { Check, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Breadcrumbs } from "@/components/store/PageParts";
 import { dbUntyped } from "@/integrations/supabase/untyped";
+import { notifyStore } from "@/lib/store-notifications";
 import { warehouses, whatsappHref, type Warehouse } from "@/data/site";
 
 export const Route = createFileRoute("/product-request")({
@@ -213,6 +214,7 @@ function ProductRequestPage() {
       });
       if (error) saved = false;
       if (error) console.warn("[product_requests] could not save request:", error.message);
+      else void notifyStore("product_request", reference);
     } catch (insertError) {
       // The request queue may be unreachable — keep the WhatsApp handoff open.
       saved = false;

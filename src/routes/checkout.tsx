@@ -32,6 +32,7 @@ import {
 } from "@/lib/order-message";
 import { paymentMethods, paymentMethodLabel, type PaymentMethodId } from "@/data/paymentMethods";
 import { loadGateways, type Gateway } from "@/lib/admin-store";
+import { notifyStore } from "@/lib/store-notifications";
 import { CryptoPayment } from "@/components/store/CryptoPayment";
 
 export const Route = createFileRoute("/checkout")({
@@ -241,6 +242,7 @@ function CheckoutPage() {
         ({ error } = await dbUntyped.from("orders").insert(legacyRow));
       }
       if (error) console.warn("[orders] could not save pending order:", error.message);
+      else void notifyStore("order", number);
     } catch (saveError) {
       console.warn("[orders] could not save pending order:", saveError);
     }

@@ -1,6 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Check, Mail, Phone } from "lucide-react";
+import { toast } from "sonner";
+import { dbUntyped } from "@/integrations/supabase/untyped";
+import { detectCountryCode, warehouseForCountry } from "@/lib/country";
+import { notifyStore } from "@/lib/store-notifications";
 import { storeInfo } from "@/data/site";
 import { PageHero } from "@/components/store/PageParts";
 
@@ -31,6 +35,50 @@ const manufacturers = [
 function PartsRequestPage() {
   const [sent, setSent] = useState<string | null>(null);
   const [name, setName] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (submitting) return;
+    const form = new FormData(e.currentTarget);
+    const field = (key: string) => String(form.get(key) ?? "").trim();
+    const now = new Date();
+    const reference = `REQ-${now.toISOString().slice(2, 10).replace(/-/g, "")}-${Math.floor(
+      1000 + Math.random() * 9000,
+    )}`;
+    const details = [
+      `Engine year: ${field("year")}`,
+      `Horsepower: ${field("horsepower")}`,
+      `Stroke: ${field("stroke")}`,
+      field("cylinders") && `Cylinders: ${field("cylinders")}`,
+      `Engine model number: ${field("modelNumber")}`,
+      `Engine serial number: ${field("serialNumber")}`,
+      `Preferred response: ${field("response")}`,
+      field("description"),
+    ]
+      .filter(Boolean)
+      .join("\n")
+      .slice(0, 2000);
+
+    setSubmitting(true);
+    const { error } = await dbUntyped.from("product_requests").insert({
+      reference,
+      name: name.trim(),
+      email: field("email"),
+      phone: field("phone"),
+      warehouse: warehouseForCountry(detectCountryCode()).id,
+      product: `Used outboard part — ${field("manufacturer")}`,
+      details,
+    });
+    setSubmitting(false);
+    if (error) {
+      console.warn("[product_requests] could not save request:", error.message);
+      toast.error("We couldn't send your request. Please try again or call us.");
+      return;
+    }
+    void notifyStore("product_request", reference);
+    setSent(reference);
+  }
 
   return (
     <div>
@@ -77,12 +125,7 @@ function PartsRequestPage() {
                 </div>
               </div>
             ) : (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSent(`REQ-${Math.floor(10000 + Math.random() * 89999)}`);
-                }}
-              >
+              <form onSubmit={onSubmit}>
                 <div className="flex items-center justify-between">
                   <span className="tech-label">Parts inquiry</span>
                   <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-slate-400">
@@ -97,6 +140,7 @@ function PartsRequestPage() {
                     </span>
                     <input
                       required
+                      maxLength={120}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       className="field"
@@ -117,6 +161,7 @@ function PartsRequestPage() {
                           <input
                             type="radio"
                             name="response"
+                            value={m}
                             defaultChecked={m === "Email"}
                             className="accent-[#00D1FF]"
                           />{" "}
@@ -130,20 +175,33 @@ function PartsRequestPage() {
                     <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Email address *
                     </span>
-                    <input required type="email" className="field" placeholder="you@example.com" />
+                    <input
+                      required
+                      type="email"
+                      name="email"
+                      className="field"
+                      placeholder="you@example.com"
+                    />
                   </label>
                   <label className="block">
                     <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Phone number *
                     </span>
-                    <input required type="tel" className="field" placeholder="(000) 000-0000" />
+                    <input
+                      required
+                      type="tel"
+                      name="phone"
+                      maxLength={40}
+                      className="field"
+                      placeholder="(000) 000-0000"
+                    />
                   </label>
 
                   <label className="block sm:col-span-2">
                     <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Manufacturer of outboard *
                     </span>
-                    <select required className="field" defaultValue="">
+                    <select required name="manufacturer" className="field" defaultValue="">
                       <option value="" disabled>
                         Select manufacturer
                       </option>
@@ -159,20 +217,26 @@ function PartsRequestPage() {
                     <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Engine model year *
                     </span>
-                    <input required inputMode="numeric" className="field" placeholder="e.g. 2004" />
+                    <input
+                      required
+                      name="year"
+                      inputMode="numeric"
+                      className="field"
+                      placeholder="e.g. 2004"
+                    />
                   </label>
                   <label className="block">
                     <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Engine HP *
                     </span>
-                    <input required className="field" placeholder="e.g. 115" />
+                    <input required name="horsepower" className="field" placeholder="e.g. 115" />
                   </label>
 
                   <label className="block">
                     <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Stroke (cycle) *
                     </span>
-                    <select required className="field" defaultValue="">
+                    <select required name="stroke" className="field" defaultValue="">
                       <option value="" disabled>
                         Select
                       </option>
@@ -184,7 +248,7 @@ function PartsRequestPage() {
                     <span className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">
                       Number of cylinders
                     </span>
-                    <input className="field" placeholder="e.g. 4" />
+                    <input name="cylinders" className="field" placeholder="e.g. 4" />
                   </label>
 
                   <label className="block">
@@ -193,6 +257,7 @@ function PartsRequestPage() {
                     </span>
                     <input
                       required
+                      name="modelNumber"
                       className="field"
                       placeholder="Used to identify OMC, Mercury & Yamaha"
                     />
@@ -203,6 +268,7 @@ function PartsRequestPage() {
                     </span>
                     <input
                       required
+                      name="serialNumber"
                       className="field"
                       placeholder="Used to identify Mercury & Mariner"
                     />
@@ -213,6 +279,7 @@ function PartsRequestPage() {
                       Description of outboard parts needed
                     </span>
                     <textarea
+                      name="description"
                       rows={5}
                       className="field resize-y"
                       placeholder="Include all part numbers if you have them. Photos are helpful — email them to customerservice@marinepartswarehouse.com."
@@ -220,8 +287,8 @@ function PartsRequestPage() {
                   </label>
                 </div>
 
-                <button type="submit" className="btn-signal mt-5 w-full">
-                  Submit parts request
+                <button type="submit" disabled={submitting} className="btn-signal mt-5 w-full">
+                  {submitting ? "Sending…" : "Submit parts request"}
                 </button>
                 <p className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
                   Your information will never be sold. We only respond to your inquiry.
