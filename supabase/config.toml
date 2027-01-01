@@ -2,3 +2,6 @@ project_id = "ekxkypooooufefbclstl"
 
 [functions.send-email]
 verify_jwt = false
+
+[functions.notify-store]
+verify_jwt = false
