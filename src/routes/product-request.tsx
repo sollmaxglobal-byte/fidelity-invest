@@ -201,7 +201,7 @@ function ProductRequestPage() {
 
     let saved = true;
     try {
-      const { error } = await dbUntyped.from("product_requests").insert({
+      const requestRow = {
         reference,
         name: fullName.trim(),
         email: email.trim(),
@@ -211,10 +211,11 @@ function ProductRequestPage() {
         part_number: referenceNumbers || null,
         quantity: (quantity.trim() || "1").slice(0, 20),
         details: detailLines || null,
-      });
+      };
+      const { error } = await dbUntyped.from("product_requests").insert(requestRow);
       if (error) saved = false;
       if (error) console.warn("[product_requests] could not save request:", error.message);
-      else void notifyStore("product_request", reference);
+      else void notifyStore("product_request", requestRow);
     } catch (insertError) {
       // The request queue may be unreachable — keep the WhatsApp handoff open.
       saved = false;

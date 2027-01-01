@@ -242,7 +242,7 @@ function CheckoutPage() {
         ({ error } = await dbUntyped.from("orders").insert(legacyRow));
       }
       if (error) console.warn("[orders] could not save pending order:", error.message);
-      else void notifyStore("order", number);
+      else void notifyStore("order", orderRow);
     } catch (saveError) {
       console.warn("[orders] could not save pending order:", saveError);
     }

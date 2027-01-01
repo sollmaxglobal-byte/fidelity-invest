@@ -1,6 +1,7 @@
 // Server-only helpers for automatic MTN withdrawal payouts (MacroDroid + USSD).
 import { isMtnNumber, localDigits } from "@/lib/mm-network";
 import { parseAmount } from "@/lib/mm-parse";
+import { sendTemplatedEmail } from "@/lib/email-send.server";
 
 async function admin() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -69,22 +70,19 @@ async function notifyPaid(userId: string, amount: number, id: string) {
   }
 
   try {
-    const url = process.env["SUPABASE_URL"];
-    const key = process.env["SUPABASE_SERVICE_ROLE_KEY"];
-    if (!url || !key) return;
-    await fetch(`${url}/functions/v1/send-email`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}`, apikey: key },
-      body: JSON.stringify({
-        to: `user_id:${userId}`,
-        template_key: "withdrawal_paid",
-        variables: {
-          amount: Math.trunc(amount).toLocaleString("fr-CM"),
-          transaction_id: `FID-${id.slice(0, 8).toUpperCase()}`,
-          status: "paid",
-          date: new Date().toLocaleString(),
-        },
-      }),
+    const db = await admin();
+    const { data: user } = await db.auth.admin.getUserById(userId);
+    const email = user?.user?.email;
+    if (!email) return;
+    await sendTemplatedEmail(db as never, {
+      to: email,
+      template_key: "withdrawal_paid",
+      variables: {
+        amount: Math.trunc(amount).toLocaleString("fr-CM"),
+        transaction_id: `FID-${id.slice(0, 8).toUpperCase()}`,
+        status: "paid",
+        date: new Date().toLocaleString(),
+      },
     });
   } catch (err) {
     console.error("[auto-withdraw] email failed", err);
